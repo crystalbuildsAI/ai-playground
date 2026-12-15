@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vintage Gap — US payroll revisions</title>
+<meta name="description" content="Replay first and third BLS releases and test how different outcome definitions change your forecast scores.">
+<link rel="icon" href="data:,"><style>:root{--ink:#151b28;--muted:#576176;--blue:#2d50c3;--warm:#b9461b;--line:#d5d8df;--paper:#f7f6f2;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a,button,label,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #d75210;outline-offset:3px}
+a{text-decoration:none}a:hover,button.export:hover{text-decoration:underline}
+h1,h2,p{margin:0}p{color:var(--muted)}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+.wrap{width:min(90%,1140px);margin:auto}
+.row,.mast,.brand,nav,.choices,.legend,.stats,.kicker,.question,.arrows{display:flex;align-items:center}
+.row,.mast,.question,.stats{justify-content:space-between;gap:14px}
+.mast{height:76px}.mast a,footer{color:var(--muted);font-size:14px}
+.brand{font-weight:750;letter-spacing:-1.45px;font-size:25px;gap:10px}.brand svg{width:33px}
+nav{gap:32px;height:100%;margin-right:70px}
+nav button{color:var(--muted);font-size:14px;font-weight:550;height:100%;border-bottom:3px solid transparent;padding-top:3px}
+nav button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.kicker,.eyebrow{font:600 12px/1.35 var(--mono);letter-spacing:1.15px;text-transform:uppercase}
+.kicker{margin:38px 0 9px;color:var(--muted);gap:10px}.kicker i{width:9px;height:9px;background:var(--blue);transform:rotate(45deg)}
+.question{margin-bottom:26px}
+h1{font:normal clamp(38px,4.6vw,62px)/1.12 var(--serif);letter-spacing:-.048em}
+.choices{border:1px solid #c9cdd4;border-radius:8px;padding:4px;gap:2px}
+.choices button{font:600 14px/1.4 var(--mono);color:#4b5567;padding:9px 14px;border-radius:5px}
+.choices button:hover{background:#e4e7ec}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.feature{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;display:grid;grid-template-columns:44% 56%}
+.insight,.editor{padding:30px 35px;background:#edeeff;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.eyebrow,.blue,.export,#reset,.action,#sources a{color:var(--blue)}
+.orange{color:var(--warm)}
+#lead{font-size:clamp(30px,3.1vw,44px);font-weight:600;letter-spacing:-.055em;line-height:1.14;margin:14px 0 10px}
+.insight p{max-width:380px;line-height:1.56;font-size:16px;color:#47526b}
+.stats{margin:24px 0 0;border-top:1px solid #c8cde5;padding-top:17px;justify-content:start;gap:15%}
+.stats div{font-size:13px;color:#4f5872;white-space:nowrap}.stats span{display:block;font-weight:600;font-size:28px;letter-spacing:-1px;line-height:1.2;margin-bottom:3px}.stats div:last-child span{color:var(--ink)}
+article{padding:24px 32px 21px;align-self:center;min-width:0}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.75px;font-weight:600}
+.arrows{gap:7px}.arrows button{border:1px solid var(--line);height:31px;width:35px;border-radius:5px;font:18px var(--mono)}.arrows button:hover{background:var(--paper)}
+#plot svg{display:block;width:100%;height:auto;overflow:visible}
+#plot text{font-family:var(--mono)}
+#sources{font-size:13px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);flex-wrap:wrap}
+.calendar{margin-top:27px}
+.legend{gap:19px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i,.cell{width:12px;height:12px;background:#dce0e5;border-radius:3px}
+.up{background:#3d60d4!important}.down{background:#f2733c!important}.void{background:repeating-linear-gradient(135deg,#dfdfde 0,#dfdfde 2px,transparent 2px,transparent 4px)!important}
+#matrix{margin:18px 0;display:flex;flex-direction:column;gap:22px}
+.grid{display:grid;grid-template-columns:34px repeat(var(--columns), minmax(0,1fr));gap:4px}
+.cell{display:block;position:relative;width:100%;height:clamp(12px,1.13vw,16px)}
+button.cell:hover,button.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.grid label,.year{font:11px/1.2 var(--mono);align-self:center;cursor:default;color:#555f70}
+.year{white-space:nowrap;margin-top:4px;font-size:12px}
+.base,.export,#reset,.action{font-size:14px}.export,#reset,.action{font-weight:550}.base{color:var(--muted)}.export{white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 9px}
+summary{cursor:pointer;font-size:14px;font-weight:550}
+details p{max-width:830px;margin-top:12px;font-size:14px}
+footer.wrap{padding:18px 0 34px;font-size:13px}
+#audit .feature{margin-top:18px}#audit p{font-size:15px}
+#input{width:100%;resize:vertical;line-height:1.55;border:1px solid var(--line);border-radius:6px;padding:14px;color:var(--ink);font-family:var(--mono);margin:15px 0}
+#pick{position:absolute;opacity:0;width:1px;height:1px}
+.action:focus-within{outline:2px solid var(--blue)}
+.primary{background:var(--blue);color:white;padding:10px 17px;border-radius:6px;font-weight:550;font-size:14px}
+#description{font-size:13px!important;margin-top:15px}
+#result{margin:24px 0}
+#result b{font-weight:600;display:block;font:normal 48px/1.3 var(--serif);letter-spacing:-2px}
+#result p{margin-top:23px}
+#result .row{justify-content:flex-start;gap:32px}
+#impact{padding-top:28px}table{width:100%;border-collapse:collapse;margin-top:16px;font:14px var(--mono)}
+th,td{text-align:right;padding:10px 0;border-top:1px solid var(--line)}
+th{font:600 13px Arial,sans-serif;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+@media(max-width:950px){
+ .wrap{width:93%}.mast{height:67px}nav{gap:18px;margin-right:0}
+ .choices button{font-size:13px;padding:9px 10px}.question{flex-wrap:wrap}
+ .insight,.editor,article{padding:24px}.stats{gap:0;justify-content:space-between}
+ .insight p{font-size:15px}.grid{gap:3px}
+}
+@media(max-width:760px){
+ .mast{height:auto;display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:12px}
+ .brand{font-size:22px}.brand svg{width:27px}
+ nav{grid-row:2;grid-column:1/-1;gap:25px;height:44px}
+ .wrap{width:91%}.kicker{margin:23px 0 11px;gap:7px;font-size:10px}
+ .question{display:block;margin-bottom:17px}.choices{margin-top:17px;justify-content:space-between}
+ .choices button{flex:1;white-space:nowrap;padding:8px 6px}
+ .feature{display:block}.insight,.editor,article{padding:20px;border-right:none}.insight,.editor{border-bottom:1px solid var(--line)}
+ .stats{margin-top:15px;padding-top:13px}.stats span{font-size:24px}
+ .stats div{font-size:12px}#lead{margin:10px 0 6px;letter-spacing:-1.2px}
+ .insight p{font-size:14px}.top{flex-wrap:wrap;gap:10px}
+ .legend{font-size:12px;gap:8px 13px}.legend i{height:10px;width:10px}
+ .cell{height:16px}.grid{gap:4px}.grid label,.year{font-size:10px}
+ #sources,.base,footer.wrap{font-size:12px}h2{font-size:20px}
+ #result b{font-size:35px}#result .row{gap:20px}.export{font-size:13px}
+ table,th{font-size:11px}td{max-width:60px}#impact td:nth-child(2),#impact th:nth-child(2){display:none}
+}
+@media(max-width:400px){.grid{gap:3px}.eyebrow{font-size:11px}#lead{font-size:27px}.kicker{letter-spacing:.7px}#sources{font-size:11px}.brand{gap:6px}}
+footer a{white-space:nowrap}
+@media(max-width:480px){#plot text{font-size:20px}.grid .cell{border-radius:2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><svg viewBox="0 0 42 37" width="40" aria-hidden="true"><path fill="#3157d1" d="M0 3H10L21 22L32 3H42L21 37Z"/><path fill="#f07035" d="M12 0H31L21.5 16Z"/></svg>Vintage Gap</div>
+  <nav><button id="overview" aria-pressed="true">Revision map</button><button id="scoring" aria-pressed="false">Score forecasts</button></nav>
+  <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm" target="_blank" rel="noreferrer">BLS source →</a>
+</div></header>
+<main class="wrap">
+  <div class="kicker"><i></i> US nonfarm payrolls <span>/</span> <span id="period"></span></div>
+  <div class="question"><h1 id="title">Did payrolls grow?</h1>
+    <div class="choices" aria-label="Change the event threshold, in thousands of jobs">
+      <button data-level="0">&gt; 0</button><button data-level="100">&gt; 100k</button><button data-level="150">&gt; 150k</button><button data-level="200">&gt; 200k</button>
+    </div>
+  </div>
+  <section id="map">
+    <div class="feature">
+      <div class="insight">
+        <div class="eyebrow">First vs. third estimate</div>
+        <h2 id="lead" aria-live="polite"></h2><p id="message"></p>
+        <div class="stats"><div><span class="blue" id="up"></span>No → Yes</div><div><span class="orange" id="down"></span>Yes → No</div><div><span id="still"></span>Unchanged</div></div>
+      </div>
+      <article class="series">
+        <div class="row"><h2 id="month"></h2><div class="arrows"><button id="previous" aria-label="Previous changed month">←</button><button id="following" aria-label="Next changed month">→</button></div></div>
+        <div id="plot"></div>
+        <div id="sources"></div>
+      </article>
+    </div>
+    <section class="calendar">
+      <div class="row top"><h2>Every release pair</h2><div class="legend">
+        <span><i class="up"></i>No → Yes</span><span><i class="down"></i>Yes → No</span>
+        <span><i></i>Unchanged</span><span><i class="void"></i>No pair</span></div>
+      </div>
+      <div id="matrix" aria-label="Release calendar, use arrow keys to select a month"></div>
+      <div class="row base"><span id="focus">Choose a month to inspect all three releases.</span><button class="export" id="pairs">Download CSV ↓</button></div>
+    </section>
+  </section>
+  <section id="audit" hidden>
+    <p>Score the same probability estimates twice. Choose a threshold above, then use the historical baseline or paste your own file.</p>
+    <div class="feature">
+      <div class="editor">
+        <div class="row"><label for="input">Monthly probabilities</label><button id="reset">Load baseline</button></div>
+        <textarea id="input" rows="10" spellcheck="false"></textarea>
+        <div class="row"><label class="action">Open CSV<input id="pick" type="file" accept=".csv,text/csv"></label><button class="primary" id="run">Score forecasts →</button></div>
+        <p id="description"></p>
+      </div>
+      <article>
+        <div class="eyebrow">Brier score · lower is better</div>
+        <div id="result" aria-live="polite"></div>
+        <div class="row"><button class="export" id="results" hidden>Export scores ↓</button></div>
+      </article>
+    </div>
+    <div id="impact"></div>
+  </section>
+  <details><summary>How the data and scores work</summary>
+    <p>The US Bureau of Labor Statistics reports a seasonally adjusted change in nonfarm payroll employment for each reference month. Figures here are in thousands of jobs. The third estimate normally comes two months after the first and can still change with annual benchmarking.</p>
+    <p>A Yes requires a change strictly above the selected threshold. Equal counts as No. Months without a comparable first and third estimate are excluded. March and April 2003 were affected by survey redesign and October 2025 by a funding lapse. September 2025 has no standard second estimate.</p>
+    <p>A Brier score is the mean of (probability − outcome)², where Yes is 1 and No is 0. The same forecast can be right for one release and wrong for another. Define which release resolves a question before accepting forecasts.</p>
+    <p>Use comma-separated text with the header <code>month,threshold_k,p</code>. One row per month. The first field is the observation month, the second is the selected threshold in thousands, and the third is a probability from zero to one. Files stay in this browser.</p>
+  </details>
+</main>
+<footer class="wrap row"><span id="updated"></span><a href="https://www.bls.gov/opub/hom/ces/presentation.htm#revisions" target="_blank" rel="noreferrer">Methods →</a></footer>
+<script type="application/json" id="data">{"rows":[{"month":"1979-01","first":325,"second":184,"third":243},{"month":"1979-02","first":301,"second":308,"third":294},{"month":"1979-03","first":324,"second":422,"third":445},{"month":"1979-04","first":72,"second":4,"third":-15},{"month":"1979-05","first":171,"second":268,"third":291},{"month":"1979-06","first":97,"second":170,"third":225},{"month":"1979-07","first":44,"second":49,"third":87},{"month":"1979-08","first":2,"second":5,"third":49},{"month":"1979-09","first":135,"second":83,"third":41},{"month":"1979-10","first":306,"second":164,"third":179},{"month":"1979-11","first":218,"second":127,"third":118},{"month":"1979-12","first":317,"second":131,"third":141},{"month":"1980-01","first":305,"second":349,"third":411},{"month":"1980-02","first":141,"second":122,"third":193},{"month":"1980-03","first":-140,"second":-46,"third":-26},{"month":"1980-04","first":-479,"second":-311,"third":-193},{"month":"1980-05","first":-180,"second":-349,"third":-483},{"month":"1980-06","first":-514,"second":-495,"third":-421},{"month":"1980-07","first":-238,"second":-182,"third":-180},{"month":"1980-08","first":201,"second":242,"third":275},{"month":"1980-09","first":187,"second":223,"third":242},{"month":"1980-10","first":257,"second":228,"third":326},{"month":"1980-11","first":268,"second":207,"third":251},{"month":"1980-12","first":205,"second":155,"third":164},{"month":"1981-01","first":374,"second":374,"third":356},{"month":"1981-02","first":51,"second":163,"third":171},{"month":"1981-03","first":1,"second":62,"third":53},{"month":"1981-04","first":-220,"second":-215,"third":111},{"month":"1981-05","first":-16,"second":72,"third":106},{"month":"1981-06","first":-14,"second":19,"third":51},{"month":"1981-07","first":383,"second":351,"third":265},{"month":"1981-08","first":61,"second":49,"third":21},{"month":"1981-09","first":-54,"second":47,"third":132},{"month":"1981-10","first":-205,"second":-235,"third":-201},{"month":"1981-11","first":-237,"second":-333,"third":-310},{"month":"1981-12","first":-293,"second":-426,"third":-409},{"month":"1982-01","first":-237,"second":-274,"third":-234},{"month":"1982-02","first":97,"second":161,"third":140},{"month":"1982-03","first":-218,"second":-259,"third":-155},{"month":"1982-04","first":-167,"second":-311,"third":-221},{"month":"1982-05","first":-24,"second":68,"third":83},{"month":"1982-06","first":-141,"second":-306,"third":-327},{"month":"1982-07","first":-17,"second":-177,"third":-304},{"month":"1982-08","first":-211,"second":-267,"third":-223},{"month":"1982-09","first":-230,"second":-124,"third":-45},{"month":"1982-10","first":-263,"second":-389,"third":-407},{"month":"1982-11","first":-163,"second":-176,"third":-110},{"month":"1982-12","first":-166,"second":-215,"third":-185},{"month":"1983-01","first":339,"second":330,"third":355},{"month":"1983-02","first":-180,"second":-185,"third":-161},{"month":"1983-03","first":119,"second":196,"third":69},{"month":"1983-04","first":258,"second":273,"third":287},{"month":"1983-05","first":374,"second":315,"third":320},{"month":"1983-06","first":344,"second":411,"third":423},{"month":"1983-07","first":487,"second":358,"third":308},{"month":"1983-08","first":-411,"second":-417,"third":-417},{"month":"1983-09","first":733,"second":1018,"third":1116},{"month":"1983-10","first":320,"second":204,"third":236},{"month":"1983-11","first":370,"second":326,"third":268},{"month":"1983-12","first":231,"second":228,"third":244},{"month":"1984-01","first":287,"second":264,"third":331},{"month":"1984-02","first":386,"second":417,"third":427},{"month":"1984-03","first":143,"second":149,"third":212},{"month":"1984-04","first":407,"second":398,"third":391},{"month":"1984-05","first":232,"second":269,"third":319},{"month":"1984-06","first":301,"second":308,"third":367},{"month":"1984-07","first":302,"second":216,"third":215},{"month":"1984-08","first":159,"second":182,"third":173},{"month":"1984-09","first":139,"second":231,"third":284},{"month":"1984-10","first":441,"second":343,"third":347},{"month":"1984-11","first":303,"second":335,"third":340},{"month":"1984-12","first":309,"second":167,"third":187},{"month":"1985-01","first":348,"second":312,"third":364},{"month":"1985-02","first":119,"second":112,"third":116},{"month":"1985-03","first":381,"second":353,"third":319},{"month":"1985-04","first":217,"second":208,"third":210},{"month":"1985-05","first":345,"second":266,"third":301},{"month":"1985-06","first":80,"second":28,"third":52},{"month":"1985-07","first":243,"second":249,"third":234},{"month":"1985-08","first":288,"second":280,"third":270},{"month":"1985-09","first":128,"second":138,"third":240},{"month":"1985-10","first":414,"second":354,"third":342},{"month":"1985-11","first":182,"second":180,"third":242},{"month":"1985-12","first":320,"second":268,"third":285},{"month":"1986-01","first":566,"second":421,"third":410},{"month":"1986-02","first":226,"second":153,"third":160},{"month":"1986-03","first":192,"second":178,"third":55},{"month":"1986-04","first":206,"second":313,"third":299},{"month":"1986-05","first":149,"second":125,"third":135},{"month":"1986-06","first":-89,"second":-54,"third":-75},{"month":"1986-07","first":389,"second":279,"third":262},{"month":"1986-08","first":202,"second":156,"third":178},{"month":"1986-09","first":107,"second":165,"third":277},{"month":"1986-10","first":298,"second":260,"third":266},{"month":"1986-11","first":249,"second":239,"third":242},{"month":"1986-12","first":269,"second":225,"third":254},{"month":"1987-01","first":448,"second":319,"third":304},{"month":"1987-02","first":337,"second":236,"third":228},{"month":"1987-03","first":164,"second":155,"third":179},{"month":"1987-04","first":316,"second":280,"third":269},{"month":"1987-05","first":123,"second":74,"third":110},{"month":"1987-06","first":116,"second":103,"third":110},{"month":"1987-07","first":304,"second":296,"third":308},{"month":"1987-08","first":156,"second":152,"third":149},{"month":"1987-09","first":132,"second":121,"third":159},{"month":"1987-10","first":549,"second":536,"third":549},{"month":"1987-11","first":274,"second":263,"third":302},{"month":"1987-12","first":326,"second":311,"third":327},{"month":"1988-01","first":107,"second":174,"third":215},{"month":"1988-02","first":531,"second":517,"third":538},{"month":"1988-03","first":262,"second":296,"third":291},{"month":"1988-04","first":174,"second":249,"third":261},{"month":"1988-05","first":209,"second":221,"third":208},{"month":"1988-06","first":346,"second":532,"third":568},{"month":"1988-07","first":283,"second":200,"third":214},{"month":"1988-08","first":219,"second":169,"third":154},{"month":"1988-09","first":255,"second":304,"third":312},{"month":"1988-10","first":323,"second":238,"third":236},{"month":"1988-11","first":463,"second":404,"third":446},{"month":"1988-12","first":279,"second":221,"third":222},{"month":"1989-01","first":408,"second":415,"third":424},{"month":"1989-02","first":289,"second":280,"third":276},{"month":"1989-03","first":180,"second":171,"third":177},{"month":"1989-04","first":117,"second":206,"third":213},{"month":"1989-05","first":101,"second":207,"third":209},{"month":"1989-06","first":180,"second":250,"third":297},{"month":"1989-07","first":169,"second":184,"third":160},{"month":"1989-08","first":110,"second":88,"third":120},{"month":"1989-09","first":209,"second":201,"third":209},{"month":"1989-10","first":233,"second":93,"third":75},{"month":"1989-11","first":210,"second":222,"third":281},{"month":"1989-12","first":142,"second":96,"third":118},{"month":"1990-01","first":275,"second":332,"third":361},{"month":"1990-02","first":372,"second":356,"third":373},{"month":"1990-03","first":26,"second":103,"third":123},{"month":"1990-04","first":64,"second":-23,"third":-26},{"month":"1990-05","first":164,"second":356,"third":369},{"month":"1990-06","first":40,"second":155,"third":212},{"month":"1990-07","first":-219,"second":-89,"third":-89},{"month":"1990-08","first":-75,"second":-83,"third":-127},{"month":"1990-09","first":-101,"second":-52,"third":-1},{"month":"1990-10","first":-68,"second":-178,"third":-180},{"month":"1990-11","first":-267,"second":-259,"third":-267},{"month":"1990-12","first":-76,"second":-148,"third":-161},{"month":"1991-01","first":-232,"second":-233,"third":-191},{"month":"1991-02","first":-184,"second":-291,"third":-286},{"month":"1991-03","first":-206,"second":-241,"third":-258},{"month":"1991-04","first":-124,"second":-180,"third":-166},{"month":"1991-05","first":59,"second":119,"third":151},{"month":"1991-06","first":-50,"second":-21,"third":-2},{"month":"1991-07","first":-51,"second":-73,"third":-26},{"month":"1991-08","first":34,"second":77,"third":112},{"month":"1991-09","first":24,"second":48,"third":95},{"month":"1991-10","first":-1,"second":4,"third":7},{"month":"1991-11","first":-241,"second":-265,"third":-230},{"month":"1991-12","first":31,"second":3,"third":39},{"month":"1992-01","first":-91,"second":-149,"third":-122},{"month":"1992-02","first":164,"second":107,"third":106},{"month":"1992-03","first":19,"second":39,"third":58},{"month":"1992-04","first":126,"second":182,"third":177},{"month":"1992-05","first":68,"second":93,"third":119},{"month":"1992-06","first":-117,"second":-63,"third":-73},{"month":"1992-07","first":198,"second":177,"third":171},{"month":"1992-08","first":-83,"second":-128,"third":-109},{"month":"1992-09","first":-57,"second":-72,"third":12},{"month":"1992-10","first":27,"second":34,"third":74},{"month":"1992-11","first":105,"second":76,"third":75},{"month":"1992-12","first":64,"second":90,"third":106},{"month":"1993-01","first":106,"second":44,"third":113},{"month":"1993-02","first":365,"second":367,"third":338},{"month":"1993-03","first":-22,"second":-9,"third":26},{"month":"1993-04","first":119,"second":216,"third":255},{"month":"1993-05","first":209,"second":215,"third":238},{"month":"1993-06","first":13,"second":44,"third":43},{"month":"1993-07","first":162,"second":211,"third":237},{"month":"1993-08","first":-39,"second":-41,"third":-33},{"month":"1993-09","first":156,"second":162,"third":197},{"month":"1993-10","first":177,"second":147,"third":162},{"month":"1993-11","first":208,"second":202,"third":216},{"month":"1993-12","first":183,"second":190,"third":230},{"month":"1994-01","first":62,"second":-2,"third":-31},{"month":"1994-02","first":217,"second":198,"third":278},{"month":"1994-03","first":456,"second":464,"third":379},{"month":"1994-04","first":267,"second":358,"third":401},{"month":"1994-05","first":191,"second":252,"third":252},{"month":"1994-06","first":379,"second":356,"third":383},{"month":"1994-07","first":259,"second":251,"third":290},{"month":"1994-08","first":179,"second":246,"third":290},{"month":"1994-09","first":239,"second":248,"third":272},{"month":"1994-10","first":194,"second":164,"third":162},{"month":"1994-11","first":350,"second":488,"third":534},{"month":"1994-12","first":256,"second":210,"third":231},{"month":"1995-01","first":134,"second":176,"third":169},{"month":"1995-02","first":318,"second":345,"third":355},{"month":"1995-03","first":203,"second":177,"third":179},{"month":"1995-04","first":-9,"second":-7,"third":8},{"month":"1995-05","first":-101,"second":-46,"third":-62},{"month":"1995-06","first":215,"second":250,"third":299},{"month":"1995-07","first":55,"second":6,"third":28},{"month":"1995-08","first":249,"second":262,"third":263},{"month":"1995-09","first":121,"second":50,"third":94},{"month":"1995-10","first":116,"second":66,"third":68},{"month":"1995-11","first":166,"second":164,"third":212},{"month":"1995-12","first":151,"second":161,"third":145},{"month":"1996-01","first":-201,"second":-188,"third":-146},{"month":"1996-02","first":705,"second":624,"third":631},{"month":"1996-03","first":140,"second":178,"third":158},{"month":"1996-04","first":2,"second":163,"third":191},{"month":"1996-05","first":348,"second":365,"third":407},{"month":"1996-06","first":239,"second":220,"third":219},{"month":"1996-07","first":193,"second":228,"third":235},{"month":"1996-08","first":250,"second":241,"third":263},{"month":"1996-09","first":-40,"second":-35,"third":-2},{"month":"1996-10","first":210,"second":224,"third":261},{"month":"1996-11","first":118,"second":127,"third":181},{"month":"1996-12","first":262,"second":261,"third":231},{"month":"1997-01","first":271,"second":247,"third":259},{"month":"1997-02","first":339,"second":293,"third":314},{"month":"1997-03","first":175,"second":139,"third":182},{"month":"1997-04","first":142,"second":323,"third":327},{"month":"1997-05","first":138,"second":166,"third":163},{"month":"1997-06","first":217,"second":228,"third":222},{"month":"1997-07","first":316,"second":365,"third":384},{"month":"1997-08","first":49,"second":40,"third":52},{"month":"1997-09","first":215,"second":269,"third":300},{"month":"1997-10","first":284,"second":287,"third":291},{"month":"1997-11","first":404,"second":412,"third":429},{"month":"1997-12","first":370,"second":355,"third":354},{"month":"1998-01","first":358,"second":375,"third":399},{"month":"1998-02","first":310,"second":252,"third":259},{"month":"1998-03","first":-36,"second":-24,"third":82},{"month":"1998-04","first":262,"second":302,"third":320},{"month":"1998-05","first":296,"second":309,"third":328},{"month":"1998-06","first":205,"second":196,"third":189},{"month":"1998-07","first":66,"second":68,"third":118},{"month":"1998-08","first":365,"second":309,"third":322},{"month":"1998-09","first":69,"second":157,"third":172},{"month":"1998-10","first":116,"second":145,"third":164},{"month":"1998-11","first":267,"second":251,"third":277},{"month":"1998-12","first":378,"second":298,"third":314},{"month":"1999-01","first":245,"second":217,"third":217},{"month":"1999-02","first":275,"second":297,"third":335},{"month":"1999-03","first":46,"second":7,"third":83},{"month":"1999-04","first":234,"second":343,"third":321},{"month":"1999-05","first":11,"second":-5,"third":28},{"month":"1999-06","first":268,"second":273,"third":281},{"month":"1999-07","first":310,"second":338,"third":373},{"month":"1999-08","first":124,"second":103,"third":129},{"month":"1999-09","first":-8,"second":41,"third":103},{"month":"1999-10","first":310,"second":263,"third":284},{"month":"1999-11","first":234,"second":222,"third":257},{"month":"1999-12","first":315,"second":316,"third":309},{"month":"2000-01","first":387,"second":384,"third":394},{"month":"2000-02","first":43,"second":7,"third":27},{"month":"2000-03","first":416,"second":458,"third":527},{"month":"2000-04","first":340,"second":414,"third":410},{"month":"2000-05","first":231,"second":171,"third":171},{"month":"2000-06","first":11,"second":30,"third":57},{"month":"2000-07","first":-108,"second":-51,"third":-40},{"month":"2000-08","first":-105,"second":-91,"third":-79},{"month":"2000-09","first":252,"second":195,"third":195},{"month":"2000-10","first":137,"second":77,"third":66},{"month":"2000-11","first":94,"second":59,"third":53},{"month":"2000-12","first":105,"second":19,"third":36},{"month":"2001-01","first":268,"second":224,"third":289},{"month":"2001-02","first":135,"second":140,"third":136},{"month":"2001-03","first":-86,"second":-53,"third":59},{"month":"2001-04","first":-223,"second":-182,"third":-165},{"month":"2001-05","first":-19,"second":8,"third":41},{"month":"2001-06","first":-114,"second":-93,"third":-99},{"month":"2001-07","first":-42,"second":13,"third":18},{"month":"2001-08","first":-113,"second":-84,"third":-54},{"month":"2001-09","first":-199,"second":-213,"third":-165},{"month":"2001-10","first":-415,"second":-468,"third":-448},{"month":"2001-11","first":-331,"second":-371,"third":-355},{"month":"2001-12","first":-124,"second":-130,"third":-106},{"month":"2002-01","first":-89,"second":-126,"third":-109},{"month":"2002-02","first":66,"second":-2,"third":-4},{"month":"2002-03","first":58,"second":-21,"third":-5},{"month":"2002-04","first":43,"second":6,"third":-21},{"month":"2002-05","first":41,"second":24,"third":22},{"month":"2002-06","first":36,"second":66,"third":34},{"month":"2002-07","first":6,"second":67,"third":54},{"month":"2002-08","first":39,"second":107,"third":123},{"month":"2002-09","first":-43,"second":-13,"third":-84},{"month":"2002-10","first":-5,"second":86,"third":69},{"month":"2002-11","first":-40,"second":-88,"third":-81},{"month":"2002-12","first":-101,"second":-156,"third":-147},{"month":"2003-01","first":143,"second":185,"third":203},{"month":"2003-02","first":-308,"second":-357,"third":-353},{"month":"2003-05","first":-17,"second":-70,"third":-76},{"month":"2003-06","first":-30,"second":-72,"third":-83},{"month":"2003-07","first":-44,"second":-49,"third":-57},{"month":"2003-08","first":-93,"second":-41,"third":35},{"month":"2003-09","first":57,"second":125,"third":99},{"month":"2003-10","first":126,"second":137,"third":100},{"month":"2003-11","first":57,"second":43,"third":83},{"month":"2003-12","first":1,"second":16,"third":8},{"month":"2004-01","first":112,"second":97,"third":159},{"month":"2004-02","first":21,"second":46,"third":83},{"month":"2004-03","first":308,"second":337,"third":353},{"month":"2004-04","first":288,"second":346,"third":324},{"month":"2004-05","first":248,"second":235,"third":208},{"month":"2004-06","first":112,"second":78,"third":96},{"month":"2004-07","first":32,"second":73,"third":85},{"month":"2004-08","first":144,"second":128,"third":198},{"month":"2004-09","first":96,"second":139,"third":119},{"month":"2004-10","first":337,"second":303,"third":312},{"month":"2004-11","first":112,"second":137,"third":132},{"month":"2004-12","first":157,"second":133,"third":155},{"month":"2005-01","first":146,"second":132,"third":124},{"month":"2005-02","first":262,"second":243,"third":300},{"month":"2005-03","first":110,"second":146,"third":122},{"month":"2005-04","first":274,"second":274,"third":292},{"month":"2005-05","first":78,"second":104,"third":126},{"month":"2005-06","first":146,"second":166,"third":175},{"month":"2005-07","first":207,"second":242,"third":277},{"month":"2005-08","first":169,"second":211,"third":148},{"month":"2005-09","first":-35,"second":-8,"third":17},{"month":"2005-10","first":56,"second":44,"third":25},{"month":"2005-11","first":215,"second":305,"third":354},{"month":"2005-12","first":108,"second":140,"third":145},{"month":"2006-01","first":193,"second":170,"third":154},{"month":"2006-02","first":243,"second":225,"third":200},{"month":"2006-03","first":211,"second":200,"third":175},{"month":"2006-04","first":138,"second":126,"third":112},{"month":"2006-05","first":75,"second":92,"third":100},{"month":"2006-06","first":121,"second":124,"third":134},{"month":"2006-07","first":113,"second":121,"third":123},{"month":"2006-08","first":128,"second":188,"third":230},{"month":"2006-09","first":51,"second":148,"third":203},{"month":"2006-10","first":92,"second":79,"third":86},{"month":"2006-11","first":132,"second":154,"third":196},{"month":"2006-12","first":167,"second":206,"third":226},{"month":"2007-01","first":111,"second":146,"third":162},{"month":"2007-02","first":97,"second":113,"third":90},{"month":"2007-03","first":180,"second":177,"third":175},{"month":"2007-04","first":88,"second":80,"third":122},{"month":"2007-05","first":157,"second":190,"third":188},{"month":"2007-06","first":132,"second":126,"third":69},{"month":"2007-07","first":92,"second":68,"third":93},{"month":"2007-08","first":-4,"second":89,"third":93},{"month":"2007-09","first":110,"second":96,"third":44},{"month":"2007-10","first":166,"second":170,"third":159},{"month":"2007-11","first":94,"second":115,"third":60},{"month":"2007-12","first":18,"second":82,"third":41},{"month":"2008-01","first":-17,"second":-22,"third":-76},{"month":"2008-02","first":-63,"second":-76,"third":-83},{"month":"2008-03","first":-80,"second":-81,"third":-88},{"month":"2008-04","first":-20,"second":-28,"third":-67},{"month":"2008-05","first":-49,"second":-62,"third":-47},{"month":"2008-06","first":-62,"second":-51,"third":-100},{"month":"2008-07","first":-51,"second":-60,"third":-67},{"month":"2008-08","first":-84,"second":-73,"third":-127},{"month":"2008-09","first":-159,"second":-284,"third":-403},{"month":"2008-10","first":-240,"second":-320,"third":-423},{"month":"2008-11","first":-533,"second":-584,"third":-597},{"month":"2008-12","first":-524,"second":-577,"third":-681},{"month":"2009-01","first":-598,"second":-655,"third":-741},{"month":"2009-02","first":-651,"second":-651,"third":-681},{"month":"2009-03","first":-663,"second":-699,"third":-652},{"month":"2009-04","first":-539,"second":-504,"third":-519},{"month":"2009-05","first":-345,"second":-322,"third":-303},{"month":"2009-06","first":-467,"second":-443,"third":-463},{"month":"2009-07","first":-247,"second":-276,"third":-304},{"month":"2009-08","first":-216,"second":-201,"third":-154},{"month":"2009-09","first":-263,"second":-219,"third":-139},{"month":"2009-10","first":-190,"second":-111,"third":-127},{"month":"2009-11","first":-11,"second":4,"third":64},{"month":"2009-12","first":-85,"second":-150,"third":-109},{"month":"2010-01","first":-20,"second":-26,"third":14},{"month":"2010-02","first":-36,"second":-14,"third":39},{"month":"2010-03","first":162,"second":230,"third":208},{"month":"2010-04","first":290,"second":290,"third":313},{"month":"2010-05","first":431,"second":433,"third":432},{"month":"2010-06","first":-125,"second":-221,"third":-175},{"month":"2010-07","first":-131,"second":-54,"third":-66},{"month":"2010-08","first":-54,"second":-57,"third":-1},{"month":"2010-09","first":-95,"second":-41,"third":-24},{"month":"2010-10","first":151,"second":172,"third":210},{"month":"2010-11","first":39,"second":71,"third":93},{"month":"2010-12","first":103,"second":121,"third":152},{"month":"2011-01","first":36,"second":63,"third":68},{"month":"2011-02","first":192,"second":194,"third":235},{"month":"2011-03","first":216,"second":221,"third":194},{"month":"2011-04","first":244,"second":232,"third":217},{"month":"2011-05","first":54,"second":25,"third":53},{"month":"2011-06","first":18,"second":46,"third":20},{"month":"2011-07","first":117,"second":85,"third":127},{"month":"2011-08","first":0,"second":57,"third":104},{"month":"2011-09","first":103,"second":158,"third":210},{"month":"2011-10","first":80,"second":100,"third":112},{"month":"2011-11","first":120,"second":100,"third":157},{"month":"2011-12","first":200,"second":203,"third":223},{"month":"2012-01","first":243,"second":284,"third":275},{"month":"2012-02","first":227,"second":240,"third":259},{"month":"2012-03","first":120,"second":154,"third":143},{"month":"2012-04","first":115,"second":77,"third":68},{"month":"2012-05","first":69,"second":77,"third":87},{"month":"2012-06","first":80,"second":64,"third":45},{"month":"2012-07","first":163,"second":141,"third":181},{"month":"2012-08","first":96,"second":142,"third":192},{"month":"2012-09","first":114,"second":148,"third":132},{"month":"2012-10","first":171,"second":138,"third":137},{"month":"2012-11","first":146,"second":161,"third":247},{"month":"2012-12","first":155,"second":196,"third":219},{"month":"2013-01","first":157,"second":119,"third":148},{"month":"2013-02","first":236,"second":268,"third":332},{"month":"2013-03","first":88,"second":138,"third":142},{"month":"2013-04","first":165,"second":149,"third":199},{"month":"2013-05","first":175,"second":195,"third":176},{"month":"2013-06","first":195,"second":188,"third":172},{"month":"2013-07","first":162,"second":104,"third":89},{"month":"2013-08","first":169,"second":193,"third":238},{"month":"2013-09","first":148,"second":163,"third":175},{"month":"2013-10","first":204,"second":200,"third":200},{"month":"2013-11","first":203,"second":241,"third":274},{"month":"2013-12","first":74,"second":75,"third":84},{"month":"2014-01","first":113,"second":129,"third":144},{"month":"2014-02","first":175,"second":197,"third":222},{"month":"2014-03","first":192,"second":203,"third":203},{"month":"2014-04","first":288,"second":282,"third":304},{"month":"2014-05","first":217,"second":224,"third":229},{"month":"2014-06","first":288,"second":298,"third":267},{"month":"2014-07","first":209,"second":212,"third":243},{"month":"2014-08","first":142,"second":180,"third":203},{"month":"2014-09","first":248,"second":256,"third":271},{"month":"2014-10","first":214,"second":243,"third":261},{"month":"2014-11","first":321,"second":353,"third":423},{"month":"2014-12","first":252,"second":329,"third":329},{"month":"2015-01","first":257,"second":239,"third":201},{"month":"2015-02","first":295,"second":264,"third":266},{"month":"2015-03","first":126,"second":85,"third":119},{"month":"2015-04","first":223,"second":221,"third":187},{"month":"2015-05","first":280,"second":254,"third":260},{"month":"2015-06","first":223,"second":231,"third":245},{"month":"2015-07","first":215,"second":245,"third":223},{"month":"2015-08","first":173,"second":136,"third":153},{"month":"2015-09","first":142,"second":137,"third":145},{"month":"2015-10","first":271,"second":298,"third":307},{"month":"2015-11","first":211,"second":252,"third":280},{"month":"2015-12","first":292,"second":262,"third":271},{"month":"2016-01","first":151,"second":172,"third":168},{"month":"2016-02","first":242,"second":245,"third":233},{"month":"2016-03","first":215,"second":208,"third":186},{"month":"2016-04","first":160,"second":123,"third":144},{"month":"2016-05","first":38,"second":11,"third":24},{"month":"2016-06","first":287,"second":292,"third":271},{"month":"2016-07","first":255,"second":275,"third":252},{"month":"2016-08","first":151,"second":167,"third":176},{"month":"2016-09","first":156,"second":191,"third":208},{"month":"2016-10","first":161,"second":142,"third":135},{"month":"2016-11","first":178,"second":204,"third":164},{"month":"2016-12","first":156,"second":157,"third":155},{"month":"2017-01","first":227,"second":238,"third":216},{"month":"2017-02","first":235,"second":219,"third":232},{"month":"2017-03","first":98,"second":79,"third":50},{"month":"2017-04","first":211,"second":174,"third":207},{"month":"2017-05","first":138,"second":152,"third":145},{"month":"2017-06","first":222,"second":231,"third":210},{"month":"2017-07","first":209,"second":189,"third":138},{"month":"2017-08","first":156,"second":169,"third":208},{"month":"2017-09","first":-33,"second":18,"third":38},{"month":"2017-10","first":261,"second":244,"third":211},{"month":"2017-11","first":228,"second":252,"third":216},{"month":"2017-12","first":148,"second":160,"third":175},{"month":"2018-01","first":200,"second":239,"third":176},{"month":"2018-02","first":313,"second":326,"third":324},{"month":"2018-03","first":103,"second":135,"third":155},{"month":"2018-04","first":164,"second":159,"third":175},{"month":"2018-05","first":223,"second":244,"third":268},{"month":"2018-06","first":213,"second":248,"third":208},{"month":"2018-07","first":157,"second":147,"third":165},{"month":"2018-08","first":201,"second":270,"third":286},{"month":"2018-09","first":134,"second":118,"third":119},{"month":"2018-10","first":250,"second":237,"third":274},{"month":"2018-11","first":155,"second":176,"third":196},{"month":"2018-12","first":312,"second":222,"third":227},{"month":"2019-01","first":304,"second":311,"third":312},{"month":"2019-02","first":20,"second":33,"third":56},{"month":"2019-03","first":196,"second":189,"third":153},{"month":"2019-04","first":263,"second":224,"third":216},{"month":"2019-05","first":75,"second":72,"third":62},{"month":"2019-06","first":224,"second":193,"third":178},{"month":"2019-07","first":164,"second":159,"third":166},{"month":"2019-08","first":130,"second":168,"third":219},{"month":"2019-09","first":136,"second":180,"third":193},{"month":"2019-10","first":128,"second":156,"third":152},{"month":"2019-11","first":266,"second":256,"third":261},{"month":"2019-12","first":145,"second":147,"third":184},{"month":"2020-01","first":225,"second":273,"third":214},{"month":"2020-02","first":273,"second":275,"third":251},{"month":"2020-03","first":-701,"second":-881,"third":-1373},{"month":"2020-04","first":-20537,"second":-20687,"third":-20787},{"month":"2020-05","first":2509,"second":2699,"third":2725},{"month":"2020-06","first":4800,"second":4791,"third":4781},{"month":"2020-07","first":1763,"second":1734,"third":1761},{"month":"2020-08","first":1371,"second":1489,"third":1493},{"month":"2020-09","first":661,"second":672,"third":711},{"month":"2020-10","first":638,"second":610,"third":654},{"month":"2020-11","first":245,"second":336,"third":264},{"month":"2020-12","first":-140,"second":-227,"third":-306},{"month":"2021-01","first":49,"second":166,"third":233},{"month":"2021-02","first":379,"second":468,"third":536},{"month":"2021-03","first":916,"second":770,"third":785},{"month":"2021-04","first":266,"second":278,"third":269},{"month":"2021-05","first":559,"second":583,"third":614},{"month":"2021-06","first":850,"second":938,"third":962},{"month":"2021-07","first":943,"second":1053,"third":1091},{"month":"2021-08","first":235,"second":366,"third":483},{"month":"2021-09","first":194,"second":312,"third":379},{"month":"2021-10","first":531,"second":546,"third":648},{"month":"2021-11","first":210,"second":249,"third":647},{"month":"2021-12","first":199,"second":510,"third":588},{"month":"2022-01","first":467,"second":481,"third":504},{"month":"2022-02","first":678,"second":750,"third":714},{"month":"2022-03","first":431,"second":428,"third":398},{"month":"2022-04","first":428,"second":436,"third":368},{"month":"2022-05","first":390,"second":384,"third":386},{"month":"2022-06","first":372,"second":398,"third":293},{"month":"2022-07","first":528,"second":526,"third":537},{"month":"2022-08","first":315,"second":315,"third":292},{"month":"2022-09","first":263,"second":315,"third":269},{"month":"2022-10","first":261,"second":284,"third":263},{"month":"2022-11","first":263,"second":256,"third":290},{"month":"2022-12","first":223,"second":260,"third":239},{"month":"2023-01","first":517,"second":504,"third":472},{"month":"2023-02","first":311,"second":326,"third":248},{"month":"2023-03","first":236,"second":165,"third":217},{"month":"2023-04","first":253,"second":294,"third":217},{"month":"2023-05","first":339,"second":306,"third":281},{"month":"2023-06","first":209,"second":185,"third":105},{"month":"2023-07","first":187,"second":157,"third":236},{"month":"2023-08","first":187,"second":227,"third":165},{"month":"2023-09","first":336,"second":297,"third":262},{"month":"2023-10","first":150,"second":150,"third":105},{"month":"2023-11","first":199,"second":173,"third":182},{"month":"2023-12","first":216,"second":333,"third":290},{"month":"2024-01","first":353,"second":229,"third":256},{"month":"2024-02","first":275,"second":270,"third":236},{"month":"2024-03","first":303,"second":315,"third":310},{"month":"2024-04","first":175,"second":165,"third":108},{"month":"2024-05","first":272,"second":218,"third":216},{"month":"2024-06","first":206,"second":179,"third":118},{"month":"2024-07","first":114,"second":89,"third":144},{"month":"2024-08","first":142,"second":159,"third":78},{"month":"2024-09","first":254,"second":223,"third":255},{"month":"2024-10","first":12,"second":36,"third":43},{"month":"2024-11","first":227,"second":212,"third":261},{"month":"2024-12","first":256,"second":307,"third":323},{"month":"2025-01","first":143,"second":125,"third":111},{"month":"2025-02","first":151,"second":117,"third":102},{"month":"2025-03","first":228,"second":185,"third":120},{"month":"2025-04","first":177,"second":147,"third":158},{"month":"2025-05","first":139,"second":144,"third":19},{"month":"2025-06","first":147,"second":14,"third":-13},{"month":"2025-07","first":73,"second":79,"third":72},{"month":"2025-08","first":22,"second":-4,"third":-26},{"month":"2025-09","first":119,"second":null,"third":108},{"month":"2025-11","first":64,"second":56,"third":41},{"month":"2025-12","first":50,"second":48,"third":-17},{"month":"2026-01","first":130,"second":126,"third":160},{"month":"2026-02","first":-92,"second":-133,"third":-156},{"month":"2026-03","first":178,"second":185,"third":214},{"month":"2026-04","first":115,"second":179,"third":148},{"month":"2026-05","first":172,"second":129,"third":63},{"month":"2026-06","first":57,"second":20,"third":31},{"month":"2026-07","first":-23,"second":21,"third":-10},{"month":"2026-08","first":162,"second":133,"third":186},{"month":"2026-09","first":29,"second":60,"third":3}],"meta":{"url":"https://www.bls.gov/web/empsit/cesnaicsrev.htm","modified":"December 4, 2026","html_sha256":"b82c1817817b1dfa9a05c142d5a1b4a3de417eab75ad2b3cb06a9f32f543ff24","csv_sha256":"566cfe1404cc82def9e781eddccebf2f3130565369f3e1db61500b54813d927b","rows":570,"units":"thousands"}}</script><script>"use strict";
+
+const stepMonth = (m,n) => {
+  const x = Number(m.slice(0,4))*12 + Number(m.slice(-2))-1+n;
+  return Math.floor(x/12)+"-"+String(x%12+1).padStart(2,"0");
+};
+
+function baselineCSV(rows, threshold) {
+  // Use records known well before the target month, with no imputation.
+  const history = [];
+  let cursor=0;
+  const example=["month,threshold_k,p"];
+  for(const r of rows){
+    const cutoff=stepMonth(r.month,-3);
+    while (cursor<rows.length && rows[cursor].month<=cutoff) {
+      history.push(+(rows[cursor++].first>threshold));
+      if(history.length>36) history.shift();
+    }
+    if(history.length===36) example.push([r.month,threshold,(history.reduce((a,b)=>a+b)/36).toFixed(6)].join(","));
+  }
+  return example.join("\n");
+}
+
+function scoreForecasts(records, threshold, text) {
+  // Month, threshold and probability cannot contain commas or line breaks.
+  const fieldsOf = line => line.split(",").map(s => {
+    const value=s.trim();
+    return /^"[^"]*"$/.test(value) ? value.slice(1,-1).trim() : value;
+  });
+  const lines=text.trim().split(/\r\n?|\n/);
+  if (fieldsOf(lines.shift()).join(",")!=="month,threshold_k,p" || !lines.length) throw Error("Start with month,threshold_k,p and include at least one forecast.");
+  const seen=new Set();
+  const table=lines.map((line,i)=>{
+    const fields=fieldsOf(line);
+    const [date,t,value]=fields;
+    const r=records.get(date), p=Number(value);
+    if (!r||seen.has(date)) throw Error(`Row ${i+2} has an unknown or duplicate month.`);
+    if (t!==String(threshold)) throw Error(`Row ${i+2} uses a different threshold. Select the matching event first.`);
+    if (fields.length!==3 || !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(value) || !(p>=0 && p<=1))
+      throw Error(`Row ${i+2} needs a probability from 0 to 1.`);
+    seen.add(date);
+    const a=(p-(r.first>threshold))**2, b=(p-(r.third>threshold))**2;
+    return {date,p,a,b,delta:b-a,changed:(r.first>threshold)!==(r.third>threshold)};
+  });
+  const n=table.length;
+  const average=field=>table.reduce((sum,row)=>sum+row[field],0)/n;
+  const a=average("a"), b=average("b");
+  return {table,n,a,b};
+}
+
+if (typeof module !== "undefined") module.exports={baselineCSV,scoreForecasts};
+</script><script>"use strict";
+const $ = id => document.getElementById(id);
+const {rows, meta} = JSON.parse($("data").textContent);
+const names = "January February March April May June July August September October November December".split(" ");
+const records = new Map(rows.map(r => [r.month, r]));
+const last = rows[rows.length-1].month;
+const label = m => names[+m.slice(-2)-1] + " " + m.slice(0,4);
+const short = m => names[+m.slice(-2)-1].slice(0,3) + " " + m.slice(0,4);
+const pretty = n => n == null ? "N/A" : (n>0 ? "+" : n<0 ? "−" : "") + Math.abs(n).toLocaleString("en-US") + "k";
+const asPct = n => (100*n).toFixed(1)+"%";
+let threshold = 0, selected = "2025-06", flips=[], table=[], useBaseline=true;
+const direction = r => r.first <= threshold && r.third > threshold ? "up" :
+                        r.first > threshold && r.third <= threshold ? "down" : "";
+const desc = r => `${label(r.month)} · ${pretty(r.first)} → ${pretty(r.third)}`;
+$("period").textContent = rows[0].month.slice(0,4) + " – " + last.slice(0,4);
+$("updated").textContent = "BLS • Source updated " + meta.modified + " · Through " + short(last);
+
+function download(name, grid) {
+  const a = document.createElement("a");
+  const csv = grid.map(row=>row.join(",")).join("\r\n") + "\r\n";
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = name + ".csv";
+  a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href),1500);
+}
+$("pairs").onclick = () => download("payrolls-"+threshold, [
+  ["month","first_k","second_k","third_k","threshold_k","outcome_1","outcome_3","changed"],
+  ...rows.map(r=>[r.month,r.first,r.second,r.third,threshold,+ (r.first>threshold),+ (r.third>threshold),+!!direction(r)])]);
+
+// The two selected case studies link to the original publication for each dot.
+const archives = {
+  "2025-06":["07032025","08012025","09052025"],
+  "2023-09":["10062023","11032023","12082023"]
+};
+function plot(r) {
+  const values = [r.first, r.second, r.third];
+  const scale = values.filter(n=>n!=null).concat([threshold]);
+  const low = Math.min(...scale), high = Math.max(...scale);
+  const y = n => high===low ? 86 : 123 - (n-low)/(high-low)*85;
+  const x = i => 68 + i*192;
+  const coords = values.map((v,i)=> v==null ? "" : x(i)+","+y(v)).join(" ");
+  const text = (x,y,txt,size,fill) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${fill}">${txt}</text>`;
+  let svg = `<svg viewBox="0 0 520 185" role="img" aria-label="${desc(r)}. Second estimate ${pretty(r.second)}.">
+    <path d="M0 ${y(threshold)}H520" stroke="#aaaec0" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <polyline points="${coords}" fill="none" stroke="#1b2439" stroke-width="2.7" ${r.second==null ? 'stroke-dasharray="4 6"' : ""}/>`;
+  values.forEach((v,i)=>{
+    if (v!=null) {
+      const color = v>threshold ? "#2d50c3" : "#bd4c1b";
+      const labelY = y(v) + (v<=threshold && y(v)<107 ? 29 : -15);
+      svg += `<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="${color}" stroke="white" stroke-width="2.5"/>`;
+      svg += text(x(i),labelY,pretty(v),20,color);
+    } else svg += text(x(i),60,"N/A",18,"#566077");
+    svg += text(x(i),171,["First","Second","Third"][i],16,"#505972");
+  });
+  $("plot").innerHTML=svg+"</svg>";
+  const archived = archives[r.month];
+  if (archived) {
+    $("sources").innerHTML=archived.map(d => {
+      const date = names[+d.slice(0,2)-1].slice(0,3) + " " + Number(d.slice(2,4)) + ", " + d.slice(4);
+      return `<a href="https://www.bls.gov/news.release/archives/empsit_${d}.htm" target="_blank" rel="noreferrer">${date} →</a>`;
+    }).join("");
+  } else {
+    $("sources").innerHTML=`<span>${r.third>threshold ? "Yes" : "No"} on third release · ${pretty(r.third-r.first)} net revision</span><a target="_blank" rel="noreferrer" href="${meta.url}#${r.month.slice(0,4)}">BLS table →</a>`;
+  }
+}
+function select(m, moveFocus=false) {
+  const prior = $("m"+selected);
+  if (prior) {prior.setAttribute("aria-pressed","false"); prior.tabIndex=-1;}
+  selected=m;
+  const current=$("m"+m);
+  current.tabIndex=0;
+  current.setAttribute("aria-pressed","true");
+  if (moveFocus) current.focus({preventScroll:true});
+  const r=records.get(m);
+  $("month").textContent=label(m)+"  ·  "+(r.first>threshold?"Yes":"No")+" → "+(r.third>threshold?"Yes":"No");
+  $("focus").textContent=desc(r);
+  plot(r);
+}
+function step(dir) {
+  const choices = dir===1 ? flips : flips.slice().reverse();
+  const found = choices.find(r=>dir===1 ? r.month>selected : r.month<selected);
+  if(choices.length) select((found || choices[0]).month);
+}
+$("previous").onclick=()=>step(-1);
+$("following").onclick=()=>step(1);
+
+function matrix() {
+  const firstYear=+rows[0].month.slice(0,4);
+  const lastYear=+last.slice(0,4);
+  const capacity=innerWidth<530?16:innerWidth<840?24:48;
+  const years=lastYear-firstYear+1;
+  const chunk=Math.ceil(years/Math.ceil(years/capacity));
+  const container=$("matrix");
+  container.replaceChildren();
+  for (let start=firstYear; start<=lastYear; start+=chunk) {
+    const span=Math.min(chunk,lastYear-start+1);
+    const panel=document.createElement("div");
+    panel.className="grid";
+    panel.style.setProperty("--columns",span);
+    names.forEach((name,i)=>{
+      const title=document.createElement("label");
+      title.textContent=name.slice(0,3);
+      panel.append(title);
+      for (let y=start;y<start+span;y++) {
+        const m=y+"-"+String(i+1).padStart(2,"0");
+        const r=records.get(m);
+        const b=document.createElement(r?"button":"i");
+        b.className="cell "+(r?direction(r):"void");
+        if (r) {
+          b.id="m"+m;
+          b.title=desc(r);
+          b.tabIndex=-1;
+          b.setAttribute("aria-label",b.title);
+          b.setAttribute("aria-pressed","false");
+          b.onclick=()=>select(m);
+          b.onmouseenter=()=>{$("focus").textContent=b.title;};
+          b.onmouseleave=()=>{$("focus").textContent=desc(records.get(selected));};
+          b.onkeydown=e=>{
+            const jump={ArrowRight:12,ArrowLeft:-12,ArrowDown:1,ArrowUp:-1}[e.key];
+            if (!jump) return;
+            e.preventDefault();
+            let next=stepMonth(m,jump);
+            while(next>=rows[0].month && next<=last && !records.has(next)) next=stepMonth(next,jump);
+            if(records.has(next)) select(next,true);
+          };
+        }
+        panel.append(b);
+      }
+    });
+    panel.append(document.createElement("span"));
+    for(let j=0;j<span;j++){
+      const year=document.createElement("span");
+      year.className="year";
+      if((j%(capacity===48?6:4)===0 && j<span-3) || j===span-1)
+        year.textContent=start+j;
+      if(j===span-1) year.style.justifySelf="end";
+      panel.append(year);
+    }
+    container.append(panel);
+  }
+  select(selected);
+}
+
+function baseline() {
+  $("input").value=baselineCSV(rows,threshold);
+  useBaseline=true;
+  evaluate();
+}
+function clearScores() {
+  table=[];
+  $("result").textContent="Run the audit to score the current data.";
+  $("impact").replaceChildren();
+  $("description").textContent="Supply month,threshold_k,p in a plain CSV. Each month must match a published pair. Nothing is uploaded.";
+  $("results").hidden=true;
+}
+function evaluate() {
+  clearScores();
+  try {
+    const result=scoreForecasts(records,threshold,$("input").value);
+    table=result.table;
+    const {n,a,b}=result;
+    const changed=table.filter(t=>t.changed).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+    $("result").innerHTML=`<div class="row"><div>First estimate<b>${a.toFixed(4)}</b></div><div>Third estimate<b>${b.toFixed(4)}</b></div></div><p>${changed.length} of ${n} outcomes changed. ${Math.abs(a-b)<0.00005 ? "The absolute score difference is below 0.00005." : "The same forecasts scored "+Math.abs(a-b).toFixed(4)+" points "+(b>a?"higher":"lower")+" on the third release."}</p>`;
+    if(changed.length) $("impact").innerHTML=`<h2>Largest changes in squared error</h2>
+      <table><thead><tr><th>Month</th><th>Probability</th><th>First</th><th>Third</th><th>Change</th></tr></thead><tbody>${changed.slice(0,8).map(t=>`<tr><td>${t.date}</td><td>${asPct(t.p)}</td><td>${t.a.toFixed(4)}</td><td>${t.b.toFixed(4)}</td><td class="${t.delta>0?"orange":"blue"}">${t.delta>0?"+":""}${t.delta.toFixed(4)}</td></tr>`).join("")}</tbody></table>`;
+    $("results").hidden=false;
+    if(useBaseline) $("description").textContent="The baseline uses the share of Yes outcomes in the previous 36 comparable first estimates. A three-month lag keeps the target and its two immediate predecessors out of the sample.";
+  } catch (e) { $("result").textContent=e.message; }
+}
+$("results").onclick=()=>download("scores-"+threshold,[
+  ["month","threshold_k","p","first_loss","third_loss","delta"],
+  ...table.map(t=>[t.date,threshold,t.p,t.a,t.b,t.delta])]);
+$("run").onclick=evaluate;
+$("input").oninput=()=>{useBaseline=false; clearScores();};
+$("pick").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  useBaseline=false; clearScores(); $("input").value="";
+  if (file.size>200000) { $("result").textContent="Use a CSV under 200 KB.";return; }
+  try {
+    $("input").value=await file.text();
+    evaluate();
+  } catch {
+    $("result").textContent="Could not read the file. Choose a plain CSV file.";
+  } finally {
+    e.target.value="";
+  }
+};
+$("reset").onclick=baseline;
+
+function update(level) {
+  threshold=level;
+  document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.level===threshold));
+  $("title").textContent=level?`Did payrolls rise by over ${level}k?`:"Did payrolls grow?";
+  flips=rows.filter(r=>direction(r));
+  const up=flips.filter(r=>direction(r)==="up").length;
+  $("lead").textContent=`${flips.length} answers changed.`;
+  $("message").textContent=`For ${asPct(flips.length/rows.length)} of ${rows.length} months, the answer depends on which release you use to score a forecast.`;
+  $("up").textContent=up;
+  $("down").textContent=flips.length-up;
+  $("still").textContent=rows.length-flips.length;
+  selected=threshold===0&&records.has("2025-06")?"2025-06":(flips[flips.length-1] || rows[0]).month;
+  matrix();
+  if(useBaseline)baseline();else clearScores();
+}
+function route() {
+  const scoring=location.hash==="#score";
+  $("overview").setAttribute("aria-pressed",!scoring);
+  $("scoring").setAttribute("aria-pressed",scoring);
+  $("map").hidden=scoring;
+  $("audit").hidden=!scoring;
+  if(!scoring) matrix();
+}
+$("overview").onclick=()=>{location.hash="map";};
+$("scoring").onclick=()=>{location.hash="score";};
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>update(+b.dataset.level));
+window.addEventListener("hashchange",route);
+let frame;
+window.addEventListener("resize",()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(matrix);});
+update(0);
+route();
+</script>
+</body></html>

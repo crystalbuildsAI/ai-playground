@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vintage Gap — US payroll revisions</title>
+<meta name="description" content="Replay first and third BLS releases and test how different outcome definitions change your forecast scores.">
+<link rel="icon" href="data:,"><style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><svg viewBox="0 0 42 37" width="40" aria-hidden="true"><path fill="#3157d1" d="M0 3H10L21 22L32 3H42L21 37Z"/><path fill="#f07035" d="M12 0H31L21.5 16Z"/></svg>Vintage Gap</div>
+  <nav><button id="overview" aria-pressed="true">Revision map</button><button id="scoring" aria-pressed="false">Score forecasts</button></nav>
+  <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm" target="_blank" rel="noreferrer">BLS source →</a>
+</div></header>
+<main class="wrap">
+  <div class="kicker"><i></i> US nonfarm payrolls <span>/</span> <span id="period"></span></div>
+  <div class="question"><h1 id="title">Did payrolls grow?</h1>
+    <div class="choices" aria-label="Change the event threshold, in thousands of jobs">
+      <button data-level="0">&gt; 0</button><button data-level="100">&gt; 100k</button><button data-level="150">&gt; 150k</button><button data-level="200">&gt; 200k</button>
+    </div>
+  </div>
+  <section id="map">
+    <div class="feature">
+      <div class="insight">
+        <div class="eyebrow">First vs. third estimate</div>
+        <h2 id="lead" aria-live="polite"></h2><p id="message"></p>
+        <div class="stats"><div><span class="blue" id="up"></span>No → Yes</div><div><span class="orange" id="down"></span>Yes → No</div><div><span id="still"></span>Unchanged</div></div>
+      </div>
+      <article class="series">
+        <div class="row"><h2 id="month"></h2><div class="arrows"><button id="previous" aria-label="Previous changed month">←</button><button id="following" aria-label="Next changed month">→</button></div></div>
+        <div id="plot"></div>
+        <div id="sources"></div>
+      </article>
+    </div>
+    <section class="calendar">
+      <div class="row top"><h2>Every release pair</h2><div class="legend">
+        <span><i class="up"></i>No → Yes</span><span><i class="down"></i>Yes → No</span>
+        <span><i></i>Unchanged</span><span><i class="void"></i>No pair</span></div>
+      </div>
+      <div id="matrix" aria-label="Release calendar, use arrow keys to select a month"></div>
+      <div class="row base"><span id="focus">Choose a month to inspect all three releases.</span><button class="export" id="pairs">Download CSV ↓</button></div>
+    </section>
+  </section>
+  <section id="audit" hidden>
+    <p>Score the same probability estimates twice. Choose a threshold above, then use the historical baseline or paste your own file.</p>
+    <div class="feature">
+      <div class="editor">
+        <div class="row"><label for="input">Monthly probabilities</label><button id="reset">Load baseline</button></div>
+        <textarea id="input" rows="10" spellcheck="false"></textarea>
+        <div class="row"><label class="action">Open CSV<input id="pick" type="file" accept=".csv,text/csv"></label><button class="primary" id="run">Score forecasts →</button></div>
+        <p id="description"></p>
+      </div>
+      <article>
+        <div class="eyebrow">Brier score · lower is better</div>
+        <div id="result" aria-live="polite"></div>
+        <div class="row"><button class="export" id="results" hidden>Export scores ↓</button></div>
+      </article>
+    </div>
+    <div id="impact"></div>
+  </section>
+  <details><summary>How the data and scores work</summary>
+    <p>The US Bureau of Labor Statistics reports a seasonally adjusted change in nonfarm payroll employment for each reference month. Figures here are in thousands of jobs. The third estimate normally comes two months after the first and can still change with annual benchmarking.</p>
+    <p>A Yes requires a change strictly above the selected threshold. Equal counts as No. Months without a comparable first and third estimate are excluded. March and April 2003 were affected by survey redesign and October 2025 by a funding lapse. September 2025 has no standard second estimate.</p>
+    <p>A Brier score is the mean of (probability − outcome)², where Yes is 1 and No is 0. The same forecast can be right for one release and wrong for another. Define which release resolves a question before accepting forecasts.</p>
+    <p>Use comma-separated text with the header <code>month,threshold_k,p</code>. One row per month. The first field is the observation month, the second is the selected threshold in thousands, and the third is a probability from zero to one. Files stay in this browser.</p>
+  </details>
+</main>
+<footer class="wrap row"><span id="updated"></span><a href="https://www.bls.gov/opub/hom/ces/presentation.htm#revisions" target="_blank" rel="noreferrer">Methods →</a></footer>
+<script type="application/json" id="data">{{DATA}}</script><script>{{MODEL}}</script><script>{{SCRIPT}}</script>
+</body></html>
