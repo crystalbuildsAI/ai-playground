@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent Atlas · Forecasting research directory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#142f2a;font:15px/1.45 Arial,Helvetica,sans-serif}
+:root{--muted:#556b64;--border:#d7dfd7;--green:#0d6555;--lime:#d6fa93;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:#112a22}
+svg{flex:none;vertical-align:middle}h1,h2,p{margin:0}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd8731;outline-offset:2px}
+.wrap{width:min(1370px,92vw);margin:auto}
+header{background:#112f2a;color:#f8fcf5;position:relative;isolation:isolate;overflow:hidden}
+#terrain{position:absolute;right:0;bottom:0;height:100%;width:52%;z-index:-1}
+.mast,.facts,.actions,.row,.top,.controls,.tools,.control,.linkrow,.flag{display:flex;align-items:center}
+.mast,.top,.flag{justify-content:space-between;gap:10px}
+.mast{padding-top:23px;gap:12px}
+.label,.mast,.head{font:600 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.mast{color:var(--lime)}.stamp{color:#e2f0e4;letter-spacing:.4px;background:#112f2a;padding:4px 8px;border-radius:4px}
+h1{font:normal clamp(46px,4.5vw,74px)/1 Georgia,serif;letter-spacing:-2.7px;margin:13px 0 8px}
+header p{color:#e6f1e9;font-size:16px;max-width:70%}
+.facts{gap:28px;margin:21px 0 24px;color:#d5e3dd;font-size:14px}.facts strong{font:600 16px var(--mono);color:var(--lime);margin-right:5px}
+.controls{gap:9px;margin:24px 0 18px;flex-wrap:wrap}
+.control,select,.primary{background:#fff;border:1px solid #cfd9d2;border-radius:7px;height:42px;padding:0 12px;gap:8px;font-size:14px}
+.control:hover,select:hover{border-color:#689588}.control[aria-pressed=true]{background:#d5f2e1;color:var(--green);border-color:#8cbda3}
+.search{flex:1 1 200px;color:var(--muted)}input{border:0;width:100%;min-width:0;background:none;padding:8px 0}
+.primary{display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:600;border-color:transparent}.primary:hover{background:#09463c}
+.primary:disabled{opacity:.4;cursor:default}.top{margin:0 0 13px;position:relative;font-size:14px}
+summary{color:var(--green);font-weight:600}.help{background:#fff;border:1px solid var(--border);padding:16px;position:absolute;right:0;top:29px;width:min(445px,92vw);z-index:3;border-radius:8px;box-shadow:0 12px 32px #0f342118}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);align-items:start;gap:20px}
+.list,.profile{border:1px solid var(--border);border-radius:12px;background:white}
+.head,.open{display:grid;grid-template-columns:minmax(0,1fr) 22% 17% 13%;gap:6px;align-items:center;text-align:left;width:100%;padding:14px 0 14px 19px}
+.head{padding-right:44px;background:#ecf0ea;color:#556a64;border-radius:11px 11px 0 0;letter-spacing:.7px}
+.row{border-top:1px solid var(--border);position:relative}.row:last-child{border-radius:0 0 11px 11px}
+.row:hover{background:#f0f6ef}.row.active{background:#e1f3e7;box-shadow:inset 4px 0 0 var(--green)}
+.name{font-size:16px;letter-spacing:-.25px;font-weight:600;overflow-wrap:anywhere}
+small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.pill{padding:4px 8px;background:#ebf0ff;color:#344d92;border-radius:5px;font:500 12px/1.3 Arial,sans-serif;justify-self:start}
+.Retrieval{background:#f8ecd7;color:#81510c}.Evaluation{background:#eee9f6;color:#69448a}
+.open .date{font:13px var(--mono);color:#4b615a}.bars{display:inline-flex;gap:3px}.bars i{display:block;border-radius:2px;width:11px;height:15px;background:#dbe2de}.bars .on{background:#197b61}
+.save{width:44px;min-height:60px;flex:none;color:#6f847e}.save:hover,.save[aria-pressed=true]{color:var(--green)}
+[aria-pressed=true] svg{fill:currentColor}
+#right{position:sticky;top:16px}.profile{padding:24px;overflow-wrap:anywhere}
+.profile h2{font:normal 32px/1.1 Georgia,serif;letter-spacing:-1px;margin:12px 0 7px}
+.profile .label{color:var(--muted)}.profile .top{margin-bottom:0}.profile p{line-height:1.55;margin:6px 0}
+.id{font:12px/1.5 var(--mono);color:var(--muted)}
+.block{margin-top:21px}.question{background:#f2f7e9;padding:15px 17px;border-left:3px solid #a6c474;border-radius:0 6px 6px 0}
+.question p{margin-bottom:0}.flag{font-size:14px;padding:8px 0;border-bottom:1px solid #e8eee9}
+.flag b{color:var(--green);font-size:13px}.flag .unknown{color:var(--muted);font-weight:400}
+.linkrow{gap:13px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:19px}
+.revision{margin-top:18px;line-height:1.6}.empty{padding:38px;line-height:2}
+footer{font-size:13px;color:var(--muted);padding:22px 0 36px}#status{font-size:13px;color:var(--muted)}
+@media(max-width:1120px){.layout{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(315px,1fr)}.profile{padding:18px}.head,.open{grid-template-columns:minmax(0,1fr) 24% 16% 13%;padding-left:13px}.open .date{font-size:12px}.name{font-size:15px}.head{font-size:10px}.pill{font-size:11px}.control,select,.primary{font-size:13px;padding:0 9px}.bars i{width:9px}.search{flex-basis:175px}}
+@media(max-width:920px){.search{flex-basis:100%}.controls>*:not(.search){flex:auto;justify-content:center}.layout{display:block}.profile{position:static;background:#fbfdf7;border-radius:0;border:0;border-top:1px solid var(--border)}.open,.head{grid-template-columns:minmax(0,1fr) 24% 17% 11%}.wrap{width:94vw}#terrain{opacity:.5}header p{max-width:85%}}
+@media(max-width:580px){#terrain{width:80%;opacity:.35}.wrap{width:92vw}.mast{font-size:10px;letter-spacing:.4px}.stamp{padding:0}.facts{gap:13px;font-size:12px;justify-content:space-between}.facts strong{display:block;font-size:17px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0}.search,.primary{grid-column:1/-1}.controls>*{min-width:0;width:100%}header p{font-size:15px;max-width:100%}.head,.open{grid-template-columns:minmax(0,1fr) 29% 15%;padding-left:11px}.date{display:none}.pill{font-size:10px;padding:4px 5px}.name{font-size:14px}.bars i{width:8px}.profile h2{font-size:27px}.profile p{font-size:14px}.top{font-size:13px}.head{padding-right:39px}.save{width:39px}.help{right:0}.linkrow{font-size:13px}}
+</style>
+<header>
+<svg id="terrain" viewBox="0 0 790 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#d6fc9b" stop-opacity="0"/><stop offset=".45" stop-color="#b6e4a5" stop-opacity=".38"/><stop offset="1" stop-color="#caff8a" stop-opacity=".75"/></linearGradient></defs>
+<g id="contours" fill="none" stroke="url(#fade)" stroke-width=".9"></g>
+</svg>
+<div class="wrap">
+<div class="mast"><span>Research directory</span><span class="stamp" id="stamp"></span></div>
+<h1>Intent Atlas</h1>
+<p>Explore public projects in forecasting, historical search and AI evaluation.</p>
+<div class="facts" id="facts"></div>
+</div></header>
+<main class="wrap">
+<section class="controls" aria-label="Filters and actions">
+<label class="search control"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search projects" placeholder="Search names, topics or evidence"></label>
+<select id="track" aria-label="Focus area"><option value="">All focus areas</option><option>Forecasting</option><option>Retrieval</option><option>Evaluation</option></select>
+<select id="provider" aria-label="Source"><option value="">All sources</option><option>GitHub</option><option>Hugging Face</option></select>
+<select id="check" aria-label="Evidence filter"><option value="">All evidence</option><option value="cutoff">Time references</option><option value="repeat">Recurring work</option><option value="recent">Recent updates</option><option value="all">All three checks</option></select>
+<button id="saved" class="control" aria-pressed="false"></button>
+<button id="export" class="primary"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 12v5h14v-5"/></svg>Export CSV</button>
+</section>
+<div class="top">
+<div><strong id="count" aria-live="polite"></strong> <span id="status"></span></div>
+<details><summary>How ranking works</summary>
+<div class="help">Each project earns one check for a documented time reference, one for a recurring workflow and one for an update within 30 days of the snapshot. Ties use latest UTC day, then name. GitHub dates come from the latest default branch commit. Hugging Face dates reflect dataset edits. The first two checks use the cited example. Missing evidence stays unconfirmed. Purchasing plans remain unknown.</div>
+</details></div>
+<div class="layout">
+<section class="list" aria-label="Ranked projects">
+<div class="head"><span>Project</span><span>Focus</span><span class="date">Updated</span><span>Checks</span></div>
+<div id="rows"></div>
+</section>
+<div id="right"><aside class="profile" id="profile" aria-label="Project details"></aside></div>
+</div>
+<footer>Public evidence alone cannot establish purchasing intent. Export includes the filtered view. Shortlists stay in this browser when storage is available.</footer>
+<noscript>Enable JavaScript to explore this local snapshot.</noscript>
+</main>
+<script type="application/json" id="data">{"as_of":"2026-12-15","projects":[{"id":"openthomas/weather-forecasts","name":"OpenThomas","track":"Forecasting","signal":"The OpenThomas dataset card describes daily timestamped commits of weather forecasts for historical replay.","source":"https://huggingface.co/datasets/openthomas/weather-forecasts/blob/1020081317963284c510c649c011073491126c1f/README.md","question":"Can a saved forecast be reproduced from its commit alone, or would it also require the original weather bulletins?","cutoff":true,"repeat":true,"provider":"Hugging Face","key":"Hugging Face/openthomas/weather-forecasts","url":"https://huggingface.co/datasets/openthomas/weather-forecasts","api":"https://huggingface.co/api/datasets/openthomas/weather-forecasts","updated":"2026-12-15T02:59:15.000Z","revision":"1020081317963284c510c649c011073491126c1f","gated":false,"age":0,"recent":true,"score":3},{"id":"futurex-ai/Futurex-Past","name":"FutureX","track":"Forecasting","signal":"FutureX updates its historical question archive weekly. It records closing times and excludes events with unverifiable outcomes.","source":"https://huggingface.co/datasets/futurex-ai/Futurex-Past/blob/16f09b651a4135922a739f8abc0188f62d337a39/README.md","question":"How often can an archived question be reproduced using only the pages visible before its forecast window closed?","cutoff":true,"repeat":true,"provider":"Hugging Face","key":"Hugging Face/futurex-ai/Futurex-Past","url":"https://huggingface.co/datasets/futurex-ai/Futurex-Past","api":"https://huggingface.co/api/datasets/futurex-ai/Futurex-Past","updated":"2026-12-14T10:47:34.000Z","revision":"16f09b651a4135922a739f8abc0188f62d337a39","gated":false,"age":1,"recent":true,"score":3},{"id":"exa-labs/exa-py","name":"Exa Python SDK","track":"Retrieval","signal":"The beta monitoring example refreshes company data every seven days and separately backtests funding news over a fixed historical week.","source":"https://github.com/exa-labs/exa-py/blob/7c082f1ef5c0d875d66dea7955ce7f94712ac730/README.md","question":"Does a historical backtest return the same funding announcements as a saved monitor run over that week?","cutoff":true,"repeat":true,"provider":"GitHub","key":"GitHub/exa-labs/exa-py","url":"https://github.com/exa-labs/exa-py","api":"https://github.com/exa-labs/exa-py/commits/HEAD.atom","updated":"2026-12-02T11:08:07Z","revision":"7c082f1ef5c0d875d66dea7955ce7f94712ac730","gated":false,"age":13,"recent":true,"score":3},{"id":"amazon-science/chronos-forecasting","name":"Amazon Chronos","track":"Forecasting","signal":"The Chronos example uses timestamped electricity prices to forecast quantiles over the next 24 steps.","source":"https://github.com/amazon-science/chronos-forecasting/blob/d61af7c445eda57cc6839f26d987fb2c9919d63a/README.md","question":"Which inputs for the next 24 steps were observable when the price forecast was issued?","cutoff":true,"repeat":false,"provider":"GitHub","key":"GitHub/amazon-science/chronos-forecasting","url":"https://github.com/amazon-science/chronos-forecasting","api":"https://github.com/amazon-science/chronos-forecasting/commits/HEAD.atom","updated":"2026-12-15T16:10:43Z","revision":"d61af7c445eda57cc6839f26d987fb2c9919d63a","gated":false,"age":0,"recent":true,"score":2},{"id":"forecastingresearch/forecastbench","name":"ForecastBench","track":"Evaluation","signal":"ForecastBench updates its forecasting datasets and leaderboards nightly and compares model accuracy with human forecasts.","source":"https://github.com/forecastingresearch/forecastbench/blob/54693a03a1195b77e03053aab40e2e393d04801c/README.md","question":"Can one nightly release be reconstructed from its question set, source versions and model submission times?","cutoff":false,"repeat":true,"provider":"GitHub","key":"GitHub/forecastingresearch/forecastbench","url":"https://github.com/forecastingresearch/forecastbench","api":"https://github.com/forecastingresearch/forecastbench/commits/HEAD.atom","updated":"2026-12-15T13:03:06Z","revision":"54693a03a1195b77e03053aab40e2e393d04801c","gated":false,"age":0,"recent":true,"score":2},{"id":"webrecorder/pywb","name":"Webrecorder pywb","track":"Retrieval","signal":"The CDX API filters archived URL captures by an inclusive range of timestamps without loading the archive files.","source":"https://github.com/webrecorder/pywb/blob/652d9ba03e71f17b3f516561f86b524fb48b6084/docs/manual/cdxserver_api.rst","question":"How often can a pilot URL set return a capture within 24 hours before each forecast deadline?","cutoff":true,"repeat":false,"provider":"GitHub","key":"GitHub/webrecorder/pywb","url":"https://github.com/webrecorder/pywb","api":"https://github.com/webrecorder/pywb/commits/HEAD.atom","updated":"2026-12-15T11:37:05Z","revision":"652d9ba03e71f17b3f516561f86b524fb48b6084","gated":false,"age":0,"recent":true,"score":2},{"id":"FinzData/forecast-bench","name":"FinzData","track":"Forecasting","signal":"FinzData freezes each financial question with information public at its date, then releases answers after the events resolve.","source":"https://huggingface.co/datasets/FinzData/forecast-bench/blob/f86c0b7b010f903d196c1fd149d1f5118c855a91/README.md","question":"Which sources are hardest to verify when an issuer replaces an earlier filing or corrects a release?","cutoff":true,"repeat":false,"provider":"Hugging Face","key":"Hugging Face/FinzData/forecast-bench","url":"https://huggingface.co/datasets/FinzData/forecast-bench","api":"https://huggingface.co/api/datasets/FinzData/forecast-bench","updated":"2026-12-13T16:34:27.000Z","revision":"f86c0b7b010f903d196c1fd149d1f5118c855a91","gated":false,"age":2,"recent":true,"score":2},{"id":"Metaculus/forecasting-tools","name":"Metaculus Forecasting Tools","track":"Forecasting","signal":"The client example selects resolved questions by historical closing dates, scheduled resolution time and forecaster count.","source":"https://github.com/Metaculus/forecasting-tools/blob/4545d367259f7807e8dc57bc84541a43f70dbdb8/README.md","question":"Can a replay recover the question wording and available evidence as of each original forecast time?","cutoff":true,"repeat":false,"provider":"GitHub","key":"GitHub/Metaculus/forecasting-tools","url":"https://github.com/Metaculus/forecasting-tools","api":"https://github.com/Metaculus/forecasting-tools/commits/HEAD.atom","updated":"2026-12-11T19:56:48Z","revision":"4545d367259f7807e8dc57bc84541a43f70dbdb8","gated":false,"age":4,"recent":true,"score":2},{"id":"commoncrawl/cc-index-table","name":"Common Crawl Index Table","track":"Retrieval","signal":"The index examples count captures across monthly crawl archives and use SQL to select records for export.","source":"https://github.com/commoncrawl/cc-index-table/blob/8ae61347e2df1c8150519c24fd7c6d26a7d337c3/README.md","question":"What share of a sample of news URLs has a usable capture in each monthly partition?","cutoff":false,"repeat":true,"provider":"GitHub","key":"GitHub/commoncrawl/cc-index-table","url":"https://github.com/commoncrawl/cc-index-table","api":"https://github.com/commoncrawl/cc-index-table/commits/HEAD.atom","updated":"2026-12-07T22:06:39Z","revision":"8ae61347e2df1c8150519c24fd7c6d26a7d337c3","gated":false,"age":8,"recent":true,"score":2},{"id":"futuresearch-ai/BTF-3-open","name":"FutureSearch","track":"Retrieval","signal":"BTF-3 open pairs 216 binary questions with a frozen collection of 252,327 web pages captured when the questions were posed.","source":"https://huggingface.co/datasets/futuresearch-ai/BTF-3-open","question":"Which domains, if any, are missing from the frozen corpus? Check licensing before proposing additional coverage.","cutoff":true,"repeat":false,"provider":"Hugging Face","key":"Hugging Face/futuresearch-ai/BTF-3-open","url":"https://huggingface.co/datasets/futuresearch-ai/BTF-3-open","api":"https://huggingface.co/api/datasets/futuresearch-ai/BTF-3-open","updated":"2026-12-04T10:32:38.000Z","revision":"74aa70821044b15d3fc54dddcea0b3dd53c05a00","gated":true,"age":11,"recent":true,"score":2},{"id":"liqinye/Forecast-Dojo","name":"Forecast-Dojo","track":"Evaluation","signal":"Forecast-Dojo pairs each resolved market event with at least three historical forecast dates and contemporaneous probabilities.","source":"https://huggingface.co/datasets/liqinye/Forecast-Dojo/blob/e8b17d100f1874b9a9dd54f50b4d17301f36545d/README.md","question":"Would a fixed document set at each forecast date help isolate retrieval quality from changes in market odds?","cutoff":true,"repeat":false,"provider":"Hugging Face","key":"Hugging Face/liqinye/Forecast-Dojo","url":"https://huggingface.co/datasets/liqinye/Forecast-Dojo","api":"https://huggingface.co/api/datasets/liqinye/Forecast-Dojo","updated":"2026-10-11T02:37:01.000Z","revision":"e8b17d100f1874b9a9dd54f50b4d17301f36545d","gated":false,"age":65,"recent":false,"score":1},{"id":"SuperAGI/llm-vs-prediction-markets","name":"SuperAGI","track":"Evaluation","signal":"A price-blind forecasting study records news capture times and checksums of the article text shown to models.","source":"https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets/blob/da455cd2b82cc0f43b03e72a181076d072dc58a1/README.md","question":"How many articles change eligibility if crawl time replaces the publisher’s displayed date?","cutoff":true,"repeat":false,"provider":"Hugging Face","key":"Hugging Face/SuperAGI/llm-vs-prediction-markets","url":"https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets","api":"https://huggingface.co/api/datasets/SuperAGI/llm-vs-prediction-markets","updated":"2026-10-01T08:45:38.000Z","revision":"da455cd2b82cc0f43b03e72a181076d072dc58a1","gated":false,"age":75,"recent":false,"score":1},{"id":"facebookresearch/CRAG","name":"Meta CRAG","track":"Evaluation","signal":"CRAG records when each query and web search ran and includes last-modified timestamps for retrieved pages.","source":"https://github.com/facebookresearch/CRAG/blob/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md","question":"How often does a page modification postdate its query, and which answer categories are most affected?","cutoff":true,"repeat":false,"provider":"GitHub","key":"GitHub/facebookresearch/CRAG","url":"https://github.com/facebookresearch/CRAG","api":"https://github.com/facebookresearch/CRAG/commits/HEAD.atom","updated":"2025-06-14T20:40:14Z","revision":"ad1518887dd4d9ebcd7de95388c7a62751e7705c","gated":false,"age":549,"recent":false,"score":1},{"id":"dmis-lab/TemporalHead","name":"TemporalHead","track":"Evaluation","signal":"The lab separates temporal and invariant facts to investigate when language models recall time-specific knowledge.","source":"https://huggingface.co/datasets/dmis-lab/TemporalHead/blob/722a0d59bc7040ee3d53813cb4df81920345f23c/README.md","question":"Would dated external context change the experiment, or does the research require testing unaided recall?","cutoff":false,"repeat":false,"provider":"Hugging Face","key":"Hugging Face/dmis-lab/TemporalHead","url":"https://huggingface.co/datasets/dmis-lab/TemporalHead","api":"https://huggingface.co/api/datasets/dmis-lab/TemporalHead","updated":"2025-06-02T08:59:10.000Z","revision":"722a0d59bc7040ee3d53813cb4df81920345f23c","gated":false,"age":561,"recent":false,"score":0}],"days":30}</script>
+<script>
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const projects = data.projects;
+const mobile = matchMedia('(max-width:920px)');
+const storeKey='intent-atlas-shortlist-v1';
+const icon = '<svg width="17" height="19" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12v17l-6-4-6 4z"/></svg>';
+const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateText = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const link = (url,label) => '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>';
+let saved=new Set(), onlySaved=false, current=0, visible=[];
+try{saved = new Set(JSON.parse(localStorage.getItem(storeKey) || '[]'))}catch{}
+saved = new Set(projects.map(p=>p.key).filter(key=>saved.has(key)));
+$('stamp').textContent='Snapshot · '+dateText(data.as_of);
+$('facts').innerHTML='<span><strong>'+projects.length+'</strong>Projects</span><span><strong>'+projects.filter(p=>p.recent).length+'</strong>Recent updates</span><span><strong>'+projects.filter(p=>p.score===3).length+'</strong>Meet all checks</span>';
+for(let i=-20;i<46;i++){
+  const a=i*7.2;
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d','M-20 '+(215+a)+' C200 '+(165+a)+' 230 '+(40+a*1.3)+' 375 '+(107+a*.85)+' S520 '+(220+a*.4)+' 610 '+(108+a*.8)+' S740 '+(-40+a*1.4)+' 880 '+(108+a*1.5));
+  $('contours').append(path);
+}
+function profile(p){
+  const flags=[['Time references',p.cutoff],['Recurring workflow',p.repeat],['Updated within '+data.days+' days',p.recent]];
+  $('profile').innerHTML='<div class="top"><span class="label">Project brief</span><span class="pill '+p.track+'">'+p.track+'</span></div>'+
+    '<h2>'+esc(p.name)+'</h2><div class="id">'+esc(p.id)+'</div>'+
+    '<div class="block"><div class="label">Public evidence</div><p>'+esc(p.signal)+'</p></div>'+
+    '<div class="block question"><div class="label">Question to investigate</div><p>'+esc(p.question)+'</p></div>'+
+    '<div class="block">'+flags.map(([label,yes],i)=>'<div class="flag">'+label+'<b class="'+(yes?'':'unknown')+'">'+(yes?'✓ Yes':i===2?'No':'Unconfirmed')+'</b></div>').join('')+'</div>'+
+    '<div class="linkrow">'+link(p.source,'View evidence')+link(p.url,'Open project')+'</div>'+
+    '<small class="revision">Updated '+dateText(p.updated)+' · '+link(p.gated?p.api:p.url+'/commit/'+p.revision,p.gated?'Public metadata':p.revision.slice(0,7))+
+    (p.gated?'<br>Dataset access requires approval or acceptance of terms.':'')+'</small>';
+}
+function show(){
+  const q=$('search').value.trim().toLowerCase(), track=$('track').value, provider=$('provider').value, check=$('check').value;
+  visible=projects.filter(p=>(!onlySaved||saved.has(p.key))&&(!track||p.track===track)&&(!provider||p.provider===provider)&&(!check||(check==='all'?p.score===3:p[check]))&&[p.name,p.id,p.track,p.signal,p.question,p.provider].join(' ').toLowerCase().includes(q));
+  if(!visible.includes(projects[current]))current=projects.indexOf(visible[0]);
+  $('count').textContent=visible.length+' of '+projects.length+' projects';
+  $('saved').setAttribute('aria-pressed',String(onlySaved));
+  $('saved').innerHTML=icon+'Shortlist ('+saved.size+')';
+  $('export').disabled=!visible.length;
+  $('right').append($('profile'));
+  $('profile').hidden=!visible.length;
+  $('rows').innerHTML=visible.map(p=>{
+    const n=projects.indexOf(p), selected=n===current, marked=saved.has(p.key);
+    return '<div class="row '+(selected?'active':'')+'"><button class="open" data-open="'+n+'" aria-pressed="'+selected+'"><span class="name">'+esc(p.name)+'<small>'+p.provider+'</small></span><span class="pill '+p.track+'">'+p.track+'</span><span class="date">'+dateText(p.updated).replace(/ (\d{4})$/,'<small>$1</small>')+'</span><span class="bars" role="img" aria-label="'+p.score+' out of 3 checks" title="'+p.score+' of 3 checks">'+[1,2,3].map(k=>'<i class="'+(k<=p.score?'on':'')+'"></i>').join('')+'</span></button><button class="save" data-save="'+n+'" aria-pressed="'+marked+'" aria-label="Shortlist '+esc(p.name)+'" title="Toggle shortlist">'+icon+'</button></div>';
+  }).join('')||'<div class="empty">No matching projects.<br><button class="control" id="reset">Show every project</button></div>';
+  if(visible.length){
+    profile(projects[current]);
+    if(mobile.matches)document.querySelector('.active').after($('profile'));
+  }
+}
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.id==='reset'){for(const id of ['track','provider','check','search'])$(id).value='';onlySaved=false;show();return}
+  if(b.hasAttribute('data-open'))current=Number(b.dataset.open);
+  else if(b.hasAttribute('data-save')){
+    const key=projects[Number(b.dataset.save)].key;
+    if(saved.has(key))saved.delete(key);else saved.add(key);
+    try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{$('status').textContent=' · Saved for this tab'}
+  }else return;
+  show();
+  const target=document.querySelector(b.hasAttribute('data-open')?'[data-open="'+current+'"]':'[data-save="'+b.dataset.save+'"]');
+  target?.focus({preventScroll:true});
+  if(mobile.matches&&b.hasAttribute('data-open'))target?.scrollIntoView({block:'start'});
+});
+$('saved').onclick=()=>{onlySaved=!onlySaved;show()};
+$('search').oninput=show;
+for(const id of ['track','provider','check'])$(id).onchange=show;
+mobile.addEventListener('change',show);
+$('export').onclick=()=>{
+  const fields=['name','track','provider','id','score','cutoff','repeat','recent','updated','signal','question','source','url','revision'];
+  const quote=value=>{let s=String(value);if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+  const rows=[['snapshot','shortlisted',...fields],...visible.map(p=>[data.as_of,saved.has(p.key),...fields.map(k=>p[k])])];
+  const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='intent-atlas-'+data.as_of+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+show();
+</script>
+</html>

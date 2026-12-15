@@ -1,0 +1,72 @@
+[
+  {
+    "id": "futurex-ai/Futurex-Past",
+    "name": "FutureX",
+    "track": "Forecasting",
+    "signal": "FutureX updates its historical question archive weekly. It records closing times and excludes events with unverifiable outcomes.",
+    "source": "https://huggingface.co/datasets/futurex-ai/Futurex-Past/blob/16f09b651a4135922a739f8abc0188f62d337a39/README.md",
+    "question": "How often can an archived question be reproduced using only the pages visible before its forecast window closed?",
+    "cutoff": true,
+    "repeat": true
+  },
+  {
+    "id": "openthomas/weather-forecasts",
+    "name": "OpenThomas",
+    "track": "Forecasting",
+    "signal": "The OpenThomas dataset card describes daily timestamped commits of weather forecasts for historical replay.",
+    "source": "https://huggingface.co/datasets/openthomas/weather-forecasts/blob/1020081317963284c510c649c011073491126c1f/README.md",
+    "question": "Can a saved forecast be reproduced from its commit alone, or would it also require the original weather bulletins?",
+    "cutoff": true,
+    "repeat": true
+  },
+  {
+    "id": "futuresearch-ai/BTF-3-open",
+    "name": "FutureSearch",
+    "track": "Retrieval",
+    "signal": "BTF-3 open pairs 216 binary questions with a frozen collection of 252,327 web pages captured when the questions were posed.",
+    "source": "https://huggingface.co/datasets/futuresearch-ai/BTF-3-open",
+    "question": "Which domains, if any, are missing from the frozen corpus? Check licensing before proposing additional coverage.",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "FinzData/forecast-bench",
+    "name": "FinzData",
+    "track": "Forecasting",
+    "signal": "FinzData freezes each financial question with information public at its date, then releases answers after the events resolve.",
+    "source": "https://huggingface.co/datasets/FinzData/forecast-bench/blob/f86c0b7b010f903d196c1fd149d1f5118c855a91/README.md",
+    "question": "Which sources are hardest to verify when an issuer replaces an earlier filing or corrects a release?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "liqinye/Forecast-Dojo",
+    "name": "Forecast-Dojo",
+    "track": "Evaluation",
+    "signal": "Forecast-Dojo pairs each resolved market event with at least three historical forecast dates and contemporaneous probabilities.",
+    "source": "https://huggingface.co/datasets/liqinye/Forecast-Dojo/blob/e8b17d100f1874b9a9dd54f50b4d17301f36545d/README.md",
+    "question": "Would a fixed document set at each forecast date help isolate retrieval quality from changes in market odds?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "SuperAGI/llm-vs-prediction-markets",
+    "name": "SuperAGI",
+    "track": "Evaluation",
+    "signal": "A price-blind forecasting study records news capture times and checksums of the article text shown to models.",
+    "source": "https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets/blob/da455cd2b82cc0f43b03e72a181076d072dc58a1/README.md",
+    "question": "How many articles change eligibility if crawl time replaces the publisher’s displayed date?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "dmis-lab/TemporalHead",
+    "name": "TemporalHead",
+    "track": "Evaluation",
+    "signal": "The lab separates temporal and invariant facts to investigate when language models recall time-specific knowledge.",
+    "source": "https://huggingface.co/datasets/dmis-lab/TemporalHead/blob/722a0d59bc7040ee3d53813cb4df81920345f23c/README.md",
+    "question": "Would dated external context change the experiment, or does the research require testing unaided recall?",
+    "cutoff": false,
+    "repeat": false
+  }
+]

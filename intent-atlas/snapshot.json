@@ -1,0 +1,103 @@
+{
+  "as_of": "2026-12-15",
+  "projects": {
+    "GitHub/forecastingresearch/forecastbench": {
+      "api": "https://github.com/forecastingresearch/forecastbench/commits/HEAD.atom",
+      "url": "https://github.com/forecastingresearch/forecastbench",
+      "updated": "2026-12-15T13:03:06Z",
+      "revision": "54693a03a1195b77e03053aab40e2e393d04801c",
+      "gated": false
+    },
+    "GitHub/Metaculus/forecasting-tools": {
+      "api": "https://github.com/Metaculus/forecasting-tools/commits/HEAD.atom",
+      "url": "https://github.com/Metaculus/forecasting-tools",
+      "updated": "2026-12-11T19:56:48Z",
+      "revision": "4545d367259f7807e8dc57bc84541a43f70dbdb8",
+      "gated": false
+    },
+    "GitHub/amazon-science/chronos-forecasting": {
+      "api": "https://github.com/amazon-science/chronos-forecasting/commits/HEAD.atom",
+      "url": "https://github.com/amazon-science/chronos-forecasting",
+      "updated": "2026-12-15T16:10:43Z",
+      "revision": "d61af7c445eda57cc6839f26d987fb2c9919d63a",
+      "gated": false
+    },
+    "GitHub/facebookresearch/CRAG": {
+      "api": "https://github.com/facebookresearch/CRAG/commits/HEAD.atom",
+      "url": "https://github.com/facebookresearch/CRAG",
+      "updated": "2025-06-14T20:40:14Z",
+      "revision": "ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+      "gated": false
+    },
+    "GitHub/webrecorder/pywb": {
+      "api": "https://github.com/webrecorder/pywb/commits/HEAD.atom",
+      "url": "https://github.com/webrecorder/pywb",
+      "updated": "2026-12-15T11:37:05Z",
+      "revision": "652d9ba03e71f17b3f516561f86b524fb48b6084",
+      "gated": false
+    },
+    "GitHub/exa-labs/exa-py": {
+      "api": "https://github.com/exa-labs/exa-py/commits/HEAD.atom",
+      "url": "https://github.com/exa-labs/exa-py",
+      "updated": "2026-12-02T11:08:07Z",
+      "revision": "7c082f1ef5c0d875d66dea7955ce7f94712ac730",
+      "gated": false
+    },
+    "GitHub/commoncrawl/cc-index-table": {
+      "api": "https://github.com/commoncrawl/cc-index-table/commits/HEAD.atom",
+      "url": "https://github.com/commoncrawl/cc-index-table",
+      "updated": "2026-12-07T22:06:39Z",
+      "revision": "8ae61347e2df1c8150519c24fd7c6d26a7d337c3",
+      "gated": false
+    },
+    "Hugging Face/futurex-ai/Futurex-Past": {
+      "api": "https://huggingface.co/api/datasets/futurex-ai/Futurex-Past",
+      "url": "https://huggingface.co/datasets/futurex-ai/Futurex-Past",
+      "updated": "2026-12-14T10:47:34.000Z",
+      "revision": "16f09b651a4135922a739f8abc0188f62d337a39",
+      "gated": false
+    },
+    "Hugging Face/openthomas/weather-forecasts": {
+      "api": "https://huggingface.co/api/datasets/openthomas/weather-forecasts",
+      "url": "https://huggingface.co/datasets/openthomas/weather-forecasts",
+      "updated": "2026-12-15T02:59:15.000Z",
+      "revision": "1020081317963284c510c649c011073491126c1f",
+      "gated": false
+    },
+    "Hugging Face/futuresearch-ai/BTF-3-open": {
+      "api": "https://huggingface.co/api/datasets/futuresearch-ai/BTF-3-open",
+      "url": "https://huggingface.co/datasets/futuresearch-ai/BTF-3-open",
+      "updated": "2026-12-04T10:32:38.000Z",
+      "revision": "74aa70821044b15d3fc54dddcea0b3dd53c05a00",
+      "gated": true
+    },
+    "Hugging Face/FinzData/forecast-bench": {
+      "api": "https://huggingface.co/api/datasets/FinzData/forecast-bench",
+      "url": "https://huggingface.co/datasets/FinzData/forecast-bench",
+      "updated": "2026-12-13T16:34:27.000Z",
+      "revision": "f86c0b7b010f903d196c1fd149d1f5118c855a91",
+      "gated": false
+    },
+    "Hugging Face/liqinye/Forecast-Dojo": {
+      "api": "https://huggingface.co/api/datasets/liqinye/Forecast-Dojo",
+      "url": "https://huggingface.co/datasets/liqinye/Forecast-Dojo",
+      "updated": "2026-10-11T02:37:01.000Z",
+      "revision": "e8b17d100f1874b9a9dd54f50b4d17301f36545d",
+      "gated": false
+    },
+    "Hugging Face/SuperAGI/llm-vs-prediction-markets": {
+      "api": "https://huggingface.co/api/datasets/SuperAGI/llm-vs-prediction-markets",
+      "url": "https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets",
+      "updated": "2026-10-01T08:45:38.000Z",
+      "revision": "da455cd2b82cc0f43b03e72a181076d072dc58a1",
+      "gated": false
+    },
+    "Hugging Face/dmis-lab/TemporalHead": {
+      "api": "https://huggingface.co/api/datasets/dmis-lab/TemporalHead",
+      "url": "https://huggingface.co/datasets/dmis-lab/TemporalHead",
+      "updated": "2025-06-02T08:59:10.000Z",
+      "revision": "722a0d59bc7040ee3d53813cb4df81920345f23c",
+      "gated": false
+    }
+  }
+}

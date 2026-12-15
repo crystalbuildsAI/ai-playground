@@ -1,0 +1,72 @@
+[
+  {
+    "id": "forecastingresearch/forecastbench",
+    "name": "ForecastBench",
+    "track": "Evaluation",
+    "signal": "ForecastBench updates its forecasting datasets and leaderboards nightly and compares model accuracy with human forecasts.",
+    "source": "https://github.com/forecastingresearch/forecastbench/blob/54693a03a1195b77e03053aab40e2e393d04801c/README.md",
+    "question": "Can one nightly release be reconstructed from its question set, source versions and model submission times?",
+    "cutoff": false,
+    "repeat": true
+  },
+  {
+    "id": "Metaculus/forecasting-tools",
+    "name": "Metaculus Forecasting Tools",
+    "track": "Forecasting",
+    "signal": "The client example selects resolved questions by historical closing dates, scheduled resolution time and forecaster count.",
+    "source": "https://github.com/Metaculus/forecasting-tools/blob/4545d367259f7807e8dc57bc84541a43f70dbdb8/README.md",
+    "question": "Can a replay recover the question wording and available evidence as of each original forecast time?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "amazon-science/chronos-forecasting",
+    "name": "Amazon Chronos",
+    "track": "Forecasting",
+    "signal": "The Chronos example uses timestamped electricity prices to forecast quantiles over the next 24 steps.",
+    "source": "https://github.com/amazon-science/chronos-forecasting/blob/d61af7c445eda57cc6839f26d987fb2c9919d63a/README.md",
+    "question": "Which inputs for the next 24 steps were observable when the price forecast was issued?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "facebookresearch/CRAG",
+    "name": "Meta CRAG",
+    "track": "Evaluation",
+    "signal": "CRAG records when each query and web search ran and includes last-modified timestamps for retrieved pages.",
+    "source": "https://github.com/facebookresearch/CRAG/blob/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+    "question": "How often does a page modification postdate its query, and which answer categories are most affected?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "webrecorder/pywb",
+    "name": "Webrecorder pywb",
+    "track": "Retrieval",
+    "signal": "The CDX API filters archived URL captures by an inclusive range of timestamps without loading the archive files.",
+    "source": "https://github.com/webrecorder/pywb/blob/652d9ba03e71f17b3f516561f86b524fb48b6084/docs/manual/cdxserver_api.rst",
+    "question": "How often can a pilot URL set return a capture within 24 hours before each forecast deadline?",
+    "cutoff": true,
+    "repeat": false
+  },
+  {
+    "id": "exa-labs/exa-py",
+    "name": "Exa Python SDK",
+    "track": "Retrieval",
+    "signal": "The beta monitoring example refreshes company data every seven days and separately backtests funding news over a fixed historical week.",
+    "source": "https://github.com/exa-labs/exa-py/blob/7c082f1ef5c0d875d66dea7955ce7f94712ac730/README.md",
+    "question": "Does a historical backtest return the same funding announcements as a saved monitor run over that week?",
+    "cutoff": true,
+    "repeat": true
+  },
+  {
+    "id": "commoncrawl/cc-index-table",
+    "name": "Common Crawl Index Table",
+    "track": "Retrieval",
+    "signal": "The index examples count captures across monthly crawl archives and use SQL to select records for export.",
+    "source": "https://github.com/commoncrawl/cc-index-table/blob/8ae61347e2df1c8150519c24fd7c6d26a7d337c3/README.md",
+    "question": "What share of a sample of news URLs has a usable capture in each monthly partition?",
+    "cutoff": false,
+    "repeat": true
+  }
+]
