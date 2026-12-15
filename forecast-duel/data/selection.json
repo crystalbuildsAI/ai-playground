@@ -1,0 +1,152 @@
+[
+  {
+    "source": "manifold",
+    "id": "yZpALnnSSy",
+    "topic": "Sports",
+    "rule": "Boston must win the 2025 NBA Finals according to official league results."
+  },
+  {
+    "source": "manifold",
+    "id": "Nq5dlzEEpU",
+    "topic": "Sports",
+    "rule": "Only the overall Top Dog podium counts. The question is void if Carson does not compete."
+  },
+  {
+    "source": "manifold",
+    "id": "Znyy6p696A",
+    "topic": "Sports",
+    "rule": "A formal NFL rule change before preseason counts even if it bans pushing teammates forward only in some situations or takes effect later."
+  },
+  {
+    "source": "polymarket",
+    "id": "0xee49c41419021c5282902eabae4a3f58a9c3a7c20dadd8a389385509087eb881",
+    "topic": "Sports",
+    "rule": "The NHL decides the winner. Elimination from Stanley Cup contention settles the question immediately."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x4c9ccd1404d105968de9b1ff3226fbafdc0b6e402a26bbcad3a84a1b62296783",
+    "topic": "Sports",
+    "rule": "Elimination settles the question. A canceled season or one still unfinished after February 28, 2026, counts as Other."
+  },
+  {
+    "source": "polymarket",
+    "id": "0xeff54605054d6070060667186f674f6b1bb85413b0dea7ad510b252a45409f44",
+    "topic": "Culture",
+    "rule": "Austria’s entry must win the overall contest under official Eurovision rules, including any tiebreak."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x6fa38b11b1909151a7c1c3bdfb77b24716adbd7ecbe9904ed14a572886120e76",
+    "topic": "Culture",
+    "rule": "Box Office Mojo ranks domestic ticket sales earned during 2025 alone. Alphabetical order breaks an exact tie."
+  },
+  {
+    "source": "polymarket",
+    "id": "0xe87b10afe191706bb36b22526b65983e2a88a12ccce36827e857e16791973493",
+    "topic": "Culture",
+    "rule": "Only domestic earnings in calendar year 2025 count in Box Office Mojo’s rankings. Alphabetical order breaks ties."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x20a7cb88730bd709c39eff84e88c822b21a1707549e0bbb1c42751ee0c991fc1",
+    "topic": "Culture",
+    "rule": "Only professional jury points in the Grand Final count. Eurovision’s official rules break ties."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x6cb6468b0c5ea55d408c7dfbd66cb16b222093bf511e74669c8f06bb85027c58",
+    "topic": "Culture",
+    "rule": "An announced agreement for TikTok’s US business by June 30, 2025, ET qualifies even if the deal never closes. MrBeast can be a minority investor."
+  },
+  {
+    "source": "manifold",
+    "id": "tu2ouer9zq",
+    "topic": "Science",
+    "rule": "The AI must earn a gold score offline on unseen 2025 problems within human time limits. Reliable sources must report it within a month of the contest’s end."
+  },
+  {
+    "source": "metaculus",
+    "id": "17373",
+    "topic": "Science",
+    "rule": "By the end of 2025, a federal law must require all US holders of qualifying powerful AI models to secure them. Privacy protections alone do not qualify."
+  },
+  {
+    "source": "metaculus",
+    "id": "35268",
+    "topic": "Science",
+    "rule": "Copernicus at ECMWF must rank 2025 first for annual global mean surface air temperature."
+  },
+  {
+    "source": "metaculus",
+    "id": "17408",
+    "topic": "Science",
+    "rule": "The US court ruling must explicitly concern training data and impose a fine or payment to claimants of at least $100 million by the end of 2025."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x4502ea4d02add2af615bbce9318b8c6354c584a4a78fe95110ece52de31099d4",
+    "topic": "Science",
+    "rule": "NASA’s Sentry table must show at least 4% cumulative Earth impact probability for asteroid 2024 YR4 at any point through June 30, 2025, ET."
+  },
+  {
+    "source": "manifold",
+    "id": "D5o5fIGpQnjANdl2DxdU",
+    "topic": "Markets",
+    "rule": "Initial GDP estimates must show two consecutive quarters of contraction within 2025. Later revisions do not count."
+  },
+  {
+    "source": "manifold",
+    "id": "IglOIIg2AI",
+    "topic": "Markets",
+    "rule": "Compare consecutive trading day closes after April 4, 2025. The drop must exceed 5%. Intraday lows do not count."
+  },
+  {
+    "source": "metaculus",
+    "id": "12112",
+    "topic": "Markets",
+    "rule": "A US bankruptcy petition by Beyond Meat or its renamed equivalent counts upon filing. Subsidiaries and spin-offs are excluded."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x806963fb1a01b90ba87711a2f996ba125c934ed3c5a1e39e0836c94af69120ef",
+    "topic": "Markets",
+    "rule": "Only Binance BTCUSDT counts. Check each completed one-minute candle’s high from 8 pm ET on December 30, 2024, through the end of 2025 ET."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x05af636e0989accb08334a74f69e5368e0aa28fe498fd16a3ca991e6dc5ae2cc",
+    "topic": "Markets",
+    "rule": "Count exactly two cuts to the upper rate bound through the December meeting. A 50 basis point cut counts twice. A cut below 25 basis points counts once."
+  },
+  {
+    "source": "manifold",
+    "id": "AZNPqIQuA0",
+    "topic": "World",
+    "rule": "South Korea’s official 2025 fertility rate must exceed the 2023 figure of 0.72."
+  },
+  {
+    "source": "manifold",
+    "id": "h2h0QzCqqC",
+    "topic": "World",
+    "rule": "Public insults, belittling nicknames or expressions of personal dislike within a year of the election count, regardless of provocation."
+  },
+  {
+    "source": "infer",
+    "id": "1363",
+    "topic": "World",
+    "rule": "Voting in a national election must begin anywhere in Myanmar before July 1, 2025. Early voting qualifies even if other locations cancel."
+  },
+  {
+    "source": "polymarket",
+    "id": "0x3ad0371eb2adc9174872a91c34ebdb45a2449fb1e3306b36ebda7544cef3fca6",
+    "topic": "World",
+    "rule": "Only the next elected president counts. Acting presidents are excluded. If nobody is elected by February 28, 2026, ET, the market records Other."
+  },
+  {
+    "source": "metaculus",
+    "id": "34512",
+    "topic": "World",
+    "rule": "Credible sources must report a formal invocation by President Trump before January 1, 2026. A threat alone does not qualify."
+  }
+]

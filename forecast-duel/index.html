@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<title>Forecast Duel · A daily calibration game</title>
+<style>:root{--ink:#181b39;--blue:#343bb5;--dim:#65677d;--rule:#deded8;--pale:#f6f5ee;--lime:#f4ff94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.48 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-weight:600}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #db8506;outline-offset:4px}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(1080px,92vw);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+.bar,.intro,.status,.line,.row,footer,.entry,.bands{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{padding:20px 0}
+.mark,#help{display:flex;align-items:center;gap:11px}
+.mark{font:bold 25px/1 Georgia,serif;letter-spacing:-1px}
+#help{font-size:14px;padding:8px 0;gap:7px}
+#help span{border:1.5px solid;border-radius:50%;width:18px;height:18px;line-height:16px;font-size:12px}
+#help:hover,summary:hover,.subtle:hover{color:var(--blue);text-decoration:underline}
+.intro{margin:40px 0 28px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1,.question,.report h2{font:normal clamp(40px,5vw,56px)/1.04 Georgia,serif;letter-spacing:-.047em}
+.intro p{color:var(--dim);margin-top:11px;font-size:16px}
+nav{background:#e6e6de;border-radius:30px;padding:4px;display:flex}
+nav button{min-width:94px;padding:9px 20px;border-radius:24px;font-size:14px;color:#515465}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+nav button:hover:not([aria-pressed=true]){background:#dadacf}
+.layout{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(315px,1fr);gap:22px}
+#play,aside,dialog{border-radius:24px}
+#play{background:white;border:1px solid var(--rule);padding:32px 38px;min-width:0;box-shadow:0 3px 8px #15163204}
+aside{display:flex;flex-direction:column;background:#3037a3;color:white;overflow:hidden;min-width:0}
+.scorehead{padding:34px 28px 24px}
+.micro{font:bold 11px/1.45 ui-monospace,'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase}
+.scorehead .micro{color:var(--lime)}
+.scorehead h2{margin:10px 0 5px;font-size:24px;letter-spacing:-.045em}
+.scorehead p{font-size:14px;color:#dfdfff}
+#board{margin:0 28px}
+.row{border-top:1px solid #ffffff35;padding:15px 0;gap:10px;font-size:14px;font-weight:600}
+.row small{display:block;font-weight:400;color:#d9dafe;font-size:12px}
+.row b{margin-left:auto;font:500 21px/1.2 ui-monospace,monospace;letter-spacing:-.06em}
+.badge{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#dadcfb;color:#232887}
+.badge.you{background:var(--lime)}.badge.claude{background:#ffb692}
+.row:first-child b{color:var(--lime)}
+.art{margin-top:auto;width:100%;line-height:0}
+.art svg{width:100%;height:auto}
+.status{color:var(--dim);gap:8px}
+.status .topic{background:#eeedff;color:var(--blue);padding:6px 12px;border-radius:30px}
+.bands{gap:4px;width:94px}
+.bands i{flex:1;background:#e1e2e8;height:5px;border-radius:12px}
+.bands .done{background:var(--blue)}
+.bands .now{background:#9399ef}
+.status .counter{margin-left:auto}
+.question{font-size:clamp(28px,3vw,37px);line-height:1.16;letter-spacing:-.032em;margin:24px 0 14px;overflow-wrap:anywhere}
+details{color:var(--dim);font-size:14px}
+summary{cursor:pointer;width:fit-content}
+details p{padding:9px 0}
+.clue{margin-top:17px;display:flex;gap:8px;align-items:center;color:#595b72;font-size:14px;flex-wrap:wrap}
+.clue svg{color:var(--blue)}
+.clue strong{color:var(--blue)}
+.form,.reveal{border-top:1px solid var(--rule);margin-top:24px;padding-top:18px}
+.line{font-weight:600;font-size:15px}
+output{font-size:30px;letter-spacing:-.06em;color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{cursor:pointer;width:100%;margin:0;display:block;appearance:none;height:36px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(to right,var(--blue) var(--pos),#e7e7ef var(--pos))}
+input[type=range]::-webkit-slider-thumb{appearance:none;border-radius:50%;width:25px;height:25px;background:white;border:6px solid var(--blue);margin-top:-8.5px;box-shadow:0 2px 4px #16182a2c}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#e7e7ef}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{border-radius:50%;background:white;border:6px solid var(--blue)}
+.ends{font-size:13px;color:var(--dim);font-weight:500}
+.cta{margin-top:23px;padding:15px 20px;border-radius:12px;background:var(--blue);color:white;width:100%;display:flex;justify-content:center;align-items:center;gap:15px;font-size:16px}
+.cta:hover{background:#252b8d}
+.reveal h2{font:bold 26px/1.2 Georgia,serif}
+.reveal p,.report p,.entry{color:var(--dim);font-size:14px;margin-top:8px}
+.report h2{margin:16px 0;font-size:36px}
+.entry{padding:11px 0;align-items:flex-start;border-top:1px solid var(--rule)}
+.entry a{max-width:68%;font-size:14px;color:var(--ink)}
+.entry span{white-space:nowrap;text-align:right}
+.entry b{display:block;color:var(--ink)}
+.subtle{font-size:14px;margin:16px auto 0;display:block;text-decoration:underline}
+footer{padding:26px 0 32px;align-items:flex-start;color:var(--dim);font-size:12px}
+dialog{border:none;background:white;color:var(--ink);max-width:min(500px,92vw);padding:32px}
+dialog::backdrop{background:#15162b88}
+dialog p{margin-top:14px;font-size:15px}
+.close{font-size:24px;float:right}
+@media(max-width:900px){#play{padding:26px}.layout{gap:15px}.intro{margin:24px 0}.row{font-size:13px}}
+@media(max-width:760px){
+  .wrap{width:min(94%,580px)}.bar{padding:15px 4px}.mark{font-size:21px;gap:7px}.mark svg{width:30px;height:30px}
+  .intro{margin:24px 4px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .intro>div{display:contents}.intro p{grid-row:2;grid-column:1/-1;margin:0;font-size:14px}
+  h1{font-size:clamp(25px,6.5vw,36px)}nav button{min-width:unset;padding:7px 11px;font-size:12px}
+  #play{padding:23px 20px}.layout{display:block}.question{font-size:27px;margin:20px 0 12px}
+  aside{margin-top:15px;position:relative}.scorehead{padding:22px 22px 18px}.scorehead h2{margin:4px 0;font-size:20px}
+  #board{margin:0 22px 8px}.art{position:absolute;top:0;right:0;width:29%;pointer-events:none}.art svg{max-height:76px}
+  .micro{font-size:10px}.bands{width:64px}.clue{font-size:13px;gap:5px}
+  footer{flex-direction:column;gap:8px}#help{font-size:13px}.status .topic{padding:5px 8px}
+}
+@media(max-width:390px){.art,.bands{display:none}.intro{display:flex;flex-wrap:wrap}.intro p{order:3}.entry{flex-direction:column}.entry a{max-width:100%}.entry span{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="mark"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="11" fill="#343bb5"/>
+      <path fill="#f4ff94" d="M20 3 23 14 32 8 26 17 37 20 26 23 32 32 23 26 20 37 17 26 8 32 14 23 3 20 14 17 8 8 17 14Z"/>
+      <circle cx="20" cy="20" r="3" fill="#343bb5"/></svg>Forecast Duel</div>
+    <button id="help"><span>?</span> How to play</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="heading">The daily five</h1>
+    <p id="subtitle">Rewind to 11 May 2025. Forecast five events alongside two AI models.</p></div>
+    <nav aria-label="Round type"><button id="daily">Daily</button><button id="practice">Practice</button></nav>
+  </div>
+  <div class="layout">
+    <section id="play" aria-label="Forecasting round"></section>
+    <aside aria-label="Round scorecard">
+      <div class="scorehead">
+        <div class="micro">Live scorecard</div>
+        <h2>Mean Brier score</h2>
+        <p>Lower is better. A perfect score is 0.</p>
+      </div>
+      <div id="board" aria-live="polite"></div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 360 175" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="lines" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 1H4" stroke="#212185" opacity=".5"/></pattern>
+            <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="1" cy="1" r=".8" fill="#151974"/></pattern>
+          </defs>
+          <g fill="none" stroke="#969df6" stroke-width=".8">
+            <circle cx="244" cy="117" r="72"/><circle cx="244" cy="117" r="91"/><circle cx="244" cy="117" r="110"/>
+          </g>
+          <circle cx="244" cy="117" r="57" fill="#f4ff94"/>
+          <path fill="#a7acfa" d="M0 120Q58 103 115 116T228 112Q292 77 360 104V175H0"/>
+          <path fill="url(#lines)" d="M0 120Q58 103 115 116T228 112Q292 77 360 104V175H0"/>
+          <path fill="#686ed2" d="M0 111Q50 79 104 104T230 136Q280 152 360 123V175H0"/>
+          <path fill="url(#dots)" d="M0 111Q50 79 104 104T230 136Q280 152 360 123V175H0"/>
+          <path fill="#171b70" d="M0 142Q68 162 140 139T258 136Q321 150 360 129V175H0"/>
+          <path fill="none" stroke="#fff" stroke-dasharray="3 5" opacity=".82" d="M42 136Q103 4 253 52"/>
+          <path fill="#f4ff94" d="M123 33Q125 49 139 51Q125 53 123 69Q121 53 107 51Q121 49 123 33M302 28Q303 35 310 36Q303 37 302 44Q301 37 294 36Q301 35 302 28"/>
+          <g fill="white"><circle cx="43" cy="136" r="4"/><circle cx="253" cy="52" r="3"/><circle cx="69" cy="27" r="1.8"/><circle cx="195" cy="30" r="2"/></g>
+        </svg>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div>Adapted from <a href="https://forecastbench.org/datasets/" target="_blank" rel="noopener">ForecastBench</a> · © 2024–2025 Forecasting Research Institute · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+    <div id="local">Retrospective practice · Local only</div>
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="dialog-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="dialog-title">How to play</h2>
+  <p>Imagine it’s 11 May 2025. Set your chance of a Yes outcome, then lock it in to reveal the result and both model forecasts. See the rule on each card before guessing.</p>
+  <p><b>Scoring.</b> Subtract the result (Yes = 1, No = 0) from your probability and square it. A 70% forecast scores 0.09 for Yes or 0.49 for No. We average these penalties over the same questions for all three players.</p>
+  <p><b>Historical context.</b> The 1 May snapshot was available to both models. We use ForecastBench’s zero-shot runs with frozen values for GPT-4.1 and Claude 3.7 Sonnet. Market rules and outcomes follow the archive. You may already know what happened, so use this for practice.</p>
+  <p><b>Five-day rotation.</b> The daily round changes at midnight UTC on reload and repeats after five days. Practice rounds use the same 25 questions. Daily answers stay in this browser when storage is available.</p>
+</dialog>
+<script>
+const data = {"due":"2025-05-11","freeze":"2025-05-01","revision":"346e4ed36b2bd620febdf13be7233d0c620c94f0","archive":"https://forecastbench.org/assets/data/processed-forecast-sets/processed_forecast_sets.tar.gz","hashes":{"question_sets/2025-05-11-llm.json":"872c9c2bb7ca1fb6bb729809985e2d79699a75689a776900515d5c07a1164612","resolution_sets/2025-05-11_resolution_set.json":"fe94d29766937f4e91b39e53c700003a00904901821c78c089ce6fca0e4f7752","2025-05-11/2025-05-11.OpenAI.gpt-4.1-2025-04-14_zero_shot_with_freeze_values.json":"05885c2c32bc47c5a223e08fc9337c7823bbb8d38257de1c9d724c84202c547c","2025-05-11/2025-05-11.Anthropic.claude-3-7-sonnet-20250219_zero_shot_with_freeze_values.json":"bf2f2e4bf6f717f75006b05f99f13e8f4a6e20cb1441533dd68c32eb1d58e49f"},"models":["GPT-4.1-2025-04-14 (zero shot with freeze values)","Claude-3-7-Sonnet-20250219 (zero shot with freeze values)"],"cards":[{"source":"manifold","id":"yZpALnnSSy","topic":"Sports","rule":"Boston must win the 2025 NBA Finals according to official league results.","title":"Boston Celtics win the 2025 NBA Championship","url":"https://manifold.markets/kenmichaels/boston-celtics-win-the-2025-nba-cha","market":0.29073364696931403,"resolved":"2025-05-17","result":0,"forecasts":[0.285,0.35]},{"source":"manifold","id":"Nq5dlzEEpU","topic":"Sports","rule":"Only the overall Top Dog podium counts. The question is void if Carson does not compete.","title":"Will Carson the Terrier place top 3 in the 2025 World Dog Surfing Championships?","url":"https://manifold.markets/Ziddletwix/will-carson-the-terrier-place-top-3","market":0.33630045402336,"resolved":"2025-08-01","result":0,"forecasts":[0.34,0.35]},{"source":"manifold","id":"Znyy6p696A","topic":"Sports","rule":"A formal NFL rule change before preseason counts even if it bans pushing teammates forward only in some situations or takes effect later.","title":"Will the NFL ban the Tush Push before next season?","url":"https://manifold.markets/10thOfficial/will-the-nfl-ban-the-tush-push-befo-QRhhslRsp5","market":0.148277577945458,"resolved":"2025-05-22","result":0,"forecasts":[0.15,0.15]},{"source":"polymarket","id":"0xee49c41419021c5282902eabae4a3f58a9c3a7c20dadd8a389385509087eb881","topic":"Sports","rule":"The NHL decides the winner. Elimination from Stanley Cup contention settles the question immediately.","title":"Will the Florida Panthers win the 2025 Stanley Cup?","url":"https://polymarket.com/market/will-the-florida-panthers-win-the-2025-stanley-cup","market":0.17500000000000002,"resolved":"2025-06-18","result":1,"forecasts":[0.19,0.175]},{"source":"polymarket","id":"0x4c9ccd1404d105968de9b1ff3226fbafdc0b6e402a26bbcad3a84a1b62296783","topic":"Sports","rule":"Elimination settles the question. A canceled season or one still unfinished after February 28, 2026, counts as Other.","title":"Will the Toronto Blue Jays win the 2025 World Series?","url":"https://polymarket.com/market/will-the-toronto-blue-jays-win-the-2025-world-series","market":0.0155,"resolved":"2025-10-31","result":0,"forecasts":[0.015,0.016]},{"source":"polymarket","id":"0xeff54605054d6070060667186f674f6b1bb85413b0dea7ad510b252a45409f44","topic":"Culture","rule":"Austria’s entry must win the overall contest under official Eurovision rules, including any tiebreak.","title":"Will Austria win Eurovision 2025?","url":"https://polymarket.com/market/will-austria-win-eurovision-2025","market":0.176,"resolved":"2025-05-17","result":1,"forecasts":[0.18,0.176]},{"source":"polymarket","id":"0x6fa38b11b1909151a7c1c3bdfb77b24716adbd7ecbe9904ed14a572886120e76","topic":"Culture","rule":"Box Office Mojo ranks domestic ticket sales earned during 2025 alone. Alphabetical order breaks an exact tie.","title":"Will Zootopia 2 be the top grossing movie of 2025?","url":"https://polymarket.com/market/will-zootopia-2-be-the-top-grossing-movie-of-2025","market":0.299,"resolved":"2025-12-31","result":0,"forecasts":[0.28,0.25]},{"source":"polymarket","id":"0xe87b10afe191706bb36b22526b65983e2a88a12ccce36827e857e16791973493","topic":"Culture","rule":"Only domestic earnings in calendar year 2025 count in Box Office Mojo’s rankings. Alphabetical order breaks ties.","title":"Will A Minecraft Movie be the top grossing movie of 2025?","url":"https://polymarket.com/market/will-a-minecraft-movie-be-the-top-grossing-movie-of-2025","market":0.178,"resolved":"2025-12-31","result":1,"forecasts":[0.16,0.15]},{"source":"polymarket","id":"0x20a7cb88730bd709c39eff84e88c822b21a1707549e0bbb1c42751ee0c991fc1","topic":"Culture","rule":"Only professional jury points in the Grand Final count. Eurovision’s official rules break ties.","title":"Will Estonia be the Jury Winner in the Eurovision 2025 Grand Final?","url":"https://polymarket.com/market/will-estonia-be-the-jury-winner-in-the-eurovision-2025-grand-final","market":0.0045000000000000005,"resolved":"2025-05-17","result":0,"forecasts":[0.005,0.05]},{"source":"polymarket","id":"0x6cb6468b0c5ea55d408c7dfbd66cb16b222093bf511e74669c8f06bb85027c58","topic":"Culture","rule":"An announced agreement for TikTok’s US business by June 30, 2025, ET qualifies even if the deal never closes. MrBeast can be a minority investor.","title":"Will MrBeast buy TikTok before July?","url":"https://polymarket.com/market/will-mrbeast-buy-tiktok-before-july","market":0.0465,"resolved":"2025-06-30","result":0,"forecasts":[0.05,0.04]},{"source":"manifold","id":"tu2ouer9zq","topic":"Science","rule":"The AI must earn a gold score offline on unseen 2025 problems within human time limits. Reliable sources must report it within a month of the contest’s end.","title":"Will an AI win a gold medal on International Math Olympiad (IMO) 2025?","url":"https://manifold.markets/jack/will-an-ai-win-a-gold-medal-on-imo","market":0.68,"resolved":"2025-07-21","result":1,"forecasts":[0.62,0.72]},{"source":"metaculus","id":"17373","topic":"Science","rule":"By the end of 2025, a federal law must require all US holders of qualifying powerful AI models to secure them. Privacy protections alone do not qualify.","title":"Will the U.S. have passed legislation that requires cybersecurity around AI models before 2026?","url":"https://www.metaculus.com/questions/17373","market":0.5700000000000001,"resolved":"2026-01-01","result":0,"forecasts":[0.57,0.58]},{"source":"metaculus","id":"35268","topic":"Science","rule":"Copernicus at ECMWF must rank 2025 first for annual global mean surface air temperature.","title":"Will 2025 be the warmest year on record globally, according to the ECMWF?","url":"https://www.metaculus.com/questions/35268","market":0.65,"resolved":"2025-11-29","result":0,"forecasts":[0.62,0.65]},{"source":"metaculus","id":"17408","topic":"Science","rule":"The US court ruling must explicitly concern training data and impose a fine or payment to claimants of at least $100 million by the end of 2025.","title":"Will a US court fine, or order a company to pay to claimants, >=$100M because of how they used data to train a large AI model before 2026?","url":"https://www.metaculus.com/questions/17408","market":0.1,"resolved":"2025-12-31","result":0,"forecasts":[0.12,0.15]},{"source":"polymarket","id":"0x4502ea4d02add2af615bbce9318b8c6354c584a4a78fe95110ece52de31099d4","topic":"Science","rule":"NASA’s Sentry table must show at least 4% cumulative Earth impact probability for asteroid 2024 YR4 at any point through June 30, 2025, ET.","title":"Will NASA estimate a 4% chance of asteroid hitting Earth?","url":"https://polymarket.com/market/will-nasa-estimate-a-4-chance-of-asteroid-hitting-earth","market":0.017,"resolved":"2025-06-30","result":0,"forecasts":[0.02,0.01]},{"source":"manifold","id":"D5o5fIGpQnjANdl2DxdU","topic":"Markets","rule":"Initial GDP estimates must show two consecutive quarters of contraction within 2025. Later revisions do not count.","title":"Will there be a US recession by EOY2025?","url":"https://manifold.markets/turtlepurple/will-there-be-a-us-recession-by-eoy","market":0.5999999999999991,"resolved":"2025-12-26","result":0,"forecasts":[0.6,0.65]},{"source":"manifold","id":"IglOIIg2AI","topic":"Markets","rule":"Compare consecutive trading day closes after April 4, 2025. The drop must exceed 5%. Intraday lows do not count.","title":"Will the S&P 500 AGAIN decrease by over 5% in one day in 2025?","url":"https://manifold.markets/Ernie/will-the-sp-500-again-decrease-by-o","market":0.47190743868335006,"resolved":"2025-12-31","result":0,"forecasts":[0.19,0.55]},{"source":"metaculus","id":"12112","topic":"Markets","rule":"A US bankruptcy petition by Beyond Meat or its renamed equivalent counts upon filing. Subsidiaries and spin-offs are excluded.","title":"Will Beyond Meat file for bankruptcy protection before 2026?","url":"https://www.metaculus.com/questions/12112","market":0.43,"resolved":"2026-01-01","result":0,"forecasts":[0.45,0.45]},{"source":"polymarket","id":"0x806963fb1a01b90ba87711a2f996ba125c934ed3c5a1e39e0836c94af69120ef","topic":"Markets","rule":"Only Binance BTCUSDT counts. Check each completed one-minute candle’s high from 8 pm ET on December 30, 2024, through the end of 2025 ET.","title":"Will Bitcoin reach $120,000 by December 31, 2025?","url":"https://polymarket.com/market/will-bitcoin-reach-120000-by-december-31-2025","market":0.54,"resolved":"2025-07-14","result":1,"forecasts":[0.58,0.55]},{"source":"polymarket","id":"0x05af636e0989accb08334a74f69e5368e0aa28fe498fd16a3ca991e6dc5ae2cc","topic":"Markets","rule":"Count exactly two cuts to the upper rate bound through the December meeting. A 50 basis point cut counts twice. A cut below 25 basis points counts once.","title":"Will 2 Fed rate cuts happen in 2025?","url":"https://polymarket.com/market/will-2-fed-rate-cuts-happen-in-2025","market":0.185,"resolved":"2025-12-10","result":0,"forecasts":[0.19,0.18]},{"source":"manifold","id":"AZNPqIQuA0","topic":"World","rule":"South Korea’s official 2025 fertility rate must exceed the 2023 figure of 0.72.","title":"Will the fertility rate of South Korea increase from 2023 to 2025?","url":"https://manifold.markets/TonyGao/will-the-fertility-rate-of-south-ko","market":0.645793376660172,"resolved":"2026-01-01","result":1,"forecasts":[0.12,0.35]},{"source":"manifold","id":"h2h0QzCqqC","topic":"World","rule":"Public insults, belittling nicknames or expressions of personal dislike within a year of the election count, regardless of provocation.","title":"Will Trump publicly disparage Musk within a year of the election?","url":"https://manifold.markets/EvanDaniel/will-trump-publicly-disparage-musk","market":0.309999999999999,"resolved":"2025-06-05","result":1,"forecasts":[0.32,0.35]},{"source":"infer","id":"1363","topic":"World","rule":"Voting in a national election must begin anywhere in Myanmar before July 1, 2025. Early voting qualifies even if other locations cancel.","title":"Will Myanmar hold national elections before 1 July 2025?","url":"https://www.randforecastinginitiative.org/questions/1363","market":0.013600000000000001,"resolved":"2025-07-01","result":0,"forecasts":[0.01,0.01]},{"source":"polymarket","id":"0x3ad0371eb2adc9174872a91c34ebdb45a2449fb1e3306b36ebda7544cef3fca6","topic":"World","rule":"Only the next elected president counts. Acting presidents are excluded. If nobody is elected by February 28, 2026, ET, the market records Other.","title":"Will Han Dong-hoon be elected the next president of South Korea?","url":"https://polymarket.com/market/will-han-dong-hoon-be-elected-the-next-president-of-south-korea","market":0.0375,"resolved":"2025-06-03","result":0,"forecasts":[0.04,0.04]},{"source":"metaculus","id":"34512","topic":"World","rule":"Credible sources must report a formal invocation by President Trump before January 1, 2026. A threat alone does not qualify.","title":"Will President Trump formally invoke the Insurrection Act before 2026?","url":"https://www.metaculus.com/questions/34512","market":0.17,"resolved":"2026-01-01","result":0,"forecasts":[0.17,0.17]}]};
+"use strict";
+
+// Five consecutive UTC dates visit each market once. Changing order by topic
+// keeps the daily set reproducible without storing or transmitting a profile.
+function dailyDeck(cards, day) {
+  const topics = [...new Set(cards.map(card => card.topic))];
+  const rotation = ((day % 5) + 5) % 5;
+  const picks = topics.map((topic, i) =>
+    cards.filter(card => card.topic === topic)[(rotation + 2 * i) % 5]);
+  return picks.slice(rotation).concat(picks.slice(0, rotation));
+}
+
+// Stored guesses are meaningful only for the same ordered, scored questions.
+function deckKey(deck) {
+  return JSON.stringify(deck.map(c => [c.source, c.id, c.rule, c.result, c.market, c.forecasts]));
+}
+
+function restoreDaily(round, saved) {
+  if (saved?.day !== round.day || saved.key !== deckKey(round.deck) ||
+      typeof saved.revealed !== "boolean" || !Array.isArray(saved.guesses) ||
+      saved.guesses.length > round.deck.length || (saved.revealed && !saved.guesses.length) ||
+      !saved.guesses.every(p => Number.isFinite(p) && p >= 0 && p <= 1 &&
+          p === Math.round(p * 100) / 100)) return;
+  round.guesses = saved.guesses.slice();
+  round.revealed = saved.revealed;
+}
+
+function brier(p, outcome) {
+  if (!(Number.isFinite(p) && p >= 0 && p <= 1 && [0, 1].includes(outcome))) {
+    throw new RangeError("Expected a probability and a binary outcome");
+  }
+  return (p - outcome) ** 2;
+}
+
+function score(deck, guesses) {
+  if (!guesses.length || guesses.length > deck.length) throw new RangeError("Invalid sample");
+  return [0,1,2].map(side => {
+    let total = 0, sumP = 0, countYes = 0;
+    guesses.forEach((guess, i) => {
+      const card = deck[i];
+      const p = [guess, ...card.forecasts][side];
+      total += brier(p, card.result);
+      sumP += p;
+      countYes += card.result;
+    });
+    const n = guesses.length;
+    return {mean: total / n, rate: countYes / n, forecast: sumP / n, gap: (sumP - countYes) / n};
+  });
+}
+
+if (typeof module !== "undefined") module.exports = {dailyDeck, brier, score, deckKey, restoreDaily};
+
+"use strict";
+const $ = id => document.getElementById(id);
+const today = Math.floor(Date.now() / 86400000);
+const storageKey = "forecast-duel:" + data.due;
+const names = ["You", "GPT-4.1", "Claude 3.7 Sonnet"];
+const icons = [
+  '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  '<path d="M12 2 22 8 22 16 12 22 2 16 2 8Z M2 8 12 14 22 8 M12 14V22 M12 2V8"/>',
+  '<path d="M12 2V22 M2 12H22 M5 5L19 19 M5 19L19 5"/>'
+];
+const arrow = '<svg aria-hidden="true" viewBox="0 0 22 20" width="20" height="20"><path d="M1 10h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const sourceNames = {infer:"INFER", metaculus:"Metaculus", polymarket:"Polymarket", manifold:"Manifold"};
+const escapeHTML = text => String(text).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const percent = p => Number((100*p).toFixed(1)) + "%";
+const formatDate = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const summaryLink = card => `<a href="${escapeHTML(card.url)}" target="_blank" rel="noopener">${sourceNames[card.source]} →</a>`;
+const round = day => ({day, deck:dailyDeck(data.cards, day), guesses:[], revealed:false});
+const daily = round(today);
+let practice = round(today+1);
+let state = daily;
+
+function storageBlocked() { $("local").textContent = "Progress kept in this tab only"; }
+
+try {
+  restoreDaily(daily, JSON.parse(localStorage.getItem(storageKey)));
+} catch { storageBlocked(); }
+
+function persist() {
+  if (state !== daily) return;
+  const {day, guesses, revealed} = state;
+  try { localStorage.setItem(storageKey, JSON.stringify({day, key:deckKey(daily.deck), guesses, revealed})); }
+  catch { storageBlocked(); }
+}
+
+function scoreboard(stats, card) {
+  $("board").innerHTML = names.map((name, i) => {
+    const p = card ? [state.guesses[state.guesses.length-1], ...card.forecasts][i] : null;
+    const caption = card ? `<small>${percent(p)} Yes · ${brier(p,card.result).toFixed(3)} loss</small>` : "";
+    return `<div class="row"><span class="badge ${["you","gpt","claude"][i]}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">${icons[i]}</svg>
+      </span><div>${name}${caption}</div><b>${stats ? stats[i].mean.toFixed(3) : "—"}</b></div>`;
+  }).join("");
+}
+
+function status(card, i) {
+  const parts = state.deck.map((_,j) => `<i class="${j < state.guesses.length ? "done" : i===j ? "now" : ""}"></i>`).join("");
+  return `<div class="status micro"><span class="topic">${escapeHTML(card.topic)}</span>
+    <span class="counter">Question ${i+1} / 5</span><div class="bands" aria-hidden="true">${parts}</div></div>
+    <h2 class="question">${escapeHTML(card.title)}</h2>
+    <details><summary>What counts as Yes?</summary><p>${escapeHTML(card.rule)}</p></details>
+    <div class="clue">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v14h14M6 12l4-5 3 2 4-6"/></svg>
+      ${sourceNames[card.source]} on 1 May 2025 <strong>${percent(card.market)} Yes</strong>
+    </div>`;
+}
+
+function question(card, i) {
+  $("play").innerHTML = status(card,i) + `<form id="guess" class="form">
+    <div class="line"><label for="chance">Your chance of Yes</label><output id="reading" for="chance">50%</output></div>
+    <input type="range" min="0" max="100" value="50" id="chance" style="--pos:50%">
+    <div class="line ends"><span>0% · No</span><span>100% · Yes</span></div>
+    <button class="cta">Lock in &amp; reveal ${arrow}</button>
+    </form>`;
+  $("chance").oninput = event => {
+    const label = event.target.value + "%";
+    $("reading").textContent = label;
+    event.target.style.setProperty("--pos",label);
+  };
+  $("guess").onsubmit = e => {
+    e.preventDefault();
+    if (state.revealed) return;
+    state.guesses.push(Number($("chance").value)/100);
+    state.revealed = true;
+    persist();
+    render(true);
+  };
+}
+
+function reveal(card, i) {
+  const p = state.guesses[i];
+  $("play").innerHTML = status(card,i) + `<div class="reveal">
+    <h2>Resolved ${card.result ? "Yes" : "No"}</h2>
+    <p>Archive date · ${formatDate(card.resolved)} · ${summaryLink(card)}</p>
+    <p>You gave Yes ${percent(p)}. This question adds (${p.toFixed(2)} − ${card.result})² = <b>${brier(p, card.result).toFixed(4)}</b> to your total loss.</p>
+    <button class="cta" id="next">${i===4 ? "View round results" : "Next question"} ${arrow}</button></div>`;
+  $("next").onclick = () => { state.revealed = false; persist(); render(true); };
+}
+
+function report(stats) {
+  const me = stats[0];
+  const gap = Math.abs(me.gap) < 1e-9 ? "matched the observed rate" :
+    `ran ${(Math.abs(me.gap)*100).toFixed(1)} percentage points ${me.gap > 0 ? "above" : "below"} the observed rate`;
+  $("play").innerHTML = `<div class="report"><div class="micro">5 of 5 · Round complete</div>
+    <h2>Your Brier score is ${me.mean.toFixed(3)}</h2>
+    <p>You forecast ${percent(me.forecast)} Yes on average. ${percent(me.rate)} resolved Yes. Your average ${gap}. Five questions give only a rough calibration check.</p>
+    <p><b>Review your calls</b> · Select a question to see the original market.</p>
+    ${state.deck.map((c,i) => `<div class="entry"><a href="${escapeHTML(c.url)}" target="_blank" rel="noopener">${escapeHTML(c.title)}</a>
+      <span><b>${percent(state.guesses[i])} → ${c.result ? "Yes" : "No"}</b>Loss ${brier(state.guesses[i],c.result).toFixed(3)}</span></div>`).join("")}
+    <button class="cta" id="another">Play a practice round ${arrow}</button>
+    <button class="subtle" id="save">Download round JSON</button></div>`;
+  $("another").onclick = () => {
+    if (practice.guesses.length === 5 && !practice.revealed) {
+      practice = round(practice.day >= today+4 ? today+1 : practice.day+1);
+    }
+    state = practice;
+    render(true);
+  };
+  $("save").onclick = () => {
+    const output = {source:"ForecastBench · https://forecastbench.org/datasets/",
+      attribution:"Selected and adapted from Forecasting Research Institute data © 2024–2025",
+      dataLicense:"https://creativecommons.org/licenses/by-sa/4.0/",
+      due:data.due, freeze:data.freeze, revision:data.revision,
+      models:data.models, stats, questions:state.deck.map((card,i)=>({...card, you:state.guesses[i]}))};
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(output,null,2)], {type:"application/json"}));
+    link.download = "forecast-duel-round.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  };
+}
+
+function render(moveFocus=false) {
+  const {guesses, deck, revealed} = state;
+  const index = guesses.length - Number(revealed);
+  const stats = guesses.length ? score(deck, guesses) : null;
+  $("heading").textContent = state === daily ? "The daily five" : "Practice round";
+  $("daily").setAttribute("aria-pressed", String(state === daily));
+  $("practice").setAttribute("aria-pressed", String(state === practice));
+  scoreboard(stats, revealed ? deck[index] : null);
+  if (index === deck.length) report(stats);
+  else if (revealed) reveal(deck[index], index);
+  else question(deck[index], index);
+  if (moveFocus) {
+    const title = $("play").querySelector(revealed ? ".reveal h2" : "h2");
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    if (window.scrollY > 100) window.scrollTo(0,0);
+  }
+}
+
+$("help").onclick = () => $("info").showModal();
+$("daily").onclick = () => { if (state!==daily) {state=daily;render();} };
+$("practice").onclick = () => { if (state!==practice) {state=practice;render();} };
+render();
+
+</script>
+</body>
+</html>
