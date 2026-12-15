@@ -1,0 +1,1006 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecasting tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column}
+nav{background:#111627;display:flex;gap:12px;justify-content:center}
+a{color:#cbd1dc;padding:13px 14px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-decoration:none}
+a[aria-current]{background:#2c344c;color:white;box-shadow:inset 0 -3px #c6d7fe}
+a:focus-visible{outline:2px solid #b5d6fa;outline-offset:-3px}
+a:hover{color:white}
+iframe{display:block;border:0;flex:1;width:100%;min-height:0}
+[hidden]{display:none}
+@media(max-width:550px){nav{gap:0;justify-content:space-evenly}a{font-size:12px;padding:14px 4px}}
+</style></head><body>
+<nav aria-label="Choose an app"><a href="#forecast-duel">Forecast Duel</a><a href="#vintage-gap">Vintage Gap</a><a href="#intent-atlas">Intent Atlas</a></nav>
+<iframe hidden title="Forecast Duel" id="tool-forecast-duel" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#f6f5ee&quot;&gt;
+&lt;title&gt;Forecast Duel · A daily calibration game&lt;/title&gt;
+&lt;style&gt;:root{--ink:#181b39;--blue:#343bb5;--dim:#65677d;--rule:#deded8;--pale:#f6f5ee;--lime:#f4ff94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.48 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-weight:600}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #db8506;outline-offset:4px}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(1080px,92vw);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+.bar,.intro,.status,.line,.row,footer,.entry,.bands{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{padding:20px 0}
+.mark,#help{display:flex;align-items:center;gap:11px}
+.mark{font:bold 25px/1 Georgia,serif;letter-spacing:-1px}
+#help{font-size:14px;padding:8px 0;gap:7px}
+#help span{border:1.5px solid;border-radius:50%;width:18px;height:18px;line-height:16px;font-size:12px}
+#help:hover,summary:hover,.subtle:hover{color:var(--blue);text-decoration:underline}
+.intro{margin:40px 0 28px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1,.question,.report h2{font:normal clamp(40px,5vw,56px)/1.04 Georgia,serif;letter-spacing:-.047em}
+.intro p{color:var(--dim);margin-top:11px;font-size:16px}
+nav{background:#e6e6de;border-radius:30px;padding:4px;display:flex}
+nav button{min-width:94px;padding:9px 20px;border-radius:24px;font-size:14px;color:#515465}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+nav button:hover:not([aria-pressed=true]){background:#dadacf}
+.layout{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(315px,1fr);gap:22px}
+#play,aside,dialog{border-radius:24px}
+#play{background:white;border:1px solid var(--rule);padding:32px 38px;min-width:0;box-shadow:0 3px 8px #15163204}
+aside{display:flex;flex-direction:column;background:#3037a3;color:white;overflow:hidden;min-width:0}
+.scorehead{padding:34px 28px 24px}
+.micro{font:bold 11px/1.45 ui-monospace,&#x27;Courier New&#x27;,monospace;letter-spacing:.11em;text-transform:uppercase}
+.scorehead .micro{color:var(--lime)}
+.scorehead h2{margin:10px 0 5px;font-size:24px;letter-spacing:-.045em}
+.scorehead p{font-size:14px;color:#dfdfff}
+#board{margin:0 28px}
+.row{border-top:1px solid #ffffff35;padding:15px 0;gap:10px;font-size:14px;font-weight:600}
+.row small{display:block;font-weight:400;color:#d9dafe;font-size:12px}
+.row b{margin-left:auto;font:500 21px/1.2 ui-monospace,monospace;letter-spacing:-.06em}
+.badge{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#dadcfb;color:#232887}
+.badge.you{background:var(--lime)}.badge.claude{background:#ffb692}
+.row:first-child b{color:var(--lime)}
+.art{margin-top:auto;width:100%;line-height:0}
+.art svg{width:100%;height:auto}
+.status{color:var(--dim);gap:8px}
+.status .topic{background:#eeedff;color:var(--blue);padding:6px 12px;border-radius:30px}
+.bands{gap:4px;width:94px}
+.bands i{flex:1;background:#e1e2e8;height:5px;border-radius:12px}
+.bands .done{background:var(--blue)}
+.bands .now{background:#9399ef}
+.status .counter{margin-left:auto}
+.question{font-size:clamp(28px,3vw,37px);line-height:1.16;letter-spacing:-.032em;margin:24px 0 14px;overflow-wrap:anywhere}
+details{color:var(--dim);font-size:14px}
+summary{cursor:pointer;width:fit-content}
+details p{padding:9px 0}
+.clue{margin-top:17px;display:flex;gap:8px;align-items:center;color:#595b72;font-size:14px;flex-wrap:wrap}
+.clue svg{color:var(--blue)}
+.clue strong{color:var(--blue)}
+.form,.reveal{border-top:1px solid var(--rule);margin-top:24px;padding-top:18px}
+.line{font-weight:600;font-size:15px}
+output{font-size:30px;letter-spacing:-.06em;color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{cursor:pointer;width:100%;margin:0;display:block;appearance:none;height:36px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(to right,var(--blue) var(--pos),#e7e7ef var(--pos))}
+input[type=range]::-webkit-slider-thumb{appearance:none;border-radius:50%;width:25px;height:25px;background:white;border:6px solid var(--blue);margin-top:-8.5px;box-shadow:0 2px 4px #16182a2c}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#e7e7ef}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{border-radius:50%;background:white;border:6px solid var(--blue)}
+.ends{font-size:13px;color:var(--dim);font-weight:500}
+.cta{margin-top:23px;padding:15px 20px;border-radius:12px;background:var(--blue);color:white;width:100%;display:flex;justify-content:center;align-items:center;gap:15px;font-size:16px}
+.cta:hover{background:#252b8d}
+.reveal h2{font:bold 26px/1.2 Georgia,serif}
+.reveal p,.report p,.entry{color:var(--dim);font-size:14px;margin-top:8px}
+.report h2{margin:16px 0;font-size:36px}
+.entry{padding:11px 0;align-items:flex-start;border-top:1px solid var(--rule)}
+.entry a{max-width:68%;font-size:14px;color:var(--ink)}
+.entry span{white-space:nowrap;text-align:right}
+.entry b{display:block;color:var(--ink)}
+.subtle{font-size:14px;margin:16px auto 0;display:block;text-decoration:underline}
+footer{padding:26px 0 32px;align-items:flex-start;color:var(--dim);font-size:12px}
+dialog{border:none;background:white;color:var(--ink);max-width:min(500px,92vw);padding:32px}
+dialog::backdrop{background:#15162b88}
+dialog p{margin-top:14px;font-size:15px}
+.close{font-size:24px;float:right}
+@media(max-width:900px){#play{padding:26px}.layout{gap:15px}.intro{margin:24px 0}.row{font-size:13px}}
+@media(max-width:760px){
+  .wrap{width:min(94%,580px)}.bar{padding:15px 4px}.mark{font-size:21px;gap:7px}.mark svg{width:30px;height:30px}
+  .intro{margin:24px 4px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .intro&gt;div{display:contents}.intro p{grid-row:2;grid-column:1/-1;margin:0;font-size:14px}
+  h1{font-size:clamp(25px,6.5vw,36px)}nav button{min-width:unset;padding:7px 11px;font-size:12px}
+  #play{padding:23px 20px}.layout{display:block}.question{font-size:27px;margin:20px 0 12px}
+  aside{margin-top:15px;position:relative}.scorehead{padding:22px 22px 18px}.scorehead h2{margin:4px 0;font-size:20px}
+  #board{margin:0 22px 8px}.art{position:absolute;top:0;right:0;width:29%;pointer-events:none}.art svg{max-height:76px}
+  .micro{font-size:10px}.bands{width:64px}.clue{font-size:13px;gap:5px}
+  footer{flex-direction:column;gap:8px}#help{font-size:13px}.status .topic{padding:5px 8px}
+}
+@media(max-width:390px){.art,.bands{display:none}.intro{display:flex;flex-wrap:wrap}.intro p{order:3}.entry{flex-direction:column}.entry a{max-width:100%}.entry span{text-align:left}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;div class=&quot;wrap bar&quot;&gt;
+    &lt;div class=&quot;mark&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;36&quot; height=&quot;36&quot; viewBox=&quot;0 0 40 40&quot;&gt;
+      &lt;rect width=&quot;40&quot; height=&quot;40&quot; rx=&quot;11&quot; fill=&quot;#343bb5&quot;/&gt;
+      &lt;path fill=&quot;#f4ff94&quot; d=&quot;M20 3 23 14 32 8 26 17 37 20 26 23 32 32 23 26 20 37 17 26 8 32 14 23 3 20 14 17 8 8 17 14Z&quot;/&gt;
+      &lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;3&quot; fill=&quot;#343bb5&quot;/&gt;&lt;/svg&gt;Forecast Duel&lt;/div&gt;
+    &lt;button id=&quot;help&quot;&gt;&lt;span&gt;?&lt;/span&gt; How to play&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;intro&quot;&gt;
+    &lt;div&gt;&lt;h1 id=&quot;heading&quot;&gt;The daily five&lt;/h1&gt;
+    &lt;p id=&quot;subtitle&quot;&gt;Rewind to 11 May 2025. Forecast five events alongside two AI models.&lt;/p&gt;&lt;/div&gt;
+    &lt;nav aria-label=&quot;Round type&quot;&gt;&lt;button id=&quot;daily&quot;&gt;Daily&lt;/button&gt;&lt;button id=&quot;practice&quot;&gt;Practice&lt;/button&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;layout&quot;&gt;
+    &lt;section id=&quot;play&quot; aria-label=&quot;Forecasting round&quot;&gt;&lt;/section&gt;
+    &lt;aside aria-label=&quot;Round scorecard&quot;&gt;
+      &lt;div class=&quot;scorehead&quot;&gt;
+        &lt;div class=&quot;micro&quot;&gt;Live scorecard&lt;/div&gt;
+        &lt;h2&gt;Mean Brier score&lt;/h2&gt;
+        &lt;p&gt;Lower is better. A perfect score is 0.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;board&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;art&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 360 175&quot; preserveAspectRatio=&quot;xMidYMax slice&quot;&gt;
+          &lt;defs&gt;
+            &lt;pattern id=&quot;lines&quot; patternUnits=&quot;userSpaceOnUse&quot; width=&quot;4&quot; height=&quot;4&quot;&gt;&lt;path d=&quot;M0 1H4&quot; stroke=&quot;#212185&quot; opacity=&quot;.5&quot;/&gt;&lt;/pattern&gt;
+            &lt;pattern id=&quot;dots&quot; patternUnits=&quot;userSpaceOnUse&quot; width=&quot;5&quot; height=&quot;5&quot;&gt;&lt;circle cx=&quot;1&quot; cy=&quot;1&quot; r=&quot;.8&quot; fill=&quot;#151974&quot;/&gt;&lt;/pattern&gt;
+          &lt;/defs&gt;
+          &lt;g fill=&quot;none&quot; stroke=&quot;#969df6&quot; stroke-width=&quot;.8&quot;&gt;
+            &lt;circle cx=&quot;244&quot; cy=&quot;117&quot; r=&quot;72&quot;/&gt;&lt;circle cx=&quot;244&quot; cy=&quot;117&quot; r=&quot;91&quot;/&gt;&lt;circle cx=&quot;244&quot; cy=&quot;117&quot; r=&quot;110&quot;/&gt;
+          &lt;/g&gt;
+          &lt;circle cx=&quot;244&quot; cy=&quot;117&quot; r=&quot;57&quot; fill=&quot;#f4ff94&quot;/&gt;
+          &lt;path fill=&quot;#a7acfa&quot; d=&quot;M0 120Q58 103 115 116T228 112Q292 77 360 104V175H0&quot;/&gt;
+          &lt;path fill=&quot;url(#lines)&quot; d=&quot;M0 120Q58 103 115 116T228 112Q292 77 360 104V175H0&quot;/&gt;
+          &lt;path fill=&quot;#686ed2&quot; d=&quot;M0 111Q50 79 104 104T230 136Q280 152 360 123V175H0&quot;/&gt;
+          &lt;path fill=&quot;url(#dots)&quot; d=&quot;M0 111Q50 79 104 104T230 136Q280 152 360 123V175H0&quot;/&gt;
+          &lt;path fill=&quot;#171b70&quot; d=&quot;M0 142Q68 162 140 139T258 136Q321 150 360 129V175H0&quot;/&gt;
+          &lt;path fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-dasharray=&quot;3 5&quot; opacity=&quot;.82&quot; d=&quot;M42 136Q103 4 253 52&quot;/&gt;
+          &lt;path fill=&quot;#f4ff94&quot; d=&quot;M123 33Q125 49 139 51Q125 53 123 69Q121 53 107 51Q121 49 123 33M302 28Q303 35 310 36Q303 37 302 44Q301 37 294 36Q301 35 302 28&quot;/&gt;
+          &lt;g fill=&quot;white&quot;&gt;&lt;circle cx=&quot;43&quot; cy=&quot;136&quot; r=&quot;4&quot;/&gt;&lt;circle cx=&quot;253&quot; cy=&quot;52&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;69&quot; cy=&quot;27&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;195&quot; cy=&quot;30&quot; r=&quot;2&quot;/&gt;&lt;/g&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;
+    &lt;div&gt;Adapted from &lt;a href=&quot;https://forecastbench.org/datasets/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ForecastBench&lt;/a&gt; · © 2024–2025 Forecasting Research Institute · &lt;a href=&quot;https://creativecommons.org/licenses/by-sa/4.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/div&gt;
+    &lt;div id=&quot;local&quot;&gt;Retrospective practice · Local only&lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/main&gt;
+&lt;dialog id=&quot;info&quot; aria-labelledby=&quot;dialog-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;close&quot; aria-label=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/form&gt;
+  &lt;h2 id=&quot;dialog-title&quot;&gt;How to play&lt;/h2&gt;
+  &lt;p&gt;Imagine it’s 11 May 2025. Set your chance of a Yes outcome, then lock it in to reveal the result and both model forecasts. See the rule on each card before guessing.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Scoring.&lt;/b&gt; Subtract the result (Yes = 1, No = 0) from your probability and square it. A 70% forecast scores 0.09 for Yes or 0.49 for No. We average these penalties over the same questions for all three players.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Historical context.&lt;/b&gt; The 1 May snapshot was available to both models. We use ForecastBench’s zero-shot runs with frozen values for GPT-4.1 and Claude 3.7 Sonnet. Market rules and outcomes follow the archive. You may already know what happened, so use this for practice.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Five-day rotation.&lt;/b&gt; The daily round changes at midnight UTC on reload and repeats after five days. Practice rounds use the same 25 questions. Daily answers stay in this browser when storage is available.&lt;/p&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const data = {&quot;due&quot;:&quot;2025-05-11&quot;,&quot;freeze&quot;:&quot;2025-05-01&quot;,&quot;revision&quot;:&quot;346e4ed36b2bd620febdf13be7233d0c620c94f0&quot;,&quot;archive&quot;:&quot;https://forecastbench.org/assets/data/processed-forecast-sets/processed_forecast_sets.tar.gz&quot;,&quot;hashes&quot;:{&quot;question_sets/2025-05-11-llm.json&quot;:&quot;872c9c2bb7ca1fb6bb729809985e2d79699a75689a776900515d5c07a1164612&quot;,&quot;resolution_sets/2025-05-11_resolution_set.json&quot;:&quot;fe94d29766937f4e91b39e53c700003a00904901821c78c089ce6fca0e4f7752&quot;,&quot;2025-05-11/2025-05-11.OpenAI.gpt-4.1-2025-04-14_zero_shot_with_freeze_values.json&quot;:&quot;05885c2c32bc47c5a223e08fc9337c7823bbb8d38257de1c9d724c84202c547c&quot;,&quot;2025-05-11/2025-05-11.Anthropic.claude-3-7-sonnet-20250219_zero_shot_with_freeze_values.json&quot;:&quot;bf2f2e4bf6f717f75006b05f99f13e8f4a6e20cb1441533dd68c32eb1d58e49f&quot;},&quot;models&quot;:[&quot;GPT-4.1-2025-04-14 (zero shot with freeze values)&quot;,&quot;Claude-3-7-Sonnet-20250219 (zero shot with freeze values)&quot;],&quot;cards&quot;:[{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;yZpALnnSSy&quot;,&quot;topic&quot;:&quot;Sports&quot;,&quot;rule&quot;:&quot;Boston must win the 2025 NBA Finals according to official league results.&quot;,&quot;title&quot;:&quot;Boston Celtics win the 2025 NBA Championship&quot;,&quot;url&quot;:&quot;https://manifold.markets/kenmichaels/boston-celtics-win-the-2025-nba-cha&quot;,&quot;market&quot;:0.29073364696931403,&quot;resolved&quot;:&quot;2025-05-17&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.285,0.35]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;Nq5dlzEEpU&quot;,&quot;topic&quot;:&quot;Sports&quot;,&quot;rule&quot;:&quot;Only the overall Top Dog podium counts. The question is void if Carson does not compete.&quot;,&quot;title&quot;:&quot;Will Carson the Terrier place top 3 in the 2025 World Dog Surfing Championships?&quot;,&quot;url&quot;:&quot;https://manifold.markets/Ziddletwix/will-carson-the-terrier-place-top-3&quot;,&quot;market&quot;:0.33630045402336,&quot;resolved&quot;:&quot;2025-08-01&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.34,0.35]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;Znyy6p696A&quot;,&quot;topic&quot;:&quot;Sports&quot;,&quot;rule&quot;:&quot;A formal NFL rule change before preseason counts even if it bans pushing teammates forward only in some situations or takes effect later.&quot;,&quot;title&quot;:&quot;Will the NFL ban the Tush Push before next season?&quot;,&quot;url&quot;:&quot;https://manifold.markets/10thOfficial/will-the-nfl-ban-the-tush-push-befo-QRhhslRsp5&quot;,&quot;market&quot;:0.148277577945458,&quot;resolved&quot;:&quot;2025-05-22&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.15,0.15]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0xee49c41419021c5282902eabae4a3f58a9c3a7c20dadd8a389385509087eb881&quot;,&quot;topic&quot;:&quot;Sports&quot;,&quot;rule&quot;:&quot;The NHL decides the winner. Elimination from Stanley Cup contention settles the question immediately.&quot;,&quot;title&quot;:&quot;Will the Florida Panthers win the 2025 Stanley Cup?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-the-florida-panthers-win-the-2025-stanley-cup&quot;,&quot;market&quot;:0.17500000000000002,&quot;resolved&quot;:&quot;2025-06-18&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.19,0.175]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x4c9ccd1404d105968de9b1ff3226fbafdc0b6e402a26bbcad3a84a1b62296783&quot;,&quot;topic&quot;:&quot;Sports&quot;,&quot;rule&quot;:&quot;Elimination settles the question. A canceled season or one still unfinished after February 28, 2026, counts as Other.&quot;,&quot;title&quot;:&quot;Will the Toronto Blue Jays win the 2025 World Series?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-the-toronto-blue-jays-win-the-2025-world-series&quot;,&quot;market&quot;:0.0155,&quot;resolved&quot;:&quot;2025-10-31&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.015,0.016]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0xeff54605054d6070060667186f674f6b1bb85413b0dea7ad510b252a45409f44&quot;,&quot;topic&quot;:&quot;Culture&quot;,&quot;rule&quot;:&quot;Austria’s entry must win the overall contest under official Eurovision rules, including any tiebreak.&quot;,&quot;title&quot;:&quot;Will Austria win Eurovision 2025?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-austria-win-eurovision-2025&quot;,&quot;market&quot;:0.176,&quot;resolved&quot;:&quot;2025-05-17&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.18,0.176]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x6fa38b11b1909151a7c1c3bdfb77b24716adbd7ecbe9904ed14a572886120e76&quot;,&quot;topic&quot;:&quot;Culture&quot;,&quot;rule&quot;:&quot;Box Office Mojo ranks domestic ticket sales earned during 2025 alone. Alphabetical order breaks an exact tie.&quot;,&quot;title&quot;:&quot;Will Zootopia 2 be the top grossing movie of 2025?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-zootopia-2-be-the-top-grossing-movie-of-2025&quot;,&quot;market&quot;:0.299,&quot;resolved&quot;:&quot;2025-12-31&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.28,0.25]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0xe87b10afe191706bb36b22526b65983e2a88a12ccce36827e857e16791973493&quot;,&quot;topic&quot;:&quot;Culture&quot;,&quot;rule&quot;:&quot;Only domestic earnings in calendar year 2025 count in Box Office Mojo’s rankings. Alphabetical order breaks ties.&quot;,&quot;title&quot;:&quot;Will A Minecraft Movie be the top grossing movie of 2025?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-a-minecraft-movie-be-the-top-grossing-movie-of-2025&quot;,&quot;market&quot;:0.178,&quot;resolved&quot;:&quot;2025-12-31&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.16,0.15]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x20a7cb88730bd709c39eff84e88c822b21a1707549e0bbb1c42751ee0c991fc1&quot;,&quot;topic&quot;:&quot;Culture&quot;,&quot;rule&quot;:&quot;Only professional jury points in the Grand Final count. Eurovision’s official rules break ties.&quot;,&quot;title&quot;:&quot;Will Estonia be the Jury Winner in the Eurovision 2025 Grand Final?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-estonia-be-the-jury-winner-in-the-eurovision-2025-grand-final&quot;,&quot;market&quot;:0.0045000000000000005,&quot;resolved&quot;:&quot;2025-05-17&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.005,0.05]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x6cb6468b0c5ea55d408c7dfbd66cb16b222093bf511e74669c8f06bb85027c58&quot;,&quot;topic&quot;:&quot;Culture&quot;,&quot;rule&quot;:&quot;An announced agreement for TikTok’s US business by June 30, 2025, ET qualifies even if the deal never closes. MrBeast can be a minority investor.&quot;,&quot;title&quot;:&quot;Will MrBeast buy TikTok before July?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-mrbeast-buy-tiktok-before-july&quot;,&quot;market&quot;:0.0465,&quot;resolved&quot;:&quot;2025-06-30&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.05,0.04]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;tu2ouer9zq&quot;,&quot;topic&quot;:&quot;Science&quot;,&quot;rule&quot;:&quot;The AI must earn a gold score offline on unseen 2025 problems within human time limits. Reliable sources must report it within a month of the contest’s end.&quot;,&quot;title&quot;:&quot;Will an AI win a gold medal on International Math Olympiad (IMO) 2025?&quot;,&quot;url&quot;:&quot;https://manifold.markets/jack/will-an-ai-win-a-gold-medal-on-imo&quot;,&quot;market&quot;:0.68,&quot;resolved&quot;:&quot;2025-07-21&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.62,0.72]},{&quot;source&quot;:&quot;metaculus&quot;,&quot;id&quot;:&quot;17373&quot;,&quot;topic&quot;:&quot;Science&quot;,&quot;rule&quot;:&quot;By the end of 2025, a federal law must require all US holders of qualifying powerful AI models to secure them. Privacy protections alone do not qualify.&quot;,&quot;title&quot;:&quot;Will the U.S. have passed legislation that requires cybersecurity around AI models before 2026?&quot;,&quot;url&quot;:&quot;https://www.metaculus.com/questions/17373&quot;,&quot;market&quot;:0.5700000000000001,&quot;resolved&quot;:&quot;2026-01-01&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.57,0.58]},{&quot;source&quot;:&quot;metaculus&quot;,&quot;id&quot;:&quot;35268&quot;,&quot;topic&quot;:&quot;Science&quot;,&quot;rule&quot;:&quot;Copernicus at ECMWF must rank 2025 first for annual global mean surface air temperature.&quot;,&quot;title&quot;:&quot;Will 2025 be the warmest year on record globally, according to the ECMWF?&quot;,&quot;url&quot;:&quot;https://www.metaculus.com/questions/35268&quot;,&quot;market&quot;:0.65,&quot;resolved&quot;:&quot;2025-11-29&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.62,0.65]},{&quot;source&quot;:&quot;metaculus&quot;,&quot;id&quot;:&quot;17408&quot;,&quot;topic&quot;:&quot;Science&quot;,&quot;rule&quot;:&quot;The US court ruling must explicitly concern training data and impose a fine or payment to claimants of at least $100 million by the end of 2025.&quot;,&quot;title&quot;:&quot;Will a US court fine, or order a company to pay to claimants, &gt;=$100M because of how they used data to train a large AI model before 2026?&quot;,&quot;url&quot;:&quot;https://www.metaculus.com/questions/17408&quot;,&quot;market&quot;:0.1,&quot;resolved&quot;:&quot;2025-12-31&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.12,0.15]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x4502ea4d02add2af615bbce9318b8c6354c584a4a78fe95110ece52de31099d4&quot;,&quot;topic&quot;:&quot;Science&quot;,&quot;rule&quot;:&quot;NASA’s Sentry table must show at least 4% cumulative Earth impact probability for asteroid 2024 YR4 at any point through June 30, 2025, ET.&quot;,&quot;title&quot;:&quot;Will NASA estimate a 4% chance of asteroid hitting Earth?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-nasa-estimate-a-4-chance-of-asteroid-hitting-earth&quot;,&quot;market&quot;:0.017,&quot;resolved&quot;:&quot;2025-06-30&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.02,0.01]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;D5o5fIGpQnjANdl2DxdU&quot;,&quot;topic&quot;:&quot;Markets&quot;,&quot;rule&quot;:&quot;Initial GDP estimates must show two consecutive quarters of contraction within 2025. Later revisions do not count.&quot;,&quot;title&quot;:&quot;Will there be a US recession by EOY2025?&quot;,&quot;url&quot;:&quot;https://manifold.markets/turtlepurple/will-there-be-a-us-recession-by-eoy&quot;,&quot;market&quot;:0.5999999999999991,&quot;resolved&quot;:&quot;2025-12-26&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.6,0.65]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;IglOIIg2AI&quot;,&quot;topic&quot;:&quot;Markets&quot;,&quot;rule&quot;:&quot;Compare consecutive trading day closes after April 4, 2025. The drop must exceed 5%. Intraday lows do not count.&quot;,&quot;title&quot;:&quot;Will the S&amp;P 500 AGAIN decrease by over 5% in one day in 2025?&quot;,&quot;url&quot;:&quot;https://manifold.markets/Ernie/will-the-sp-500-again-decrease-by-o&quot;,&quot;market&quot;:0.47190743868335006,&quot;resolved&quot;:&quot;2025-12-31&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.19,0.55]},{&quot;source&quot;:&quot;metaculus&quot;,&quot;id&quot;:&quot;12112&quot;,&quot;topic&quot;:&quot;Markets&quot;,&quot;rule&quot;:&quot;A US bankruptcy petition by Beyond Meat or its renamed equivalent counts upon filing. Subsidiaries and spin-offs are excluded.&quot;,&quot;title&quot;:&quot;Will Beyond Meat file for bankruptcy protection before 2026?&quot;,&quot;url&quot;:&quot;https://www.metaculus.com/questions/12112&quot;,&quot;market&quot;:0.43,&quot;resolved&quot;:&quot;2026-01-01&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.45,0.45]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x806963fb1a01b90ba87711a2f996ba125c934ed3c5a1e39e0836c94af69120ef&quot;,&quot;topic&quot;:&quot;Markets&quot;,&quot;rule&quot;:&quot;Only Binance BTCUSDT counts. Check each completed one-minute candle’s high from 8 pm ET on December 30, 2024, through the end of 2025 ET.&quot;,&quot;title&quot;:&quot;Will Bitcoin reach $120,000 by December 31, 2025?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-bitcoin-reach-120000-by-december-31-2025&quot;,&quot;market&quot;:0.54,&quot;resolved&quot;:&quot;2025-07-14&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.58,0.55]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x05af636e0989accb08334a74f69e5368e0aa28fe498fd16a3ca991e6dc5ae2cc&quot;,&quot;topic&quot;:&quot;Markets&quot;,&quot;rule&quot;:&quot;Count exactly two cuts to the upper rate bound through the December meeting. A 50 basis point cut counts twice. A cut below 25 basis points counts once.&quot;,&quot;title&quot;:&quot;Will 2 Fed rate cuts happen in 2025?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-2-fed-rate-cuts-happen-in-2025&quot;,&quot;market&quot;:0.185,&quot;resolved&quot;:&quot;2025-12-10&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.19,0.18]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;AZNPqIQuA0&quot;,&quot;topic&quot;:&quot;World&quot;,&quot;rule&quot;:&quot;South Korea’s official 2025 fertility rate must exceed the 2023 figure of 0.72.&quot;,&quot;title&quot;:&quot;Will the fertility rate of South Korea increase from 2023 to 2025?&quot;,&quot;url&quot;:&quot;https://manifold.markets/TonyGao/will-the-fertility-rate-of-south-ko&quot;,&quot;market&quot;:0.645793376660172,&quot;resolved&quot;:&quot;2026-01-01&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.12,0.35]},{&quot;source&quot;:&quot;manifold&quot;,&quot;id&quot;:&quot;h2h0QzCqqC&quot;,&quot;topic&quot;:&quot;World&quot;,&quot;rule&quot;:&quot;Public insults, belittling nicknames or expressions of personal dislike within a year of the election count, regardless of provocation.&quot;,&quot;title&quot;:&quot;Will Trump publicly disparage Musk within a year of the election?&quot;,&quot;url&quot;:&quot;https://manifold.markets/EvanDaniel/will-trump-publicly-disparage-musk&quot;,&quot;market&quot;:0.309999999999999,&quot;resolved&quot;:&quot;2025-06-05&quot;,&quot;result&quot;:1,&quot;forecasts&quot;:[0.32,0.35]},{&quot;source&quot;:&quot;infer&quot;,&quot;id&quot;:&quot;1363&quot;,&quot;topic&quot;:&quot;World&quot;,&quot;rule&quot;:&quot;Voting in a national election must begin anywhere in Myanmar before July 1, 2025. Early voting qualifies even if other locations cancel.&quot;,&quot;title&quot;:&quot;Will Myanmar hold national elections before 1 July 2025?&quot;,&quot;url&quot;:&quot;https://www.randforecastinginitiative.org/questions/1363&quot;,&quot;market&quot;:0.013600000000000001,&quot;resolved&quot;:&quot;2025-07-01&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.01,0.01]},{&quot;source&quot;:&quot;polymarket&quot;,&quot;id&quot;:&quot;0x3ad0371eb2adc9174872a91c34ebdb45a2449fb1e3306b36ebda7544cef3fca6&quot;,&quot;topic&quot;:&quot;World&quot;,&quot;rule&quot;:&quot;Only the next elected president counts. Acting presidents are excluded. If nobody is elected by February 28, 2026, ET, the market records Other.&quot;,&quot;title&quot;:&quot;Will Han Dong-hoon be elected the next president of South Korea?&quot;,&quot;url&quot;:&quot;https://polymarket.com/market/will-han-dong-hoon-be-elected-the-next-president-of-south-korea&quot;,&quot;market&quot;:0.0375,&quot;resolved&quot;:&quot;2025-06-03&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.04,0.04]},{&quot;source&quot;:&quot;metaculus&quot;,&quot;id&quot;:&quot;34512&quot;,&quot;topic&quot;:&quot;World&quot;,&quot;rule&quot;:&quot;Credible sources must report a formal invocation by President Trump before January 1, 2026. A threat alone does not qualify.&quot;,&quot;title&quot;:&quot;Will President Trump formally invoke the Insurrection Act before 2026?&quot;,&quot;url&quot;:&quot;https://www.metaculus.com/questions/34512&quot;,&quot;market&quot;:0.17,&quot;resolved&quot;:&quot;2026-01-01&quot;,&quot;result&quot;:0,&quot;forecasts&quot;:[0.17,0.17]}]};
+&quot;use strict&quot;;
+
+// Five consecutive UTC dates visit each market once. Changing order by topic
+// keeps the daily set reproducible without storing or transmitting a profile.
+function dailyDeck(cards, day) {
+  const topics = [...new Set(cards.map(card =&gt; card.topic))];
+  const rotation = ((day % 5) + 5) % 5;
+  const picks = topics.map((topic, i) =&gt;
+    cards.filter(card =&gt; card.topic === topic)[(rotation + 2 * i) % 5]);
+  return picks.slice(rotation).concat(picks.slice(0, rotation));
+}
+
+// Stored guesses are meaningful only for the same ordered, scored questions.
+function deckKey(deck) {
+  return JSON.stringify(deck.map(c =&gt; [c.source, c.id, c.rule, c.result, c.market, c.forecasts]));
+}
+
+function restoreDaily(round, saved) {
+  if (saved?.day !== round.day || saved.key !== deckKey(round.deck) ||
+      typeof saved.revealed !== &quot;boolean&quot; || !Array.isArray(saved.guesses) ||
+      saved.guesses.length &gt; round.deck.length || (saved.revealed &amp;&amp; !saved.guesses.length) ||
+      !saved.guesses.every(p =&gt; Number.isFinite(p) &amp;&amp; p &gt;= 0 &amp;&amp; p &lt;= 1 &amp;&amp;
+          p === Math.round(p * 100) / 100)) return;
+  round.guesses = saved.guesses.slice();
+  round.revealed = saved.revealed;
+}
+
+function brier(p, outcome) {
+  if (!(Number.isFinite(p) &amp;&amp; p &gt;= 0 &amp;&amp; p &lt;= 1 &amp;&amp; [0, 1].includes(outcome))) {
+    throw new RangeError(&quot;Expected a probability and a binary outcome&quot;);
+  }
+  return (p - outcome) ** 2;
+}
+
+function score(deck, guesses) {
+  if (!guesses.length || guesses.length &gt; deck.length) throw new RangeError(&quot;Invalid sample&quot;);
+  return [0,1,2].map(side =&gt; {
+    let total = 0, sumP = 0, countYes = 0;
+    guesses.forEach((guess, i) =&gt; {
+      const card = deck[i];
+      const p = [guess, ...card.forecasts][side];
+      total += brier(p, card.result);
+      sumP += p;
+      countYes += card.result;
+    });
+    const n = guesses.length;
+    return {mean: total / n, rate: countYes / n, forecast: sumP / n, gap: (sumP - countYes) / n};
+  });
+}
+
+if (typeof module !== &quot;undefined&quot;) module.exports = {dailyDeck, brier, score, deckKey, restoreDaily};
+
+&quot;use strict&quot;;
+const $ = id =&gt; document.getElementById(id);
+const today = Math.floor(Date.now() / 86400000);
+const storageKey = &quot;forecast-duel:&quot; + data.due;
+const names = [&quot;You&quot;, &quot;GPT-4.1&quot;, &quot;Claude 3.7 Sonnet&quot;];
+const icons = [
+  &#x27;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M4 21a8 8 0 0 1 16 0&quot;/&gt;&#x27;,
+  &#x27;&lt;path d=&quot;M12 2 22 8 22 16 12 22 2 16 2 8Z M2 8 12 14 22 8 M12 14V22 M12 2V8&quot;/&gt;&#x27;,
+  &#x27;&lt;path d=&quot;M12 2V22 M2 12H22 M5 5L19 19 M5 19L19 5&quot;/&gt;&#x27;
+];
+const arrow = &#x27;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 22 20&quot; width=&quot;20&quot; height=&quot;20&quot;&gt;&lt;path d=&quot;M1 10h18m-7-7 7 7-7 7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;&#x27;;
+const sourceNames = {infer:&quot;INFER&quot;, metaculus:&quot;Metaculus&quot;, polymarket:&quot;Polymarket&quot;, manifold:&quot;Manifold&quot;};
+const escapeHTML = text =&gt; String(text).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;,&quot;&#x27;&quot;:&quot;&amp;#39;&quot;}[c]));
+const percent = p =&gt; Number((100*p).toFixed(1)) + &quot;%&quot;;
+const formatDate = date =&gt; new Date(date + &quot;T00:00:00Z&quot;).toLocaleDateString(&quot;en-GB&quot;, {day:&quot;numeric&quot;,month:&quot;short&quot;,year:&quot;numeric&quot;,timeZone:&quot;UTC&quot;});
+const summaryLink = card =&gt; `&lt;a href=&quot;${escapeHTML(card.url)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${sourceNames[card.source]} →&lt;/a&gt;`;
+const round = day =&gt; ({day, deck:dailyDeck(data.cards, day), guesses:[], revealed:false});
+const daily = round(today);
+let practice = round(today+1);
+let state = daily;
+
+function storageBlocked() { $(&quot;local&quot;).textContent = &quot;Progress kept in this tab only&quot;; }
+
+try {
+  restoreDaily(daily, JSON.parse(localStorage.getItem(storageKey)));
+} catch { storageBlocked(); }
+
+function persist() {
+  if (state !== daily) return;
+  const {day, guesses, revealed} = state;
+  try { localStorage.setItem(storageKey, JSON.stringify({day, key:deckKey(daily.deck), guesses, revealed})); }
+  catch { storageBlocked(); }
+}
+
+function scoreboard(stats, card) {
+  $(&quot;board&quot;).innerHTML = names.map((name, i) =&gt; {
+    const p = card ? [state.guesses[state.guesses.length-1], ...card.forecasts][i] : null;
+    const caption = card ? `&lt;small&gt;${percent(p)} Yes · ${brier(p,card.result).toFixed(3)} loss&lt;/small&gt;` : &quot;&quot;;
+    return `&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;badge ${[&quot;you&quot;,&quot;gpt&quot;,&quot;claude&quot;][i]}&quot;&gt;
+      &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&gt;${icons[i]}&lt;/svg&gt;
+      &lt;/span&gt;&lt;div&gt;${name}${caption}&lt;/div&gt;&lt;b&gt;${stats ? stats[i].mean.toFixed(3) : &quot;—&quot;}&lt;/b&gt;&lt;/div&gt;`;
+  }).join(&quot;&quot;);
+}
+
+function status(card, i) {
+  const parts = state.deck.map((_,j) =&gt; `&lt;i class=&quot;${j &lt; state.guesses.length ? &quot;done&quot; : i===j ? &quot;now&quot; : &quot;&quot;}&quot;&gt;&lt;/i&gt;`).join(&quot;&quot;);
+  return `&lt;div class=&quot;status micro&quot;&gt;&lt;span class=&quot;topic&quot;&gt;${escapeHTML(card.topic)}&lt;/span&gt;
+    &lt;span class=&quot;counter&quot;&gt;Question ${i+1} / 5&lt;/span&gt;&lt;div class=&quot;bands&quot; aria-hidden=&quot;true&quot;&gt;${parts}&lt;/div&gt;&lt;/div&gt;
+    &lt;h2 class=&quot;question&quot;&gt;${escapeHTML(card.title)}&lt;/h2&gt;
+    &lt;details&gt;&lt;summary&gt;What counts as Yes?&lt;/summary&gt;&lt;p&gt;${escapeHTML(card.rule)}&lt;/p&gt;&lt;/details&gt;
+    &lt;div class=&quot;clue&quot;&gt;
+      &lt;svg aria-hidden=&quot;true&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;&gt;&lt;path d=&quot;M3 3v14h14M6 12l4-5 3 2 4-6&quot;/&gt;&lt;/svg&gt;
+      ${sourceNames[card.source]} on 1 May 2025 &lt;strong&gt;${percent(card.market)} Yes&lt;/strong&gt;
+    &lt;/div&gt;`;
+}
+
+function question(card, i) {
+  $(&quot;play&quot;).innerHTML = status(card,i) + `&lt;form id=&quot;guess&quot; class=&quot;form&quot;&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;label for=&quot;chance&quot;&gt;Your chance of Yes&lt;/label&gt;&lt;output id=&quot;reading&quot; for=&quot;chance&quot;&gt;50%&lt;/output&gt;&lt;/div&gt;
+    &lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot; id=&quot;chance&quot; style=&quot;--pos:50%&quot;&gt;
+    &lt;div class=&quot;line ends&quot;&gt;&lt;span&gt;0% · No&lt;/span&gt;&lt;span&gt;100% · Yes&lt;/span&gt;&lt;/div&gt;
+    &lt;button class=&quot;cta&quot;&gt;Lock in &amp;amp; reveal ${arrow}&lt;/button&gt;
+    &lt;/form&gt;`;
+  $(&quot;chance&quot;).oninput = event =&gt; {
+    const label = event.target.value + &quot;%&quot;;
+    $(&quot;reading&quot;).textContent = label;
+    event.target.style.setProperty(&quot;--pos&quot;,label);
+  };
+  $(&quot;guess&quot;).onsubmit = e =&gt; {
+    e.preventDefault();
+    if (state.revealed) return;
+    state.guesses.push(Number($(&quot;chance&quot;).value)/100);
+    state.revealed = true;
+    persist();
+    render(true);
+  };
+}
+
+function reveal(card, i) {
+  const p = state.guesses[i];
+  $(&quot;play&quot;).innerHTML = status(card,i) + `&lt;div class=&quot;reveal&quot;&gt;
+    &lt;h2&gt;Resolved ${card.result ? &quot;Yes&quot; : &quot;No&quot;}&lt;/h2&gt;
+    &lt;p&gt;Archive date · ${formatDate(card.resolved)} · ${summaryLink(card)}&lt;/p&gt;
+    &lt;p&gt;You gave Yes ${percent(p)}. This question adds (${p.toFixed(2)} − ${card.result})² = &lt;b&gt;${brier(p, card.result).toFixed(4)}&lt;/b&gt; to your total loss.&lt;/p&gt;
+    &lt;button class=&quot;cta&quot; id=&quot;next&quot;&gt;${i===4 ? &quot;View round results&quot; : &quot;Next question&quot;} ${arrow}&lt;/button&gt;&lt;/div&gt;`;
+  $(&quot;next&quot;).onclick = () =&gt; { state.revealed = false; persist(); render(true); };
+}
+
+function report(stats) {
+  const me = stats[0];
+  const gap = Math.abs(me.gap) &lt; 1e-9 ? &quot;matched the observed rate&quot; :
+    `ran ${(Math.abs(me.gap)*100).toFixed(1)} percentage points ${me.gap &gt; 0 ? &quot;above&quot; : &quot;below&quot;} the observed rate`;
+  $(&quot;play&quot;).innerHTML = `&lt;div class=&quot;report&quot;&gt;&lt;div class=&quot;micro&quot;&gt;5 of 5 · Round complete&lt;/div&gt;
+    &lt;h2&gt;Your Brier score is ${me.mean.toFixed(3)}&lt;/h2&gt;
+    &lt;p&gt;You forecast ${percent(me.forecast)} Yes on average. ${percent(me.rate)} resolved Yes. Your average ${gap}. Five questions give only a rough calibration check.&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Review your calls&lt;/b&gt; · Select a question to see the original market.&lt;/p&gt;
+    ${state.deck.map((c,i) =&gt; `&lt;div class=&quot;entry&quot;&gt;&lt;a href=&quot;${escapeHTML(c.url)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${escapeHTML(c.title)}&lt;/a&gt;
+      &lt;span&gt;&lt;b&gt;${percent(state.guesses[i])} → ${c.result ? &quot;Yes&quot; : &quot;No&quot;}&lt;/b&gt;Loss ${brier(state.guesses[i],c.result).toFixed(3)}&lt;/span&gt;&lt;/div&gt;`).join(&quot;&quot;)}
+    &lt;button class=&quot;cta&quot; id=&quot;another&quot;&gt;Play a practice round ${arrow}&lt;/button&gt;
+    &lt;button class=&quot;subtle&quot; id=&quot;save&quot;&gt;Download round JSON&lt;/button&gt;&lt;/div&gt;`;
+  $(&quot;another&quot;).onclick = () =&gt; {
+    if (practice.guesses.length === 5 &amp;&amp; !practice.revealed) {
+      practice = round(practice.day &gt;= today+4 ? today+1 : practice.day+1);
+    }
+    state = practice;
+    render(true);
+  };
+  $(&quot;save&quot;).onclick = () =&gt; {
+    const output = {source:&quot;ForecastBench · https://forecastbench.org/datasets/&quot;,
+      attribution:&quot;Selected and adapted from Forecasting Research Institute data © 2024–2025&quot;,
+      dataLicense:&quot;https://creativecommons.org/licenses/by-sa/4.0/&quot;,
+      due:data.due, freeze:data.freeze, revision:data.revision,
+      models:data.models, stats, questions:state.deck.map((card,i)=&gt;({...card, you:state.guesses[i]}))};
+    const link = document.createElement(&quot;a&quot;);
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(output,null,2)], {type:&quot;application/json&quot;}));
+    link.download = &quot;forecast-duel-round.json&quot;;
+    link.click();
+    setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1500);
+  };
+}
+
+function render(moveFocus=false) {
+  const {guesses, deck, revealed} = state;
+  const index = guesses.length - Number(revealed);
+  const stats = guesses.length ? score(deck, guesses) : null;
+  $(&quot;heading&quot;).textContent = state === daily ? &quot;The daily five&quot; : &quot;Practice round&quot;;
+  $(&quot;daily&quot;).setAttribute(&quot;aria-pressed&quot;, String(state === daily));
+  $(&quot;practice&quot;).setAttribute(&quot;aria-pressed&quot;, String(state === practice));
+  scoreboard(stats, revealed ? deck[index] : null);
+  if (index === deck.length) report(stats);
+  else if (revealed) reveal(deck[index], index);
+  else question(deck[index], index);
+  if (moveFocus) {
+    const title = $(&quot;play&quot;).querySelector(revealed ? &quot;.reveal h2&quot; : &quot;h2&quot;);
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    if (window.scrollY &gt; 100) window.scrollTo(0,0);
+  }
+}
+
+$(&quot;help&quot;).onclick = () =&gt; $(&quot;info&quot;).showModal();
+$(&quot;daily&quot;).onclick = () =&gt; { if (state!==daily) {state=daily;render();} };
+$(&quot;practice&quot;).onclick = () =&gt; { if (state!==practice) {state=practice;render();} };
+render();
+
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<iframe hidden title="Vintage Gap" id="tool-vintage-gap" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Vintage Gap — US payroll revisions&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Replay first and third BLS releases and test how different outcome definitions change your forecast scores.&quot;&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;&lt;style&gt;:root{--ink:#151b28;--muted:#576176;--blue:#2d50c3;--warm:#b9461b;--line:#d5d8df;--paper:#f7f6f2;--mono:&quot;SFMono-Regular&quot;,Consolas,&quot;Liberation Mono&quot;,monospace;--serif:Georgia,&quot;Times New Roman&quot;,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif;font-variant-numeric:tabular-nums}
+a,button,label,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #d75210;outline-offset:3px}
+a{text-decoration:none}a:hover,button.export:hover{text-decoration:underline}
+h1,h2,p{margin:0}p{color:var(--muted)}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+.wrap{width:min(90%,1140px);margin:auto}
+.row,.mast,.brand,nav,.choices,.legend,.stats,.kicker,.question,.arrows{display:flex;align-items:center}
+.row,.mast,.question,.stats{justify-content:space-between;gap:14px}
+.mast{height:76px}.mast a,footer{color:var(--muted);font-size:14px}
+.brand{font-weight:750;letter-spacing:-1.45px;font-size:25px;gap:10px}.brand svg{width:33px}
+nav{gap:32px;height:100%;margin-right:70px}
+nav button{color:var(--muted);font-size:14px;font-weight:550;height:100%;border-bottom:3px solid transparent;padding-top:3px}
+nav button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.kicker,.eyebrow{font:600 12px/1.35 var(--mono);letter-spacing:1.15px;text-transform:uppercase}
+.kicker{margin:38px 0 9px;color:var(--muted);gap:10px}.kicker i{width:9px;height:9px;background:var(--blue);transform:rotate(45deg)}
+.question{margin-bottom:26px}
+h1{font:normal clamp(38px,4.6vw,62px)/1.12 var(--serif);letter-spacing:-.048em}
+.choices{border:1px solid #c9cdd4;border-radius:8px;padding:4px;gap:2px}
+.choices button{font:600 14px/1.4 var(--mono);color:#4b5567;padding:9px 14px;border-radius:5px}
+.choices button:hover{background:#e4e7ec}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.feature{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;display:grid;grid-template-columns:44% 56%}
+.insight,.editor{padding:30px 35px;background:#edeeff;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.eyebrow,.blue,.export,#reset,.action,#sources a{color:var(--blue)}
+.orange{color:var(--warm)}
+#lead{font-size:clamp(30px,3.1vw,44px);font-weight:600;letter-spacing:-.055em;line-height:1.14;margin:14px 0 10px}
+.insight p{max-width:380px;line-height:1.56;font-size:16px;color:#47526b}
+.stats{margin:24px 0 0;border-top:1px solid #c8cde5;padding-top:17px;justify-content:start;gap:15%}
+.stats div{font-size:13px;color:#4f5872;white-space:nowrap}.stats span{display:block;font-weight:600;font-size:28px;letter-spacing:-1px;line-height:1.2;margin-bottom:3px}.stats div:last-child span{color:var(--ink)}
+article{padding:24px 32px 21px;align-self:center;min-width:0}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.75px;font-weight:600}
+.arrows{gap:7px}.arrows button{border:1px solid var(--line);height:31px;width:35px;border-radius:5px;font:18px var(--mono)}.arrows button:hover{background:var(--paper)}
+#plot svg{display:block;width:100%;height:auto;overflow:visible}
+#plot text{font-family:var(--mono)}
+#sources{font-size:13px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);flex-wrap:wrap}
+.calendar{margin-top:27px}
+.legend{gap:19px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i,.cell{width:12px;height:12px;background:#dce0e5;border-radius:3px}
+.up{background:#3d60d4!important}.down{background:#f2733c!important}.void{background:repeating-linear-gradient(135deg,#dfdfde 0,#dfdfde 2px,transparent 2px,transparent 4px)!important}
+#matrix{margin:18px 0;display:flex;flex-direction:column;gap:22px}
+.grid{display:grid;grid-template-columns:34px repeat(var(--columns), minmax(0,1fr));gap:4px}
+.cell{display:block;position:relative;width:100%;height:clamp(12px,1.13vw,16px)}
+button.cell:hover,button.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.grid label,.year{font:11px/1.2 var(--mono);align-self:center;cursor:default;color:#555f70}
+.year{white-space:nowrap;margin-top:4px;font-size:12px}
+.base,.export,#reset,.action{font-size:14px}.export,#reset,.action{font-weight:550}.base{color:var(--muted)}.export{white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 9px}
+summary{cursor:pointer;font-size:14px;font-weight:550}
+details p{max-width:830px;margin-top:12px;font-size:14px}
+footer.wrap{padding:18px 0 34px;font-size:13px}
+#audit .feature{margin-top:18px}#audit p{font-size:15px}
+#input{width:100%;resize:vertical;line-height:1.55;border:1px solid var(--line);border-radius:6px;padding:14px;color:var(--ink);font-family:var(--mono);margin:15px 0}
+#pick{position:absolute;opacity:0;width:1px;height:1px}
+.action:focus-within{outline:2px solid var(--blue)}
+.primary{background:var(--blue);color:white;padding:10px 17px;border-radius:6px;font-weight:550;font-size:14px}
+#description{font-size:13px!important;margin-top:15px}
+#result{margin:24px 0}
+#result b{font-weight:600;display:block;font:normal 48px/1.3 var(--serif);letter-spacing:-2px}
+#result p{margin-top:23px}
+#result .row{justify-content:flex-start;gap:32px}
+#impact{padding-top:28px}table{width:100%;border-collapse:collapse;margin-top:16px;font:14px var(--mono)}
+th,td{text-align:right;padding:10px 0;border-top:1px solid var(--line)}
+th{font:600 13px Arial,sans-serif;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+@media(max-width:950px){
+ .wrap{width:93%}.mast{height:67px}nav{gap:18px;margin-right:0}
+ .choices button{font-size:13px;padding:9px 10px}.question{flex-wrap:wrap}
+ .insight,.editor,article{padding:24px}.stats{gap:0;justify-content:space-between}
+ .insight p{font-size:15px}.grid{gap:3px}
+}
+@media(max-width:760px){
+ .mast{height:auto;display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:12px}
+ .brand{font-size:22px}.brand svg{width:27px}
+ nav{grid-row:2;grid-column:1/-1;gap:25px;height:44px}
+ .wrap{width:91%}.kicker{margin:23px 0 11px;gap:7px;font-size:10px}
+ .question{display:block;margin-bottom:17px}.choices{margin-top:17px;justify-content:space-between}
+ .choices button{flex:1;white-space:nowrap;padding:8px 6px}
+ .feature{display:block}.insight,.editor,article{padding:20px;border-right:none}.insight,.editor{border-bottom:1px solid var(--line)}
+ .stats{margin-top:15px;padding-top:13px}.stats span{font-size:24px}
+ .stats div{font-size:12px}#lead{margin:10px 0 6px;letter-spacing:-1.2px}
+ .insight p{font-size:14px}.top{flex-wrap:wrap;gap:10px}
+ .legend{font-size:12px;gap:8px 13px}.legend i{height:10px;width:10px}
+ .cell{height:16px}.grid{gap:4px}.grid label,.year{font-size:10px}
+ #sources,.base,footer.wrap{font-size:12px}h2{font-size:20px}
+ #result b{font-size:35px}#result .row{gap:20px}.export{font-size:13px}
+ table,th{font-size:11px}td{max-width:60px}#impact td:nth-child(2),#impact th:nth-child(2){display:none}
+}
+@media(max-width:400px){.grid{gap:3px}.eyebrow{font-size:11px}#lead{font-size:27px}.kicker{letter-spacing:.7px}#sources{font-size:11px}.brand{gap:6px}}
+footer a{white-space:nowrap}
+@media(max-width:480px){#plot text{font-size:20px}.grid .cell{border-radius:2px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;div class=&quot;wrap mast&quot;&gt;
+  &lt;div class=&quot;brand&quot;&gt;&lt;svg viewBox=&quot;0 0 42 37&quot; width=&quot;40&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;#3157d1&quot; d=&quot;M0 3H10L21 22L32 3H42L21 37Z&quot;/&gt;&lt;path fill=&quot;#f07035&quot; d=&quot;M12 0H31L21.5 16Z&quot;/&gt;&lt;/svg&gt;Vintage Gap&lt;/div&gt;
+  &lt;nav&gt;&lt;button id=&quot;overview&quot; aria-pressed=&quot;true&quot;&gt;Revision map&lt;/button&gt;&lt;button id=&quot;scoring&quot; aria-pressed=&quot;false&quot;&gt;Score forecasts&lt;/button&gt;&lt;/nav&gt;
+  &lt;a href=&quot;https://www.bls.gov/web/empsit/cesnaicsrev.htm&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;BLS source →&lt;/a&gt;
+&lt;/div&gt;&lt;/header&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;&lt;i&gt;&lt;/i&gt; US nonfarm payrolls &lt;span&gt;/&lt;/span&gt; &lt;span id=&quot;period&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;question&quot;&gt;&lt;h1 id=&quot;title&quot;&gt;Did payrolls grow?&lt;/h1&gt;
+    &lt;div class=&quot;choices&quot; aria-label=&quot;Change the event threshold, in thousands of jobs&quot;&gt;
+      &lt;button data-level=&quot;0&quot;&gt;&amp;gt; 0&lt;/button&gt;&lt;button data-level=&quot;100&quot;&gt;&amp;gt; 100k&lt;/button&gt;&lt;button data-level=&quot;150&quot;&gt;&amp;gt; 150k&lt;/button&gt;&lt;button data-level=&quot;200&quot;&gt;&amp;gt; 200k&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;section id=&quot;map&quot;&gt;
+    &lt;div class=&quot;feature&quot;&gt;
+      &lt;div class=&quot;insight&quot;&gt;
+        &lt;div class=&quot;eyebrow&quot;&gt;First vs. third estimate&lt;/div&gt;
+        &lt;h2 id=&quot;lead&quot; aria-live=&quot;polite&quot;&gt;&lt;/h2&gt;&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+        &lt;div class=&quot;stats&quot;&gt;&lt;div&gt;&lt;span class=&quot;blue&quot; id=&quot;up&quot;&gt;&lt;/span&gt;No → Yes&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;orange&quot; id=&quot;down&quot;&gt;&lt;/span&gt;Yes → No&lt;/div&gt;&lt;div&gt;&lt;span id=&quot;still&quot;&gt;&lt;/span&gt;Unchanged&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;article class=&quot;series&quot;&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;h2 id=&quot;month&quot;&gt;&lt;/h2&gt;&lt;div class=&quot;arrows&quot;&gt;&lt;button id=&quot;previous&quot; aria-label=&quot;Previous changed month&quot;&gt;←&lt;/button&gt;&lt;button id=&quot;following&quot; aria-label=&quot;Next changed month&quot;&gt;→&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div id=&quot;plot&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;sources&quot;&gt;&lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;section class=&quot;calendar&quot;&gt;
+      &lt;div class=&quot;row top&quot;&gt;&lt;h2&gt;Every release pair&lt;/h2&gt;&lt;div class=&quot;legend&quot;&gt;
+        &lt;span&gt;&lt;i class=&quot;up&quot;&gt;&lt;/i&gt;No → Yes&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;down&quot;&gt;&lt;/i&gt;Yes → No&lt;/span&gt;
+        &lt;span&gt;&lt;i&gt;&lt;/i&gt;Unchanged&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;void&quot;&gt;&lt;/i&gt;No pair&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;matrix&quot; aria-label=&quot;Release calendar, use arrow keys to select a month&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;row base&quot;&gt;&lt;span id=&quot;focus&quot;&gt;Choose a month to inspect all three releases.&lt;/span&gt;&lt;button class=&quot;export&quot; id=&quot;pairs&quot;&gt;Download CSV ↓&lt;/button&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;audit&quot; hidden&gt;
+    &lt;p&gt;Score the same probability estimates twice. Choose a threshold above, then use the historical baseline or paste your own file.&lt;/p&gt;
+    &lt;div class=&quot;feature&quot;&gt;
+      &lt;div class=&quot;editor&quot;&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;label for=&quot;input&quot;&gt;Monthly probabilities&lt;/label&gt;&lt;button id=&quot;reset&quot;&gt;Load baseline&lt;/button&gt;&lt;/div&gt;
+        &lt;textarea id=&quot;input&quot; rows=&quot;10&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;action&quot;&gt;Open CSV&lt;input id=&quot;pick&quot; type=&quot;file&quot; accept=&quot;.csv,text/csv&quot;&gt;&lt;/label&gt;&lt;button class=&quot;primary&quot; id=&quot;run&quot;&gt;Score forecasts →&lt;/button&gt;&lt;/div&gt;
+        &lt;p id=&quot;description&quot;&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;article&gt;
+        &lt;div class=&quot;eyebrow&quot;&gt;Brier score · lower is better&lt;/div&gt;
+        &lt;div id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;export&quot; id=&quot;results&quot; hidden&gt;Export scores ↓&lt;/button&gt;&lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;impact&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;details&gt;&lt;summary&gt;How the data and scores work&lt;/summary&gt;
+    &lt;p&gt;The US Bureau of Labor Statistics reports a seasonally adjusted change in nonfarm payroll employment for each reference month. Figures here are in thousands of jobs. The third estimate normally comes two months after the first and can still change with annual benchmarking.&lt;/p&gt;
+    &lt;p&gt;A Yes requires a change strictly above the selected threshold. Equal counts as No. Months without a comparable first and third estimate are excluded. March and April 2003 were affected by survey redesign and October 2025 by a funding lapse. September 2025 has no standard second estimate.&lt;/p&gt;
+    &lt;p&gt;A Brier score is the mean of (probability − outcome)², where Yes is 1 and No is 0. The same forecast can be right for one release and wrong for another. Define which release resolves a question before accepting forecasts.&lt;/p&gt;
+    &lt;p&gt;Use comma-separated text with the header &lt;code&gt;month,threshold_k,p&lt;/code&gt;. One row per month. The first field is the observation month, the second is the selected threshold in thousands, and the third is a probability from zero to one. Files stay in this browser.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/main&gt;
+&lt;footer class=&quot;wrap row&quot;&gt;&lt;span id=&quot;updated&quot;&gt;&lt;/span&gt;&lt;a href=&quot;https://www.bls.gov/opub/hom/ces/presentation.htm#revisions&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Methods →&lt;/a&gt;&lt;/footer&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;data&quot;&gt;{&quot;rows&quot;:[{&quot;month&quot;:&quot;1979-01&quot;,&quot;first&quot;:325,&quot;second&quot;:184,&quot;third&quot;:243},{&quot;month&quot;:&quot;1979-02&quot;,&quot;first&quot;:301,&quot;second&quot;:308,&quot;third&quot;:294},{&quot;month&quot;:&quot;1979-03&quot;,&quot;first&quot;:324,&quot;second&quot;:422,&quot;third&quot;:445},{&quot;month&quot;:&quot;1979-04&quot;,&quot;first&quot;:72,&quot;second&quot;:4,&quot;third&quot;:-15},{&quot;month&quot;:&quot;1979-05&quot;,&quot;first&quot;:171,&quot;second&quot;:268,&quot;third&quot;:291},{&quot;month&quot;:&quot;1979-06&quot;,&quot;first&quot;:97,&quot;second&quot;:170,&quot;third&quot;:225},{&quot;month&quot;:&quot;1979-07&quot;,&quot;first&quot;:44,&quot;second&quot;:49,&quot;third&quot;:87},{&quot;month&quot;:&quot;1979-08&quot;,&quot;first&quot;:2,&quot;second&quot;:5,&quot;third&quot;:49},{&quot;month&quot;:&quot;1979-09&quot;,&quot;first&quot;:135,&quot;second&quot;:83,&quot;third&quot;:41},{&quot;month&quot;:&quot;1979-10&quot;,&quot;first&quot;:306,&quot;second&quot;:164,&quot;third&quot;:179},{&quot;month&quot;:&quot;1979-11&quot;,&quot;first&quot;:218,&quot;second&quot;:127,&quot;third&quot;:118},{&quot;month&quot;:&quot;1979-12&quot;,&quot;first&quot;:317,&quot;second&quot;:131,&quot;third&quot;:141},{&quot;month&quot;:&quot;1980-01&quot;,&quot;first&quot;:305,&quot;second&quot;:349,&quot;third&quot;:411},{&quot;month&quot;:&quot;1980-02&quot;,&quot;first&quot;:141,&quot;second&quot;:122,&quot;third&quot;:193},{&quot;month&quot;:&quot;1980-03&quot;,&quot;first&quot;:-140,&quot;second&quot;:-46,&quot;third&quot;:-26},{&quot;month&quot;:&quot;1980-04&quot;,&quot;first&quot;:-479,&quot;second&quot;:-311,&quot;third&quot;:-193},{&quot;month&quot;:&quot;1980-05&quot;,&quot;first&quot;:-180,&quot;second&quot;:-349,&quot;third&quot;:-483},{&quot;month&quot;:&quot;1980-06&quot;,&quot;first&quot;:-514,&quot;second&quot;:-495,&quot;third&quot;:-421},{&quot;month&quot;:&quot;1980-07&quot;,&quot;first&quot;:-238,&quot;second&quot;:-182,&quot;third&quot;:-180},{&quot;month&quot;:&quot;1980-08&quot;,&quot;first&quot;:201,&quot;second&quot;:242,&quot;third&quot;:275},{&quot;month&quot;:&quot;1980-09&quot;,&quot;first&quot;:187,&quot;second&quot;:223,&quot;third&quot;:242},{&quot;month&quot;:&quot;1980-10&quot;,&quot;first&quot;:257,&quot;second&quot;:228,&quot;third&quot;:326},{&quot;month&quot;:&quot;1980-11&quot;,&quot;first&quot;:268,&quot;second&quot;:207,&quot;third&quot;:251},{&quot;month&quot;:&quot;1980-12&quot;,&quot;first&quot;:205,&quot;second&quot;:155,&quot;third&quot;:164},{&quot;month&quot;:&quot;1981-01&quot;,&quot;first&quot;:374,&quot;second&quot;:374,&quot;third&quot;:356},{&quot;month&quot;:&quot;1981-02&quot;,&quot;first&quot;:51,&quot;second&quot;:163,&quot;third&quot;:171},{&quot;month&quot;:&quot;1981-03&quot;,&quot;first&quot;:1,&quot;second&quot;:62,&quot;third&quot;:53},{&quot;month&quot;:&quot;1981-04&quot;,&quot;first&quot;:-220,&quot;second&quot;:-215,&quot;third&quot;:111},{&quot;month&quot;:&quot;1981-05&quot;,&quot;first&quot;:-16,&quot;second&quot;:72,&quot;third&quot;:106},{&quot;month&quot;:&quot;1981-06&quot;,&quot;first&quot;:-14,&quot;second&quot;:19,&quot;third&quot;:51},{&quot;month&quot;:&quot;1981-07&quot;,&quot;first&quot;:383,&quot;second&quot;:351,&quot;third&quot;:265},{&quot;month&quot;:&quot;1981-08&quot;,&quot;first&quot;:61,&quot;second&quot;:49,&quot;third&quot;:21},{&quot;month&quot;:&quot;1981-09&quot;,&quot;first&quot;:-54,&quot;second&quot;:47,&quot;third&quot;:132},{&quot;month&quot;:&quot;1981-10&quot;,&quot;first&quot;:-205,&quot;second&quot;:-235,&quot;third&quot;:-201},{&quot;month&quot;:&quot;1981-11&quot;,&quot;first&quot;:-237,&quot;second&quot;:-333,&quot;third&quot;:-310},{&quot;month&quot;:&quot;1981-12&quot;,&quot;first&quot;:-293,&quot;second&quot;:-426,&quot;third&quot;:-409},{&quot;month&quot;:&quot;1982-01&quot;,&quot;first&quot;:-237,&quot;second&quot;:-274,&quot;third&quot;:-234},{&quot;month&quot;:&quot;1982-02&quot;,&quot;first&quot;:97,&quot;second&quot;:161,&quot;third&quot;:140},{&quot;month&quot;:&quot;1982-03&quot;,&quot;first&quot;:-218,&quot;second&quot;:-259,&quot;third&quot;:-155},{&quot;month&quot;:&quot;1982-04&quot;,&quot;first&quot;:-167,&quot;second&quot;:-311,&quot;third&quot;:-221},{&quot;month&quot;:&quot;1982-05&quot;,&quot;first&quot;:-24,&quot;second&quot;:68,&quot;third&quot;:83},{&quot;month&quot;:&quot;1982-06&quot;,&quot;first&quot;:-141,&quot;second&quot;:-306,&quot;third&quot;:-327},{&quot;month&quot;:&quot;1982-07&quot;,&quot;first&quot;:-17,&quot;second&quot;:-177,&quot;third&quot;:-304},{&quot;month&quot;:&quot;1982-08&quot;,&quot;first&quot;:-211,&quot;second&quot;:-267,&quot;third&quot;:-223},{&quot;month&quot;:&quot;1982-09&quot;,&quot;first&quot;:-230,&quot;second&quot;:-124,&quot;third&quot;:-45},{&quot;month&quot;:&quot;1982-10&quot;,&quot;first&quot;:-263,&quot;second&quot;:-389,&quot;third&quot;:-407},{&quot;month&quot;:&quot;1982-11&quot;,&quot;first&quot;:-163,&quot;second&quot;:-176,&quot;third&quot;:-110},{&quot;month&quot;:&quot;1982-12&quot;,&quot;first&quot;:-166,&quot;second&quot;:-215,&quot;third&quot;:-185},{&quot;month&quot;:&quot;1983-01&quot;,&quot;first&quot;:339,&quot;second&quot;:330,&quot;third&quot;:355},{&quot;month&quot;:&quot;1983-02&quot;,&quot;first&quot;:-180,&quot;second&quot;:-185,&quot;third&quot;:-161},{&quot;month&quot;:&quot;1983-03&quot;,&quot;first&quot;:119,&quot;second&quot;:196,&quot;third&quot;:69},{&quot;month&quot;:&quot;1983-04&quot;,&quot;first&quot;:258,&quot;second&quot;:273,&quot;third&quot;:287},{&quot;month&quot;:&quot;1983-05&quot;,&quot;first&quot;:374,&quot;second&quot;:315,&quot;third&quot;:320},{&quot;month&quot;:&quot;1983-06&quot;,&quot;first&quot;:344,&quot;second&quot;:411,&quot;third&quot;:423},{&quot;month&quot;:&quot;1983-07&quot;,&quot;first&quot;:487,&quot;second&quot;:358,&quot;third&quot;:308},{&quot;month&quot;:&quot;1983-08&quot;,&quot;first&quot;:-411,&quot;second&quot;:-417,&quot;third&quot;:-417},{&quot;month&quot;:&quot;1983-09&quot;,&quot;first&quot;:733,&quot;second&quot;:1018,&quot;third&quot;:1116},{&quot;month&quot;:&quot;1983-10&quot;,&quot;first&quot;:320,&quot;second&quot;:204,&quot;third&quot;:236},{&quot;month&quot;:&quot;1983-11&quot;,&quot;first&quot;:370,&quot;second&quot;:326,&quot;third&quot;:268},{&quot;month&quot;:&quot;1983-12&quot;,&quot;first&quot;:231,&quot;second&quot;:228,&quot;third&quot;:244},{&quot;month&quot;:&quot;1984-01&quot;,&quot;first&quot;:287,&quot;second&quot;:264,&quot;third&quot;:331},{&quot;month&quot;:&quot;1984-02&quot;,&quot;first&quot;:386,&quot;second&quot;:417,&quot;third&quot;:427},{&quot;month&quot;:&quot;1984-03&quot;,&quot;first&quot;:143,&quot;second&quot;:149,&quot;third&quot;:212},{&quot;month&quot;:&quot;1984-04&quot;,&quot;first&quot;:407,&quot;second&quot;:398,&quot;third&quot;:391},{&quot;month&quot;:&quot;1984-05&quot;,&quot;first&quot;:232,&quot;second&quot;:269,&quot;third&quot;:319},{&quot;month&quot;:&quot;1984-06&quot;,&quot;first&quot;:301,&quot;second&quot;:308,&quot;third&quot;:367},{&quot;month&quot;:&quot;1984-07&quot;,&quot;first&quot;:302,&quot;second&quot;:216,&quot;third&quot;:215},{&quot;month&quot;:&quot;1984-08&quot;,&quot;first&quot;:159,&quot;second&quot;:182,&quot;third&quot;:173},{&quot;month&quot;:&quot;1984-09&quot;,&quot;first&quot;:139,&quot;second&quot;:231,&quot;third&quot;:284},{&quot;month&quot;:&quot;1984-10&quot;,&quot;first&quot;:441,&quot;second&quot;:343,&quot;third&quot;:347},{&quot;month&quot;:&quot;1984-11&quot;,&quot;first&quot;:303,&quot;second&quot;:335,&quot;third&quot;:340},{&quot;month&quot;:&quot;1984-12&quot;,&quot;first&quot;:309,&quot;second&quot;:167,&quot;third&quot;:187},{&quot;month&quot;:&quot;1985-01&quot;,&quot;first&quot;:348,&quot;second&quot;:312,&quot;third&quot;:364},{&quot;month&quot;:&quot;1985-02&quot;,&quot;first&quot;:119,&quot;second&quot;:112,&quot;third&quot;:116},{&quot;month&quot;:&quot;1985-03&quot;,&quot;first&quot;:381,&quot;second&quot;:353,&quot;third&quot;:319},{&quot;month&quot;:&quot;1985-04&quot;,&quot;first&quot;:217,&quot;second&quot;:208,&quot;third&quot;:210},{&quot;month&quot;:&quot;1985-05&quot;,&quot;first&quot;:345,&quot;second&quot;:266,&quot;third&quot;:301},{&quot;month&quot;:&quot;1985-06&quot;,&quot;first&quot;:80,&quot;second&quot;:28,&quot;third&quot;:52},{&quot;month&quot;:&quot;1985-07&quot;,&quot;first&quot;:243,&quot;second&quot;:249,&quot;third&quot;:234},{&quot;month&quot;:&quot;1985-08&quot;,&quot;first&quot;:288,&quot;second&quot;:280,&quot;third&quot;:270},{&quot;month&quot;:&quot;1985-09&quot;,&quot;first&quot;:128,&quot;second&quot;:138,&quot;third&quot;:240},{&quot;month&quot;:&quot;1985-10&quot;,&quot;first&quot;:414,&quot;second&quot;:354,&quot;third&quot;:342},{&quot;month&quot;:&quot;1985-11&quot;,&quot;first&quot;:182,&quot;second&quot;:180,&quot;third&quot;:242},{&quot;month&quot;:&quot;1985-12&quot;,&quot;first&quot;:320,&quot;second&quot;:268,&quot;third&quot;:285},{&quot;month&quot;:&quot;1986-01&quot;,&quot;first&quot;:566,&quot;second&quot;:421,&quot;third&quot;:410},{&quot;month&quot;:&quot;1986-02&quot;,&quot;first&quot;:226,&quot;second&quot;:153,&quot;third&quot;:160},{&quot;month&quot;:&quot;1986-03&quot;,&quot;first&quot;:192,&quot;second&quot;:178,&quot;third&quot;:55},{&quot;month&quot;:&quot;1986-04&quot;,&quot;first&quot;:206,&quot;second&quot;:313,&quot;third&quot;:299},{&quot;month&quot;:&quot;1986-05&quot;,&quot;first&quot;:149,&quot;second&quot;:125,&quot;third&quot;:135},{&quot;month&quot;:&quot;1986-06&quot;,&quot;first&quot;:-89,&quot;second&quot;:-54,&quot;third&quot;:-75},{&quot;month&quot;:&quot;1986-07&quot;,&quot;first&quot;:389,&quot;second&quot;:279,&quot;third&quot;:262},{&quot;month&quot;:&quot;1986-08&quot;,&quot;first&quot;:202,&quot;second&quot;:156,&quot;third&quot;:178},{&quot;month&quot;:&quot;1986-09&quot;,&quot;first&quot;:107,&quot;second&quot;:165,&quot;third&quot;:277},{&quot;month&quot;:&quot;1986-10&quot;,&quot;first&quot;:298,&quot;second&quot;:260,&quot;third&quot;:266},{&quot;month&quot;:&quot;1986-11&quot;,&quot;first&quot;:249,&quot;second&quot;:239,&quot;third&quot;:242},{&quot;month&quot;:&quot;1986-12&quot;,&quot;first&quot;:269,&quot;second&quot;:225,&quot;third&quot;:254},{&quot;month&quot;:&quot;1987-01&quot;,&quot;first&quot;:448,&quot;second&quot;:319,&quot;third&quot;:304},{&quot;month&quot;:&quot;1987-02&quot;,&quot;first&quot;:337,&quot;second&quot;:236,&quot;third&quot;:228},{&quot;month&quot;:&quot;1987-03&quot;,&quot;first&quot;:164,&quot;second&quot;:155,&quot;third&quot;:179},{&quot;month&quot;:&quot;1987-04&quot;,&quot;first&quot;:316,&quot;second&quot;:280,&quot;third&quot;:269},{&quot;month&quot;:&quot;1987-05&quot;,&quot;first&quot;:123,&quot;second&quot;:74,&quot;third&quot;:110},{&quot;month&quot;:&quot;1987-06&quot;,&quot;first&quot;:116,&quot;second&quot;:103,&quot;third&quot;:110},{&quot;month&quot;:&quot;1987-07&quot;,&quot;first&quot;:304,&quot;second&quot;:296,&quot;third&quot;:308},{&quot;month&quot;:&quot;1987-08&quot;,&quot;first&quot;:156,&quot;second&quot;:152,&quot;third&quot;:149},{&quot;month&quot;:&quot;1987-09&quot;,&quot;first&quot;:132,&quot;second&quot;:121,&quot;third&quot;:159},{&quot;month&quot;:&quot;1987-10&quot;,&quot;first&quot;:549,&quot;second&quot;:536,&quot;third&quot;:549},{&quot;month&quot;:&quot;1987-11&quot;,&quot;first&quot;:274,&quot;second&quot;:263,&quot;third&quot;:302},{&quot;month&quot;:&quot;1987-12&quot;,&quot;first&quot;:326,&quot;second&quot;:311,&quot;third&quot;:327},{&quot;month&quot;:&quot;1988-01&quot;,&quot;first&quot;:107,&quot;second&quot;:174,&quot;third&quot;:215},{&quot;month&quot;:&quot;1988-02&quot;,&quot;first&quot;:531,&quot;second&quot;:517,&quot;third&quot;:538},{&quot;month&quot;:&quot;1988-03&quot;,&quot;first&quot;:262,&quot;second&quot;:296,&quot;third&quot;:291},{&quot;month&quot;:&quot;1988-04&quot;,&quot;first&quot;:174,&quot;second&quot;:249,&quot;third&quot;:261},{&quot;month&quot;:&quot;1988-05&quot;,&quot;first&quot;:209,&quot;second&quot;:221,&quot;third&quot;:208},{&quot;month&quot;:&quot;1988-06&quot;,&quot;first&quot;:346,&quot;second&quot;:532,&quot;third&quot;:568},{&quot;month&quot;:&quot;1988-07&quot;,&quot;first&quot;:283,&quot;second&quot;:200,&quot;third&quot;:214},{&quot;month&quot;:&quot;1988-08&quot;,&quot;first&quot;:219,&quot;second&quot;:169,&quot;third&quot;:154},{&quot;month&quot;:&quot;1988-09&quot;,&quot;first&quot;:255,&quot;second&quot;:304,&quot;third&quot;:312},{&quot;month&quot;:&quot;1988-10&quot;,&quot;first&quot;:323,&quot;second&quot;:238,&quot;third&quot;:236},{&quot;month&quot;:&quot;1988-11&quot;,&quot;first&quot;:463,&quot;second&quot;:404,&quot;third&quot;:446},{&quot;month&quot;:&quot;1988-12&quot;,&quot;first&quot;:279,&quot;second&quot;:221,&quot;third&quot;:222},{&quot;month&quot;:&quot;1989-01&quot;,&quot;first&quot;:408,&quot;second&quot;:415,&quot;third&quot;:424},{&quot;month&quot;:&quot;1989-02&quot;,&quot;first&quot;:289,&quot;second&quot;:280,&quot;third&quot;:276},{&quot;month&quot;:&quot;1989-03&quot;,&quot;first&quot;:180,&quot;second&quot;:171,&quot;third&quot;:177},{&quot;month&quot;:&quot;1989-04&quot;,&quot;first&quot;:117,&quot;second&quot;:206,&quot;third&quot;:213},{&quot;month&quot;:&quot;1989-05&quot;,&quot;first&quot;:101,&quot;second&quot;:207,&quot;third&quot;:209},{&quot;month&quot;:&quot;1989-06&quot;,&quot;first&quot;:180,&quot;second&quot;:250,&quot;third&quot;:297},{&quot;month&quot;:&quot;1989-07&quot;,&quot;first&quot;:169,&quot;second&quot;:184,&quot;third&quot;:160},{&quot;month&quot;:&quot;1989-08&quot;,&quot;first&quot;:110,&quot;second&quot;:88,&quot;third&quot;:120},{&quot;month&quot;:&quot;1989-09&quot;,&quot;first&quot;:209,&quot;second&quot;:201,&quot;third&quot;:209},{&quot;month&quot;:&quot;1989-10&quot;,&quot;first&quot;:233,&quot;second&quot;:93,&quot;third&quot;:75},{&quot;month&quot;:&quot;1989-11&quot;,&quot;first&quot;:210,&quot;second&quot;:222,&quot;third&quot;:281},{&quot;month&quot;:&quot;1989-12&quot;,&quot;first&quot;:142,&quot;second&quot;:96,&quot;third&quot;:118},{&quot;month&quot;:&quot;1990-01&quot;,&quot;first&quot;:275,&quot;second&quot;:332,&quot;third&quot;:361},{&quot;month&quot;:&quot;1990-02&quot;,&quot;first&quot;:372,&quot;second&quot;:356,&quot;third&quot;:373},{&quot;month&quot;:&quot;1990-03&quot;,&quot;first&quot;:26,&quot;second&quot;:103,&quot;third&quot;:123},{&quot;month&quot;:&quot;1990-04&quot;,&quot;first&quot;:64,&quot;second&quot;:-23,&quot;third&quot;:-26},{&quot;month&quot;:&quot;1990-05&quot;,&quot;first&quot;:164,&quot;second&quot;:356,&quot;third&quot;:369},{&quot;month&quot;:&quot;1990-06&quot;,&quot;first&quot;:40,&quot;second&quot;:155,&quot;third&quot;:212},{&quot;month&quot;:&quot;1990-07&quot;,&quot;first&quot;:-219,&quot;second&quot;:-89,&quot;third&quot;:-89},{&quot;month&quot;:&quot;1990-08&quot;,&quot;first&quot;:-75,&quot;second&quot;:-83,&quot;third&quot;:-127},{&quot;month&quot;:&quot;1990-09&quot;,&quot;first&quot;:-101,&quot;second&quot;:-52,&quot;third&quot;:-1},{&quot;month&quot;:&quot;1990-10&quot;,&quot;first&quot;:-68,&quot;second&quot;:-178,&quot;third&quot;:-180},{&quot;month&quot;:&quot;1990-11&quot;,&quot;first&quot;:-267,&quot;second&quot;:-259,&quot;third&quot;:-267},{&quot;month&quot;:&quot;1990-12&quot;,&quot;first&quot;:-76,&quot;second&quot;:-148,&quot;third&quot;:-161},{&quot;month&quot;:&quot;1991-01&quot;,&quot;first&quot;:-232,&quot;second&quot;:-233,&quot;third&quot;:-191},{&quot;month&quot;:&quot;1991-02&quot;,&quot;first&quot;:-184,&quot;second&quot;:-291,&quot;third&quot;:-286},{&quot;month&quot;:&quot;1991-03&quot;,&quot;first&quot;:-206,&quot;second&quot;:-241,&quot;third&quot;:-258},{&quot;month&quot;:&quot;1991-04&quot;,&quot;first&quot;:-124,&quot;second&quot;:-180,&quot;third&quot;:-166},{&quot;month&quot;:&quot;1991-05&quot;,&quot;first&quot;:59,&quot;second&quot;:119,&quot;third&quot;:151},{&quot;month&quot;:&quot;1991-06&quot;,&quot;first&quot;:-50,&quot;second&quot;:-21,&quot;third&quot;:-2},{&quot;month&quot;:&quot;1991-07&quot;,&quot;first&quot;:-51,&quot;second&quot;:-73,&quot;third&quot;:-26},{&quot;month&quot;:&quot;1991-08&quot;,&quot;first&quot;:34,&quot;second&quot;:77,&quot;third&quot;:112},{&quot;month&quot;:&quot;1991-09&quot;,&quot;first&quot;:24,&quot;second&quot;:48,&quot;third&quot;:95},{&quot;month&quot;:&quot;1991-10&quot;,&quot;first&quot;:-1,&quot;second&quot;:4,&quot;third&quot;:7},{&quot;month&quot;:&quot;1991-11&quot;,&quot;first&quot;:-241,&quot;second&quot;:-265,&quot;third&quot;:-230},{&quot;month&quot;:&quot;1991-12&quot;,&quot;first&quot;:31,&quot;second&quot;:3,&quot;third&quot;:39},{&quot;month&quot;:&quot;1992-01&quot;,&quot;first&quot;:-91,&quot;second&quot;:-149,&quot;third&quot;:-122},{&quot;month&quot;:&quot;1992-02&quot;,&quot;first&quot;:164,&quot;second&quot;:107,&quot;third&quot;:106},{&quot;month&quot;:&quot;1992-03&quot;,&quot;first&quot;:19,&quot;second&quot;:39,&quot;third&quot;:58},{&quot;month&quot;:&quot;1992-04&quot;,&quot;first&quot;:126,&quot;second&quot;:182,&quot;third&quot;:177},{&quot;month&quot;:&quot;1992-05&quot;,&quot;first&quot;:68,&quot;second&quot;:93,&quot;third&quot;:119},{&quot;month&quot;:&quot;1992-06&quot;,&quot;first&quot;:-117,&quot;second&quot;:-63,&quot;third&quot;:-73},{&quot;month&quot;:&quot;1992-07&quot;,&quot;first&quot;:198,&quot;second&quot;:177,&quot;third&quot;:171},{&quot;month&quot;:&quot;1992-08&quot;,&quot;first&quot;:-83,&quot;second&quot;:-128,&quot;third&quot;:-109},{&quot;month&quot;:&quot;1992-09&quot;,&quot;first&quot;:-57,&quot;second&quot;:-72,&quot;third&quot;:12},{&quot;month&quot;:&quot;1992-10&quot;,&quot;first&quot;:27,&quot;second&quot;:34,&quot;third&quot;:74},{&quot;month&quot;:&quot;1992-11&quot;,&quot;first&quot;:105,&quot;second&quot;:76,&quot;third&quot;:75},{&quot;month&quot;:&quot;1992-12&quot;,&quot;first&quot;:64,&quot;second&quot;:90,&quot;third&quot;:106},{&quot;month&quot;:&quot;1993-01&quot;,&quot;first&quot;:106,&quot;second&quot;:44,&quot;third&quot;:113},{&quot;month&quot;:&quot;1993-02&quot;,&quot;first&quot;:365,&quot;second&quot;:367,&quot;third&quot;:338},{&quot;month&quot;:&quot;1993-03&quot;,&quot;first&quot;:-22,&quot;second&quot;:-9,&quot;third&quot;:26},{&quot;month&quot;:&quot;1993-04&quot;,&quot;first&quot;:119,&quot;second&quot;:216,&quot;third&quot;:255},{&quot;month&quot;:&quot;1993-05&quot;,&quot;first&quot;:209,&quot;second&quot;:215,&quot;third&quot;:238},{&quot;month&quot;:&quot;1993-06&quot;,&quot;first&quot;:13,&quot;second&quot;:44,&quot;third&quot;:43},{&quot;month&quot;:&quot;1993-07&quot;,&quot;first&quot;:162,&quot;second&quot;:211,&quot;third&quot;:237},{&quot;month&quot;:&quot;1993-08&quot;,&quot;first&quot;:-39,&quot;second&quot;:-41,&quot;third&quot;:-33},{&quot;month&quot;:&quot;1993-09&quot;,&quot;first&quot;:156,&quot;second&quot;:162,&quot;third&quot;:197},{&quot;month&quot;:&quot;1993-10&quot;,&quot;first&quot;:177,&quot;second&quot;:147,&quot;third&quot;:162},{&quot;month&quot;:&quot;1993-11&quot;,&quot;first&quot;:208,&quot;second&quot;:202,&quot;third&quot;:216},{&quot;month&quot;:&quot;1993-12&quot;,&quot;first&quot;:183,&quot;second&quot;:190,&quot;third&quot;:230},{&quot;month&quot;:&quot;1994-01&quot;,&quot;first&quot;:62,&quot;second&quot;:-2,&quot;third&quot;:-31},{&quot;month&quot;:&quot;1994-02&quot;,&quot;first&quot;:217,&quot;second&quot;:198,&quot;third&quot;:278},{&quot;month&quot;:&quot;1994-03&quot;,&quot;first&quot;:456,&quot;second&quot;:464,&quot;third&quot;:379},{&quot;month&quot;:&quot;1994-04&quot;,&quot;first&quot;:267,&quot;second&quot;:358,&quot;third&quot;:401},{&quot;month&quot;:&quot;1994-05&quot;,&quot;first&quot;:191,&quot;second&quot;:252,&quot;third&quot;:252},{&quot;month&quot;:&quot;1994-06&quot;,&quot;first&quot;:379,&quot;second&quot;:356,&quot;third&quot;:383},{&quot;month&quot;:&quot;1994-07&quot;,&quot;first&quot;:259,&quot;second&quot;:251,&quot;third&quot;:290},{&quot;month&quot;:&quot;1994-08&quot;,&quot;first&quot;:179,&quot;second&quot;:246,&quot;third&quot;:290},{&quot;month&quot;:&quot;1994-09&quot;,&quot;first&quot;:239,&quot;second&quot;:248,&quot;third&quot;:272},{&quot;month&quot;:&quot;1994-10&quot;,&quot;first&quot;:194,&quot;second&quot;:164,&quot;third&quot;:162},{&quot;month&quot;:&quot;1994-11&quot;,&quot;first&quot;:350,&quot;second&quot;:488,&quot;third&quot;:534},{&quot;month&quot;:&quot;1994-12&quot;,&quot;first&quot;:256,&quot;second&quot;:210,&quot;third&quot;:231},{&quot;month&quot;:&quot;1995-01&quot;,&quot;first&quot;:134,&quot;second&quot;:176,&quot;third&quot;:169},{&quot;month&quot;:&quot;1995-02&quot;,&quot;first&quot;:318,&quot;second&quot;:345,&quot;third&quot;:355},{&quot;month&quot;:&quot;1995-03&quot;,&quot;first&quot;:203,&quot;second&quot;:177,&quot;third&quot;:179},{&quot;month&quot;:&quot;1995-04&quot;,&quot;first&quot;:-9,&quot;second&quot;:-7,&quot;third&quot;:8},{&quot;month&quot;:&quot;1995-05&quot;,&quot;first&quot;:-101,&quot;second&quot;:-46,&quot;third&quot;:-62},{&quot;month&quot;:&quot;1995-06&quot;,&quot;first&quot;:215,&quot;second&quot;:250,&quot;third&quot;:299},{&quot;month&quot;:&quot;1995-07&quot;,&quot;first&quot;:55,&quot;second&quot;:6,&quot;third&quot;:28},{&quot;month&quot;:&quot;1995-08&quot;,&quot;first&quot;:249,&quot;second&quot;:262,&quot;third&quot;:263},{&quot;month&quot;:&quot;1995-09&quot;,&quot;first&quot;:121,&quot;second&quot;:50,&quot;third&quot;:94},{&quot;month&quot;:&quot;1995-10&quot;,&quot;first&quot;:116,&quot;second&quot;:66,&quot;third&quot;:68},{&quot;month&quot;:&quot;1995-11&quot;,&quot;first&quot;:166,&quot;second&quot;:164,&quot;third&quot;:212},{&quot;month&quot;:&quot;1995-12&quot;,&quot;first&quot;:151,&quot;second&quot;:161,&quot;third&quot;:145},{&quot;month&quot;:&quot;1996-01&quot;,&quot;first&quot;:-201,&quot;second&quot;:-188,&quot;third&quot;:-146},{&quot;month&quot;:&quot;1996-02&quot;,&quot;first&quot;:705,&quot;second&quot;:624,&quot;third&quot;:631},{&quot;month&quot;:&quot;1996-03&quot;,&quot;first&quot;:140,&quot;second&quot;:178,&quot;third&quot;:158},{&quot;month&quot;:&quot;1996-04&quot;,&quot;first&quot;:2,&quot;second&quot;:163,&quot;third&quot;:191},{&quot;month&quot;:&quot;1996-05&quot;,&quot;first&quot;:348,&quot;second&quot;:365,&quot;third&quot;:407},{&quot;month&quot;:&quot;1996-06&quot;,&quot;first&quot;:239,&quot;second&quot;:220,&quot;third&quot;:219},{&quot;month&quot;:&quot;1996-07&quot;,&quot;first&quot;:193,&quot;second&quot;:228,&quot;third&quot;:235},{&quot;month&quot;:&quot;1996-08&quot;,&quot;first&quot;:250,&quot;second&quot;:241,&quot;third&quot;:263},{&quot;month&quot;:&quot;1996-09&quot;,&quot;first&quot;:-40,&quot;second&quot;:-35,&quot;third&quot;:-2},{&quot;month&quot;:&quot;1996-10&quot;,&quot;first&quot;:210,&quot;second&quot;:224,&quot;third&quot;:261},{&quot;month&quot;:&quot;1996-11&quot;,&quot;first&quot;:118,&quot;second&quot;:127,&quot;third&quot;:181},{&quot;month&quot;:&quot;1996-12&quot;,&quot;first&quot;:262,&quot;second&quot;:261,&quot;third&quot;:231},{&quot;month&quot;:&quot;1997-01&quot;,&quot;first&quot;:271,&quot;second&quot;:247,&quot;third&quot;:259},{&quot;month&quot;:&quot;1997-02&quot;,&quot;first&quot;:339,&quot;second&quot;:293,&quot;third&quot;:314},{&quot;month&quot;:&quot;1997-03&quot;,&quot;first&quot;:175,&quot;second&quot;:139,&quot;third&quot;:182},{&quot;month&quot;:&quot;1997-04&quot;,&quot;first&quot;:142,&quot;second&quot;:323,&quot;third&quot;:327},{&quot;month&quot;:&quot;1997-05&quot;,&quot;first&quot;:138,&quot;second&quot;:166,&quot;third&quot;:163},{&quot;month&quot;:&quot;1997-06&quot;,&quot;first&quot;:217,&quot;second&quot;:228,&quot;third&quot;:222},{&quot;month&quot;:&quot;1997-07&quot;,&quot;first&quot;:316,&quot;second&quot;:365,&quot;third&quot;:384},{&quot;month&quot;:&quot;1997-08&quot;,&quot;first&quot;:49,&quot;second&quot;:40,&quot;third&quot;:52},{&quot;month&quot;:&quot;1997-09&quot;,&quot;first&quot;:215,&quot;second&quot;:269,&quot;third&quot;:300},{&quot;month&quot;:&quot;1997-10&quot;,&quot;first&quot;:284,&quot;second&quot;:287,&quot;third&quot;:291},{&quot;month&quot;:&quot;1997-11&quot;,&quot;first&quot;:404,&quot;second&quot;:412,&quot;third&quot;:429},{&quot;month&quot;:&quot;1997-12&quot;,&quot;first&quot;:370,&quot;second&quot;:355,&quot;third&quot;:354},{&quot;month&quot;:&quot;1998-01&quot;,&quot;first&quot;:358,&quot;second&quot;:375,&quot;third&quot;:399},{&quot;month&quot;:&quot;1998-02&quot;,&quot;first&quot;:310,&quot;second&quot;:252,&quot;third&quot;:259},{&quot;month&quot;:&quot;1998-03&quot;,&quot;first&quot;:-36,&quot;second&quot;:-24,&quot;third&quot;:82},{&quot;month&quot;:&quot;1998-04&quot;,&quot;first&quot;:262,&quot;second&quot;:302,&quot;third&quot;:320},{&quot;month&quot;:&quot;1998-05&quot;,&quot;first&quot;:296,&quot;second&quot;:309,&quot;third&quot;:328},{&quot;month&quot;:&quot;1998-06&quot;,&quot;first&quot;:205,&quot;second&quot;:196,&quot;third&quot;:189},{&quot;month&quot;:&quot;1998-07&quot;,&quot;first&quot;:66,&quot;second&quot;:68,&quot;third&quot;:118},{&quot;month&quot;:&quot;1998-08&quot;,&quot;first&quot;:365,&quot;second&quot;:309,&quot;third&quot;:322},{&quot;month&quot;:&quot;1998-09&quot;,&quot;first&quot;:69,&quot;second&quot;:157,&quot;third&quot;:172},{&quot;month&quot;:&quot;1998-10&quot;,&quot;first&quot;:116,&quot;second&quot;:145,&quot;third&quot;:164},{&quot;month&quot;:&quot;1998-11&quot;,&quot;first&quot;:267,&quot;second&quot;:251,&quot;third&quot;:277},{&quot;month&quot;:&quot;1998-12&quot;,&quot;first&quot;:378,&quot;second&quot;:298,&quot;third&quot;:314},{&quot;month&quot;:&quot;1999-01&quot;,&quot;first&quot;:245,&quot;second&quot;:217,&quot;third&quot;:217},{&quot;month&quot;:&quot;1999-02&quot;,&quot;first&quot;:275,&quot;second&quot;:297,&quot;third&quot;:335},{&quot;month&quot;:&quot;1999-03&quot;,&quot;first&quot;:46,&quot;second&quot;:7,&quot;third&quot;:83},{&quot;month&quot;:&quot;1999-04&quot;,&quot;first&quot;:234,&quot;second&quot;:343,&quot;third&quot;:321},{&quot;month&quot;:&quot;1999-05&quot;,&quot;first&quot;:11,&quot;second&quot;:-5,&quot;third&quot;:28},{&quot;month&quot;:&quot;1999-06&quot;,&quot;first&quot;:268,&quot;second&quot;:273,&quot;third&quot;:281},{&quot;month&quot;:&quot;1999-07&quot;,&quot;first&quot;:310,&quot;second&quot;:338,&quot;third&quot;:373},{&quot;month&quot;:&quot;1999-08&quot;,&quot;first&quot;:124,&quot;second&quot;:103,&quot;third&quot;:129},{&quot;month&quot;:&quot;1999-09&quot;,&quot;first&quot;:-8,&quot;second&quot;:41,&quot;third&quot;:103},{&quot;month&quot;:&quot;1999-10&quot;,&quot;first&quot;:310,&quot;second&quot;:263,&quot;third&quot;:284},{&quot;month&quot;:&quot;1999-11&quot;,&quot;first&quot;:234,&quot;second&quot;:222,&quot;third&quot;:257},{&quot;month&quot;:&quot;1999-12&quot;,&quot;first&quot;:315,&quot;second&quot;:316,&quot;third&quot;:309},{&quot;month&quot;:&quot;2000-01&quot;,&quot;first&quot;:387,&quot;second&quot;:384,&quot;third&quot;:394},{&quot;month&quot;:&quot;2000-02&quot;,&quot;first&quot;:43,&quot;second&quot;:7,&quot;third&quot;:27},{&quot;month&quot;:&quot;2000-03&quot;,&quot;first&quot;:416,&quot;second&quot;:458,&quot;third&quot;:527},{&quot;month&quot;:&quot;2000-04&quot;,&quot;first&quot;:340,&quot;second&quot;:414,&quot;third&quot;:410},{&quot;month&quot;:&quot;2000-05&quot;,&quot;first&quot;:231,&quot;second&quot;:171,&quot;third&quot;:171},{&quot;month&quot;:&quot;2000-06&quot;,&quot;first&quot;:11,&quot;second&quot;:30,&quot;third&quot;:57},{&quot;month&quot;:&quot;2000-07&quot;,&quot;first&quot;:-108,&quot;second&quot;:-51,&quot;third&quot;:-40},{&quot;month&quot;:&quot;2000-08&quot;,&quot;first&quot;:-105,&quot;second&quot;:-91,&quot;third&quot;:-79},{&quot;month&quot;:&quot;2000-09&quot;,&quot;first&quot;:252,&quot;second&quot;:195,&quot;third&quot;:195},{&quot;month&quot;:&quot;2000-10&quot;,&quot;first&quot;:137,&quot;second&quot;:77,&quot;third&quot;:66},{&quot;month&quot;:&quot;2000-11&quot;,&quot;first&quot;:94,&quot;second&quot;:59,&quot;third&quot;:53},{&quot;month&quot;:&quot;2000-12&quot;,&quot;first&quot;:105,&quot;second&quot;:19,&quot;third&quot;:36},{&quot;month&quot;:&quot;2001-01&quot;,&quot;first&quot;:268,&quot;second&quot;:224,&quot;third&quot;:289},{&quot;month&quot;:&quot;2001-02&quot;,&quot;first&quot;:135,&quot;second&quot;:140,&quot;third&quot;:136},{&quot;month&quot;:&quot;2001-03&quot;,&quot;first&quot;:-86,&quot;second&quot;:-53,&quot;third&quot;:59},{&quot;month&quot;:&quot;2001-04&quot;,&quot;first&quot;:-223,&quot;second&quot;:-182,&quot;third&quot;:-165},{&quot;month&quot;:&quot;2001-05&quot;,&quot;first&quot;:-19,&quot;second&quot;:8,&quot;third&quot;:41},{&quot;month&quot;:&quot;2001-06&quot;,&quot;first&quot;:-114,&quot;second&quot;:-93,&quot;third&quot;:-99},{&quot;month&quot;:&quot;2001-07&quot;,&quot;first&quot;:-42,&quot;second&quot;:13,&quot;third&quot;:18},{&quot;month&quot;:&quot;2001-08&quot;,&quot;first&quot;:-113,&quot;second&quot;:-84,&quot;third&quot;:-54},{&quot;month&quot;:&quot;2001-09&quot;,&quot;first&quot;:-199,&quot;second&quot;:-213,&quot;third&quot;:-165},{&quot;month&quot;:&quot;2001-10&quot;,&quot;first&quot;:-415,&quot;second&quot;:-468,&quot;third&quot;:-448},{&quot;month&quot;:&quot;2001-11&quot;,&quot;first&quot;:-331,&quot;second&quot;:-371,&quot;third&quot;:-355},{&quot;month&quot;:&quot;2001-12&quot;,&quot;first&quot;:-124,&quot;second&quot;:-130,&quot;third&quot;:-106},{&quot;month&quot;:&quot;2002-01&quot;,&quot;first&quot;:-89,&quot;second&quot;:-126,&quot;third&quot;:-109},{&quot;month&quot;:&quot;2002-02&quot;,&quot;first&quot;:66,&quot;second&quot;:-2,&quot;third&quot;:-4},{&quot;month&quot;:&quot;2002-03&quot;,&quot;first&quot;:58,&quot;second&quot;:-21,&quot;third&quot;:-5},{&quot;month&quot;:&quot;2002-04&quot;,&quot;first&quot;:43,&quot;second&quot;:6,&quot;third&quot;:-21},{&quot;month&quot;:&quot;2002-05&quot;,&quot;first&quot;:41,&quot;second&quot;:24,&quot;third&quot;:22},{&quot;month&quot;:&quot;2002-06&quot;,&quot;first&quot;:36,&quot;second&quot;:66,&quot;third&quot;:34},{&quot;month&quot;:&quot;2002-07&quot;,&quot;first&quot;:6,&quot;second&quot;:67,&quot;third&quot;:54},{&quot;month&quot;:&quot;2002-08&quot;,&quot;first&quot;:39,&quot;second&quot;:107,&quot;third&quot;:123},{&quot;month&quot;:&quot;2002-09&quot;,&quot;first&quot;:-43,&quot;second&quot;:-13,&quot;third&quot;:-84},{&quot;month&quot;:&quot;2002-10&quot;,&quot;first&quot;:-5,&quot;second&quot;:86,&quot;third&quot;:69},{&quot;month&quot;:&quot;2002-11&quot;,&quot;first&quot;:-40,&quot;second&quot;:-88,&quot;third&quot;:-81},{&quot;month&quot;:&quot;2002-12&quot;,&quot;first&quot;:-101,&quot;second&quot;:-156,&quot;third&quot;:-147},{&quot;month&quot;:&quot;2003-01&quot;,&quot;first&quot;:143,&quot;second&quot;:185,&quot;third&quot;:203},{&quot;month&quot;:&quot;2003-02&quot;,&quot;first&quot;:-308,&quot;second&quot;:-357,&quot;third&quot;:-353},{&quot;month&quot;:&quot;2003-05&quot;,&quot;first&quot;:-17,&quot;second&quot;:-70,&quot;third&quot;:-76},{&quot;month&quot;:&quot;2003-06&quot;,&quot;first&quot;:-30,&quot;second&quot;:-72,&quot;third&quot;:-83},{&quot;month&quot;:&quot;2003-07&quot;,&quot;first&quot;:-44,&quot;second&quot;:-49,&quot;third&quot;:-57},{&quot;month&quot;:&quot;2003-08&quot;,&quot;first&quot;:-93,&quot;second&quot;:-41,&quot;third&quot;:35},{&quot;month&quot;:&quot;2003-09&quot;,&quot;first&quot;:57,&quot;second&quot;:125,&quot;third&quot;:99},{&quot;month&quot;:&quot;2003-10&quot;,&quot;first&quot;:126,&quot;second&quot;:137,&quot;third&quot;:100},{&quot;month&quot;:&quot;2003-11&quot;,&quot;first&quot;:57,&quot;second&quot;:43,&quot;third&quot;:83},{&quot;month&quot;:&quot;2003-12&quot;,&quot;first&quot;:1,&quot;second&quot;:16,&quot;third&quot;:8},{&quot;month&quot;:&quot;2004-01&quot;,&quot;first&quot;:112,&quot;second&quot;:97,&quot;third&quot;:159},{&quot;month&quot;:&quot;2004-02&quot;,&quot;first&quot;:21,&quot;second&quot;:46,&quot;third&quot;:83},{&quot;month&quot;:&quot;2004-03&quot;,&quot;first&quot;:308,&quot;second&quot;:337,&quot;third&quot;:353},{&quot;month&quot;:&quot;2004-04&quot;,&quot;first&quot;:288,&quot;second&quot;:346,&quot;third&quot;:324},{&quot;month&quot;:&quot;2004-05&quot;,&quot;first&quot;:248,&quot;second&quot;:235,&quot;third&quot;:208},{&quot;month&quot;:&quot;2004-06&quot;,&quot;first&quot;:112,&quot;second&quot;:78,&quot;third&quot;:96},{&quot;month&quot;:&quot;2004-07&quot;,&quot;first&quot;:32,&quot;second&quot;:73,&quot;third&quot;:85},{&quot;month&quot;:&quot;2004-08&quot;,&quot;first&quot;:144,&quot;second&quot;:128,&quot;third&quot;:198},{&quot;month&quot;:&quot;2004-09&quot;,&quot;first&quot;:96,&quot;second&quot;:139,&quot;third&quot;:119},{&quot;month&quot;:&quot;2004-10&quot;,&quot;first&quot;:337,&quot;second&quot;:303,&quot;third&quot;:312},{&quot;month&quot;:&quot;2004-11&quot;,&quot;first&quot;:112,&quot;second&quot;:137,&quot;third&quot;:132},{&quot;month&quot;:&quot;2004-12&quot;,&quot;first&quot;:157,&quot;second&quot;:133,&quot;third&quot;:155},{&quot;month&quot;:&quot;2005-01&quot;,&quot;first&quot;:146,&quot;second&quot;:132,&quot;third&quot;:124},{&quot;month&quot;:&quot;2005-02&quot;,&quot;first&quot;:262,&quot;second&quot;:243,&quot;third&quot;:300},{&quot;month&quot;:&quot;2005-03&quot;,&quot;first&quot;:110,&quot;second&quot;:146,&quot;third&quot;:122},{&quot;month&quot;:&quot;2005-04&quot;,&quot;first&quot;:274,&quot;second&quot;:274,&quot;third&quot;:292},{&quot;month&quot;:&quot;2005-05&quot;,&quot;first&quot;:78,&quot;second&quot;:104,&quot;third&quot;:126},{&quot;month&quot;:&quot;2005-06&quot;,&quot;first&quot;:146,&quot;second&quot;:166,&quot;third&quot;:175},{&quot;month&quot;:&quot;2005-07&quot;,&quot;first&quot;:207,&quot;second&quot;:242,&quot;third&quot;:277},{&quot;month&quot;:&quot;2005-08&quot;,&quot;first&quot;:169,&quot;second&quot;:211,&quot;third&quot;:148},{&quot;month&quot;:&quot;2005-09&quot;,&quot;first&quot;:-35,&quot;second&quot;:-8,&quot;third&quot;:17},{&quot;month&quot;:&quot;2005-10&quot;,&quot;first&quot;:56,&quot;second&quot;:44,&quot;third&quot;:25},{&quot;month&quot;:&quot;2005-11&quot;,&quot;first&quot;:215,&quot;second&quot;:305,&quot;third&quot;:354},{&quot;month&quot;:&quot;2005-12&quot;,&quot;first&quot;:108,&quot;second&quot;:140,&quot;third&quot;:145},{&quot;month&quot;:&quot;2006-01&quot;,&quot;first&quot;:193,&quot;second&quot;:170,&quot;third&quot;:154},{&quot;month&quot;:&quot;2006-02&quot;,&quot;first&quot;:243,&quot;second&quot;:225,&quot;third&quot;:200},{&quot;month&quot;:&quot;2006-03&quot;,&quot;first&quot;:211,&quot;second&quot;:200,&quot;third&quot;:175},{&quot;month&quot;:&quot;2006-04&quot;,&quot;first&quot;:138,&quot;second&quot;:126,&quot;third&quot;:112},{&quot;month&quot;:&quot;2006-05&quot;,&quot;first&quot;:75,&quot;second&quot;:92,&quot;third&quot;:100},{&quot;month&quot;:&quot;2006-06&quot;,&quot;first&quot;:121,&quot;second&quot;:124,&quot;third&quot;:134},{&quot;month&quot;:&quot;2006-07&quot;,&quot;first&quot;:113,&quot;second&quot;:121,&quot;third&quot;:123},{&quot;month&quot;:&quot;2006-08&quot;,&quot;first&quot;:128,&quot;second&quot;:188,&quot;third&quot;:230},{&quot;month&quot;:&quot;2006-09&quot;,&quot;first&quot;:51,&quot;second&quot;:148,&quot;third&quot;:203},{&quot;month&quot;:&quot;2006-10&quot;,&quot;first&quot;:92,&quot;second&quot;:79,&quot;third&quot;:86},{&quot;month&quot;:&quot;2006-11&quot;,&quot;first&quot;:132,&quot;second&quot;:154,&quot;third&quot;:196},{&quot;month&quot;:&quot;2006-12&quot;,&quot;first&quot;:167,&quot;second&quot;:206,&quot;third&quot;:226},{&quot;month&quot;:&quot;2007-01&quot;,&quot;first&quot;:111,&quot;second&quot;:146,&quot;third&quot;:162},{&quot;month&quot;:&quot;2007-02&quot;,&quot;first&quot;:97,&quot;second&quot;:113,&quot;third&quot;:90},{&quot;month&quot;:&quot;2007-03&quot;,&quot;first&quot;:180,&quot;second&quot;:177,&quot;third&quot;:175},{&quot;month&quot;:&quot;2007-04&quot;,&quot;first&quot;:88,&quot;second&quot;:80,&quot;third&quot;:122},{&quot;month&quot;:&quot;2007-05&quot;,&quot;first&quot;:157,&quot;second&quot;:190,&quot;third&quot;:188},{&quot;month&quot;:&quot;2007-06&quot;,&quot;first&quot;:132,&quot;second&quot;:126,&quot;third&quot;:69},{&quot;month&quot;:&quot;2007-07&quot;,&quot;first&quot;:92,&quot;second&quot;:68,&quot;third&quot;:93},{&quot;month&quot;:&quot;2007-08&quot;,&quot;first&quot;:-4,&quot;second&quot;:89,&quot;third&quot;:93},{&quot;month&quot;:&quot;2007-09&quot;,&quot;first&quot;:110,&quot;second&quot;:96,&quot;third&quot;:44},{&quot;month&quot;:&quot;2007-10&quot;,&quot;first&quot;:166,&quot;second&quot;:170,&quot;third&quot;:159},{&quot;month&quot;:&quot;2007-11&quot;,&quot;first&quot;:94,&quot;second&quot;:115,&quot;third&quot;:60},{&quot;month&quot;:&quot;2007-12&quot;,&quot;first&quot;:18,&quot;second&quot;:82,&quot;third&quot;:41},{&quot;month&quot;:&quot;2008-01&quot;,&quot;first&quot;:-17,&quot;second&quot;:-22,&quot;third&quot;:-76},{&quot;month&quot;:&quot;2008-02&quot;,&quot;first&quot;:-63,&quot;second&quot;:-76,&quot;third&quot;:-83},{&quot;month&quot;:&quot;2008-03&quot;,&quot;first&quot;:-80,&quot;second&quot;:-81,&quot;third&quot;:-88},{&quot;month&quot;:&quot;2008-04&quot;,&quot;first&quot;:-20,&quot;second&quot;:-28,&quot;third&quot;:-67},{&quot;month&quot;:&quot;2008-05&quot;,&quot;first&quot;:-49,&quot;second&quot;:-62,&quot;third&quot;:-47},{&quot;month&quot;:&quot;2008-06&quot;,&quot;first&quot;:-62,&quot;second&quot;:-51,&quot;third&quot;:-100},{&quot;month&quot;:&quot;2008-07&quot;,&quot;first&quot;:-51,&quot;second&quot;:-60,&quot;third&quot;:-67},{&quot;month&quot;:&quot;2008-08&quot;,&quot;first&quot;:-84,&quot;second&quot;:-73,&quot;third&quot;:-127},{&quot;month&quot;:&quot;2008-09&quot;,&quot;first&quot;:-159,&quot;second&quot;:-284,&quot;third&quot;:-403},{&quot;month&quot;:&quot;2008-10&quot;,&quot;first&quot;:-240,&quot;second&quot;:-320,&quot;third&quot;:-423},{&quot;month&quot;:&quot;2008-11&quot;,&quot;first&quot;:-533,&quot;second&quot;:-584,&quot;third&quot;:-597},{&quot;month&quot;:&quot;2008-12&quot;,&quot;first&quot;:-524,&quot;second&quot;:-577,&quot;third&quot;:-681},{&quot;month&quot;:&quot;2009-01&quot;,&quot;first&quot;:-598,&quot;second&quot;:-655,&quot;third&quot;:-741},{&quot;month&quot;:&quot;2009-02&quot;,&quot;first&quot;:-651,&quot;second&quot;:-651,&quot;third&quot;:-681},{&quot;month&quot;:&quot;2009-03&quot;,&quot;first&quot;:-663,&quot;second&quot;:-699,&quot;third&quot;:-652},{&quot;month&quot;:&quot;2009-04&quot;,&quot;first&quot;:-539,&quot;second&quot;:-504,&quot;third&quot;:-519},{&quot;month&quot;:&quot;2009-05&quot;,&quot;first&quot;:-345,&quot;second&quot;:-322,&quot;third&quot;:-303},{&quot;month&quot;:&quot;2009-06&quot;,&quot;first&quot;:-467,&quot;second&quot;:-443,&quot;third&quot;:-463},{&quot;month&quot;:&quot;2009-07&quot;,&quot;first&quot;:-247,&quot;second&quot;:-276,&quot;third&quot;:-304},{&quot;month&quot;:&quot;2009-08&quot;,&quot;first&quot;:-216,&quot;second&quot;:-201,&quot;third&quot;:-154},{&quot;month&quot;:&quot;2009-09&quot;,&quot;first&quot;:-263,&quot;second&quot;:-219,&quot;third&quot;:-139},{&quot;month&quot;:&quot;2009-10&quot;,&quot;first&quot;:-190,&quot;second&quot;:-111,&quot;third&quot;:-127},{&quot;month&quot;:&quot;2009-11&quot;,&quot;first&quot;:-11,&quot;second&quot;:4,&quot;third&quot;:64},{&quot;month&quot;:&quot;2009-12&quot;,&quot;first&quot;:-85,&quot;second&quot;:-150,&quot;third&quot;:-109},{&quot;month&quot;:&quot;2010-01&quot;,&quot;first&quot;:-20,&quot;second&quot;:-26,&quot;third&quot;:14},{&quot;month&quot;:&quot;2010-02&quot;,&quot;first&quot;:-36,&quot;second&quot;:-14,&quot;third&quot;:39},{&quot;month&quot;:&quot;2010-03&quot;,&quot;first&quot;:162,&quot;second&quot;:230,&quot;third&quot;:208},{&quot;month&quot;:&quot;2010-04&quot;,&quot;first&quot;:290,&quot;second&quot;:290,&quot;third&quot;:313},{&quot;month&quot;:&quot;2010-05&quot;,&quot;first&quot;:431,&quot;second&quot;:433,&quot;third&quot;:432},{&quot;month&quot;:&quot;2010-06&quot;,&quot;first&quot;:-125,&quot;second&quot;:-221,&quot;third&quot;:-175},{&quot;month&quot;:&quot;2010-07&quot;,&quot;first&quot;:-131,&quot;second&quot;:-54,&quot;third&quot;:-66},{&quot;month&quot;:&quot;2010-08&quot;,&quot;first&quot;:-54,&quot;second&quot;:-57,&quot;third&quot;:-1},{&quot;month&quot;:&quot;2010-09&quot;,&quot;first&quot;:-95,&quot;second&quot;:-41,&quot;third&quot;:-24},{&quot;month&quot;:&quot;2010-10&quot;,&quot;first&quot;:151,&quot;second&quot;:172,&quot;third&quot;:210},{&quot;month&quot;:&quot;2010-11&quot;,&quot;first&quot;:39,&quot;second&quot;:71,&quot;third&quot;:93},{&quot;month&quot;:&quot;2010-12&quot;,&quot;first&quot;:103,&quot;second&quot;:121,&quot;third&quot;:152},{&quot;month&quot;:&quot;2011-01&quot;,&quot;first&quot;:36,&quot;second&quot;:63,&quot;third&quot;:68},{&quot;month&quot;:&quot;2011-02&quot;,&quot;first&quot;:192,&quot;second&quot;:194,&quot;third&quot;:235},{&quot;month&quot;:&quot;2011-03&quot;,&quot;first&quot;:216,&quot;second&quot;:221,&quot;third&quot;:194},{&quot;month&quot;:&quot;2011-04&quot;,&quot;first&quot;:244,&quot;second&quot;:232,&quot;third&quot;:217},{&quot;month&quot;:&quot;2011-05&quot;,&quot;first&quot;:54,&quot;second&quot;:25,&quot;third&quot;:53},{&quot;month&quot;:&quot;2011-06&quot;,&quot;first&quot;:18,&quot;second&quot;:46,&quot;third&quot;:20},{&quot;month&quot;:&quot;2011-07&quot;,&quot;first&quot;:117,&quot;second&quot;:85,&quot;third&quot;:127},{&quot;month&quot;:&quot;2011-08&quot;,&quot;first&quot;:0,&quot;second&quot;:57,&quot;third&quot;:104},{&quot;month&quot;:&quot;2011-09&quot;,&quot;first&quot;:103,&quot;second&quot;:158,&quot;third&quot;:210},{&quot;month&quot;:&quot;2011-10&quot;,&quot;first&quot;:80,&quot;second&quot;:100,&quot;third&quot;:112},{&quot;month&quot;:&quot;2011-11&quot;,&quot;first&quot;:120,&quot;second&quot;:100,&quot;third&quot;:157},{&quot;month&quot;:&quot;2011-12&quot;,&quot;first&quot;:200,&quot;second&quot;:203,&quot;third&quot;:223},{&quot;month&quot;:&quot;2012-01&quot;,&quot;first&quot;:243,&quot;second&quot;:284,&quot;third&quot;:275},{&quot;month&quot;:&quot;2012-02&quot;,&quot;first&quot;:227,&quot;second&quot;:240,&quot;third&quot;:259},{&quot;month&quot;:&quot;2012-03&quot;,&quot;first&quot;:120,&quot;second&quot;:154,&quot;third&quot;:143},{&quot;month&quot;:&quot;2012-04&quot;,&quot;first&quot;:115,&quot;second&quot;:77,&quot;third&quot;:68},{&quot;month&quot;:&quot;2012-05&quot;,&quot;first&quot;:69,&quot;second&quot;:77,&quot;third&quot;:87},{&quot;month&quot;:&quot;2012-06&quot;,&quot;first&quot;:80,&quot;second&quot;:64,&quot;third&quot;:45},{&quot;month&quot;:&quot;2012-07&quot;,&quot;first&quot;:163,&quot;second&quot;:141,&quot;third&quot;:181},{&quot;month&quot;:&quot;2012-08&quot;,&quot;first&quot;:96,&quot;second&quot;:142,&quot;third&quot;:192},{&quot;month&quot;:&quot;2012-09&quot;,&quot;first&quot;:114,&quot;second&quot;:148,&quot;third&quot;:132},{&quot;month&quot;:&quot;2012-10&quot;,&quot;first&quot;:171,&quot;second&quot;:138,&quot;third&quot;:137},{&quot;month&quot;:&quot;2012-11&quot;,&quot;first&quot;:146,&quot;second&quot;:161,&quot;third&quot;:247},{&quot;month&quot;:&quot;2012-12&quot;,&quot;first&quot;:155,&quot;second&quot;:196,&quot;third&quot;:219},{&quot;month&quot;:&quot;2013-01&quot;,&quot;first&quot;:157,&quot;second&quot;:119,&quot;third&quot;:148},{&quot;month&quot;:&quot;2013-02&quot;,&quot;first&quot;:236,&quot;second&quot;:268,&quot;third&quot;:332},{&quot;month&quot;:&quot;2013-03&quot;,&quot;first&quot;:88,&quot;second&quot;:138,&quot;third&quot;:142},{&quot;month&quot;:&quot;2013-04&quot;,&quot;first&quot;:165,&quot;second&quot;:149,&quot;third&quot;:199},{&quot;month&quot;:&quot;2013-05&quot;,&quot;first&quot;:175,&quot;second&quot;:195,&quot;third&quot;:176},{&quot;month&quot;:&quot;2013-06&quot;,&quot;first&quot;:195,&quot;second&quot;:188,&quot;third&quot;:172},{&quot;month&quot;:&quot;2013-07&quot;,&quot;first&quot;:162,&quot;second&quot;:104,&quot;third&quot;:89},{&quot;month&quot;:&quot;2013-08&quot;,&quot;first&quot;:169,&quot;second&quot;:193,&quot;third&quot;:238},{&quot;month&quot;:&quot;2013-09&quot;,&quot;first&quot;:148,&quot;second&quot;:163,&quot;third&quot;:175},{&quot;month&quot;:&quot;2013-10&quot;,&quot;first&quot;:204,&quot;second&quot;:200,&quot;third&quot;:200},{&quot;month&quot;:&quot;2013-11&quot;,&quot;first&quot;:203,&quot;second&quot;:241,&quot;third&quot;:274},{&quot;month&quot;:&quot;2013-12&quot;,&quot;first&quot;:74,&quot;second&quot;:75,&quot;third&quot;:84},{&quot;month&quot;:&quot;2014-01&quot;,&quot;first&quot;:113,&quot;second&quot;:129,&quot;third&quot;:144},{&quot;month&quot;:&quot;2014-02&quot;,&quot;first&quot;:175,&quot;second&quot;:197,&quot;third&quot;:222},{&quot;month&quot;:&quot;2014-03&quot;,&quot;first&quot;:192,&quot;second&quot;:203,&quot;third&quot;:203},{&quot;month&quot;:&quot;2014-04&quot;,&quot;first&quot;:288,&quot;second&quot;:282,&quot;third&quot;:304},{&quot;month&quot;:&quot;2014-05&quot;,&quot;first&quot;:217,&quot;second&quot;:224,&quot;third&quot;:229},{&quot;month&quot;:&quot;2014-06&quot;,&quot;first&quot;:288,&quot;second&quot;:298,&quot;third&quot;:267},{&quot;month&quot;:&quot;2014-07&quot;,&quot;first&quot;:209,&quot;second&quot;:212,&quot;third&quot;:243},{&quot;month&quot;:&quot;2014-08&quot;,&quot;first&quot;:142,&quot;second&quot;:180,&quot;third&quot;:203},{&quot;month&quot;:&quot;2014-09&quot;,&quot;first&quot;:248,&quot;second&quot;:256,&quot;third&quot;:271},{&quot;month&quot;:&quot;2014-10&quot;,&quot;first&quot;:214,&quot;second&quot;:243,&quot;third&quot;:261},{&quot;month&quot;:&quot;2014-11&quot;,&quot;first&quot;:321,&quot;second&quot;:353,&quot;third&quot;:423},{&quot;month&quot;:&quot;2014-12&quot;,&quot;first&quot;:252,&quot;second&quot;:329,&quot;third&quot;:329},{&quot;month&quot;:&quot;2015-01&quot;,&quot;first&quot;:257,&quot;second&quot;:239,&quot;third&quot;:201},{&quot;month&quot;:&quot;2015-02&quot;,&quot;first&quot;:295,&quot;second&quot;:264,&quot;third&quot;:266},{&quot;month&quot;:&quot;2015-03&quot;,&quot;first&quot;:126,&quot;second&quot;:85,&quot;third&quot;:119},{&quot;month&quot;:&quot;2015-04&quot;,&quot;first&quot;:223,&quot;second&quot;:221,&quot;third&quot;:187},{&quot;month&quot;:&quot;2015-05&quot;,&quot;first&quot;:280,&quot;second&quot;:254,&quot;third&quot;:260},{&quot;month&quot;:&quot;2015-06&quot;,&quot;first&quot;:223,&quot;second&quot;:231,&quot;third&quot;:245},{&quot;month&quot;:&quot;2015-07&quot;,&quot;first&quot;:215,&quot;second&quot;:245,&quot;third&quot;:223},{&quot;month&quot;:&quot;2015-08&quot;,&quot;first&quot;:173,&quot;second&quot;:136,&quot;third&quot;:153},{&quot;month&quot;:&quot;2015-09&quot;,&quot;first&quot;:142,&quot;second&quot;:137,&quot;third&quot;:145},{&quot;month&quot;:&quot;2015-10&quot;,&quot;first&quot;:271,&quot;second&quot;:298,&quot;third&quot;:307},{&quot;month&quot;:&quot;2015-11&quot;,&quot;first&quot;:211,&quot;second&quot;:252,&quot;third&quot;:280},{&quot;month&quot;:&quot;2015-12&quot;,&quot;first&quot;:292,&quot;second&quot;:262,&quot;third&quot;:271},{&quot;month&quot;:&quot;2016-01&quot;,&quot;first&quot;:151,&quot;second&quot;:172,&quot;third&quot;:168},{&quot;month&quot;:&quot;2016-02&quot;,&quot;first&quot;:242,&quot;second&quot;:245,&quot;third&quot;:233},{&quot;month&quot;:&quot;2016-03&quot;,&quot;first&quot;:215,&quot;second&quot;:208,&quot;third&quot;:186},{&quot;month&quot;:&quot;2016-04&quot;,&quot;first&quot;:160,&quot;second&quot;:123,&quot;third&quot;:144},{&quot;month&quot;:&quot;2016-05&quot;,&quot;first&quot;:38,&quot;second&quot;:11,&quot;third&quot;:24},{&quot;month&quot;:&quot;2016-06&quot;,&quot;first&quot;:287,&quot;second&quot;:292,&quot;third&quot;:271},{&quot;month&quot;:&quot;2016-07&quot;,&quot;first&quot;:255,&quot;second&quot;:275,&quot;third&quot;:252},{&quot;month&quot;:&quot;2016-08&quot;,&quot;first&quot;:151,&quot;second&quot;:167,&quot;third&quot;:176},{&quot;month&quot;:&quot;2016-09&quot;,&quot;first&quot;:156,&quot;second&quot;:191,&quot;third&quot;:208},{&quot;month&quot;:&quot;2016-10&quot;,&quot;first&quot;:161,&quot;second&quot;:142,&quot;third&quot;:135},{&quot;month&quot;:&quot;2016-11&quot;,&quot;first&quot;:178,&quot;second&quot;:204,&quot;third&quot;:164},{&quot;month&quot;:&quot;2016-12&quot;,&quot;first&quot;:156,&quot;second&quot;:157,&quot;third&quot;:155},{&quot;month&quot;:&quot;2017-01&quot;,&quot;first&quot;:227,&quot;second&quot;:238,&quot;third&quot;:216},{&quot;month&quot;:&quot;2017-02&quot;,&quot;first&quot;:235,&quot;second&quot;:219,&quot;third&quot;:232},{&quot;month&quot;:&quot;2017-03&quot;,&quot;first&quot;:98,&quot;second&quot;:79,&quot;third&quot;:50},{&quot;month&quot;:&quot;2017-04&quot;,&quot;first&quot;:211,&quot;second&quot;:174,&quot;third&quot;:207},{&quot;month&quot;:&quot;2017-05&quot;,&quot;first&quot;:138,&quot;second&quot;:152,&quot;third&quot;:145},{&quot;month&quot;:&quot;2017-06&quot;,&quot;first&quot;:222,&quot;second&quot;:231,&quot;third&quot;:210},{&quot;month&quot;:&quot;2017-07&quot;,&quot;first&quot;:209,&quot;second&quot;:189,&quot;third&quot;:138},{&quot;month&quot;:&quot;2017-08&quot;,&quot;first&quot;:156,&quot;second&quot;:169,&quot;third&quot;:208},{&quot;month&quot;:&quot;2017-09&quot;,&quot;first&quot;:-33,&quot;second&quot;:18,&quot;third&quot;:38},{&quot;month&quot;:&quot;2017-10&quot;,&quot;first&quot;:261,&quot;second&quot;:244,&quot;third&quot;:211},{&quot;month&quot;:&quot;2017-11&quot;,&quot;first&quot;:228,&quot;second&quot;:252,&quot;third&quot;:216},{&quot;month&quot;:&quot;2017-12&quot;,&quot;first&quot;:148,&quot;second&quot;:160,&quot;third&quot;:175},{&quot;month&quot;:&quot;2018-01&quot;,&quot;first&quot;:200,&quot;second&quot;:239,&quot;third&quot;:176},{&quot;month&quot;:&quot;2018-02&quot;,&quot;first&quot;:313,&quot;second&quot;:326,&quot;third&quot;:324},{&quot;month&quot;:&quot;2018-03&quot;,&quot;first&quot;:103,&quot;second&quot;:135,&quot;third&quot;:155},{&quot;month&quot;:&quot;2018-04&quot;,&quot;first&quot;:164,&quot;second&quot;:159,&quot;third&quot;:175},{&quot;month&quot;:&quot;2018-05&quot;,&quot;first&quot;:223,&quot;second&quot;:244,&quot;third&quot;:268},{&quot;month&quot;:&quot;2018-06&quot;,&quot;first&quot;:213,&quot;second&quot;:248,&quot;third&quot;:208},{&quot;month&quot;:&quot;2018-07&quot;,&quot;first&quot;:157,&quot;second&quot;:147,&quot;third&quot;:165},{&quot;month&quot;:&quot;2018-08&quot;,&quot;first&quot;:201,&quot;second&quot;:270,&quot;third&quot;:286},{&quot;month&quot;:&quot;2018-09&quot;,&quot;first&quot;:134,&quot;second&quot;:118,&quot;third&quot;:119},{&quot;month&quot;:&quot;2018-10&quot;,&quot;first&quot;:250,&quot;second&quot;:237,&quot;third&quot;:274},{&quot;month&quot;:&quot;2018-11&quot;,&quot;first&quot;:155,&quot;second&quot;:176,&quot;third&quot;:196},{&quot;month&quot;:&quot;2018-12&quot;,&quot;first&quot;:312,&quot;second&quot;:222,&quot;third&quot;:227},{&quot;month&quot;:&quot;2019-01&quot;,&quot;first&quot;:304,&quot;second&quot;:311,&quot;third&quot;:312},{&quot;month&quot;:&quot;2019-02&quot;,&quot;first&quot;:20,&quot;second&quot;:33,&quot;third&quot;:56},{&quot;month&quot;:&quot;2019-03&quot;,&quot;first&quot;:196,&quot;second&quot;:189,&quot;third&quot;:153},{&quot;month&quot;:&quot;2019-04&quot;,&quot;first&quot;:263,&quot;second&quot;:224,&quot;third&quot;:216},{&quot;month&quot;:&quot;2019-05&quot;,&quot;first&quot;:75,&quot;second&quot;:72,&quot;third&quot;:62},{&quot;month&quot;:&quot;2019-06&quot;,&quot;first&quot;:224,&quot;second&quot;:193,&quot;third&quot;:178},{&quot;month&quot;:&quot;2019-07&quot;,&quot;first&quot;:164,&quot;second&quot;:159,&quot;third&quot;:166},{&quot;month&quot;:&quot;2019-08&quot;,&quot;first&quot;:130,&quot;second&quot;:168,&quot;third&quot;:219},{&quot;month&quot;:&quot;2019-09&quot;,&quot;first&quot;:136,&quot;second&quot;:180,&quot;third&quot;:193},{&quot;month&quot;:&quot;2019-10&quot;,&quot;first&quot;:128,&quot;second&quot;:156,&quot;third&quot;:152},{&quot;month&quot;:&quot;2019-11&quot;,&quot;first&quot;:266,&quot;second&quot;:256,&quot;third&quot;:261},{&quot;month&quot;:&quot;2019-12&quot;,&quot;first&quot;:145,&quot;second&quot;:147,&quot;third&quot;:184},{&quot;month&quot;:&quot;2020-01&quot;,&quot;first&quot;:225,&quot;second&quot;:273,&quot;third&quot;:214},{&quot;month&quot;:&quot;2020-02&quot;,&quot;first&quot;:273,&quot;second&quot;:275,&quot;third&quot;:251},{&quot;month&quot;:&quot;2020-03&quot;,&quot;first&quot;:-701,&quot;second&quot;:-881,&quot;third&quot;:-1373},{&quot;month&quot;:&quot;2020-04&quot;,&quot;first&quot;:-20537,&quot;second&quot;:-20687,&quot;third&quot;:-20787},{&quot;month&quot;:&quot;2020-05&quot;,&quot;first&quot;:2509,&quot;second&quot;:2699,&quot;third&quot;:2725},{&quot;month&quot;:&quot;2020-06&quot;,&quot;first&quot;:4800,&quot;second&quot;:4791,&quot;third&quot;:4781},{&quot;month&quot;:&quot;2020-07&quot;,&quot;first&quot;:1763,&quot;second&quot;:1734,&quot;third&quot;:1761},{&quot;month&quot;:&quot;2020-08&quot;,&quot;first&quot;:1371,&quot;second&quot;:1489,&quot;third&quot;:1493},{&quot;month&quot;:&quot;2020-09&quot;,&quot;first&quot;:661,&quot;second&quot;:672,&quot;third&quot;:711},{&quot;month&quot;:&quot;2020-10&quot;,&quot;first&quot;:638,&quot;second&quot;:610,&quot;third&quot;:654},{&quot;month&quot;:&quot;2020-11&quot;,&quot;first&quot;:245,&quot;second&quot;:336,&quot;third&quot;:264},{&quot;month&quot;:&quot;2020-12&quot;,&quot;first&quot;:-140,&quot;second&quot;:-227,&quot;third&quot;:-306},{&quot;month&quot;:&quot;2021-01&quot;,&quot;first&quot;:49,&quot;second&quot;:166,&quot;third&quot;:233},{&quot;month&quot;:&quot;2021-02&quot;,&quot;first&quot;:379,&quot;second&quot;:468,&quot;third&quot;:536},{&quot;month&quot;:&quot;2021-03&quot;,&quot;first&quot;:916,&quot;second&quot;:770,&quot;third&quot;:785},{&quot;month&quot;:&quot;2021-04&quot;,&quot;first&quot;:266,&quot;second&quot;:278,&quot;third&quot;:269},{&quot;month&quot;:&quot;2021-05&quot;,&quot;first&quot;:559,&quot;second&quot;:583,&quot;third&quot;:614},{&quot;month&quot;:&quot;2021-06&quot;,&quot;first&quot;:850,&quot;second&quot;:938,&quot;third&quot;:962},{&quot;month&quot;:&quot;2021-07&quot;,&quot;first&quot;:943,&quot;second&quot;:1053,&quot;third&quot;:1091},{&quot;month&quot;:&quot;2021-08&quot;,&quot;first&quot;:235,&quot;second&quot;:366,&quot;third&quot;:483},{&quot;month&quot;:&quot;2021-09&quot;,&quot;first&quot;:194,&quot;second&quot;:312,&quot;third&quot;:379},{&quot;month&quot;:&quot;2021-10&quot;,&quot;first&quot;:531,&quot;second&quot;:546,&quot;third&quot;:648},{&quot;month&quot;:&quot;2021-11&quot;,&quot;first&quot;:210,&quot;second&quot;:249,&quot;third&quot;:647},{&quot;month&quot;:&quot;2021-12&quot;,&quot;first&quot;:199,&quot;second&quot;:510,&quot;third&quot;:588},{&quot;month&quot;:&quot;2022-01&quot;,&quot;first&quot;:467,&quot;second&quot;:481,&quot;third&quot;:504},{&quot;month&quot;:&quot;2022-02&quot;,&quot;first&quot;:678,&quot;second&quot;:750,&quot;third&quot;:714},{&quot;month&quot;:&quot;2022-03&quot;,&quot;first&quot;:431,&quot;second&quot;:428,&quot;third&quot;:398},{&quot;month&quot;:&quot;2022-04&quot;,&quot;first&quot;:428,&quot;second&quot;:436,&quot;third&quot;:368},{&quot;month&quot;:&quot;2022-05&quot;,&quot;first&quot;:390,&quot;second&quot;:384,&quot;third&quot;:386},{&quot;month&quot;:&quot;2022-06&quot;,&quot;first&quot;:372,&quot;second&quot;:398,&quot;third&quot;:293},{&quot;month&quot;:&quot;2022-07&quot;,&quot;first&quot;:528,&quot;second&quot;:526,&quot;third&quot;:537},{&quot;month&quot;:&quot;2022-08&quot;,&quot;first&quot;:315,&quot;second&quot;:315,&quot;third&quot;:292},{&quot;month&quot;:&quot;2022-09&quot;,&quot;first&quot;:263,&quot;second&quot;:315,&quot;third&quot;:269},{&quot;month&quot;:&quot;2022-10&quot;,&quot;first&quot;:261,&quot;second&quot;:284,&quot;third&quot;:263},{&quot;month&quot;:&quot;2022-11&quot;,&quot;first&quot;:263,&quot;second&quot;:256,&quot;third&quot;:290},{&quot;month&quot;:&quot;2022-12&quot;,&quot;first&quot;:223,&quot;second&quot;:260,&quot;third&quot;:239},{&quot;month&quot;:&quot;2023-01&quot;,&quot;first&quot;:517,&quot;second&quot;:504,&quot;third&quot;:472},{&quot;month&quot;:&quot;2023-02&quot;,&quot;first&quot;:311,&quot;second&quot;:326,&quot;third&quot;:248},{&quot;month&quot;:&quot;2023-03&quot;,&quot;first&quot;:236,&quot;second&quot;:165,&quot;third&quot;:217},{&quot;month&quot;:&quot;2023-04&quot;,&quot;first&quot;:253,&quot;second&quot;:294,&quot;third&quot;:217},{&quot;month&quot;:&quot;2023-05&quot;,&quot;first&quot;:339,&quot;second&quot;:306,&quot;third&quot;:281},{&quot;month&quot;:&quot;2023-06&quot;,&quot;first&quot;:209,&quot;second&quot;:185,&quot;third&quot;:105},{&quot;month&quot;:&quot;2023-07&quot;,&quot;first&quot;:187,&quot;second&quot;:157,&quot;third&quot;:236},{&quot;month&quot;:&quot;2023-08&quot;,&quot;first&quot;:187,&quot;second&quot;:227,&quot;third&quot;:165},{&quot;month&quot;:&quot;2023-09&quot;,&quot;first&quot;:336,&quot;second&quot;:297,&quot;third&quot;:262},{&quot;month&quot;:&quot;2023-10&quot;,&quot;first&quot;:150,&quot;second&quot;:150,&quot;third&quot;:105},{&quot;month&quot;:&quot;2023-11&quot;,&quot;first&quot;:199,&quot;second&quot;:173,&quot;third&quot;:182},{&quot;month&quot;:&quot;2023-12&quot;,&quot;first&quot;:216,&quot;second&quot;:333,&quot;third&quot;:290},{&quot;month&quot;:&quot;2024-01&quot;,&quot;first&quot;:353,&quot;second&quot;:229,&quot;third&quot;:256},{&quot;month&quot;:&quot;2024-02&quot;,&quot;first&quot;:275,&quot;second&quot;:270,&quot;third&quot;:236},{&quot;month&quot;:&quot;2024-03&quot;,&quot;first&quot;:303,&quot;second&quot;:315,&quot;third&quot;:310},{&quot;month&quot;:&quot;2024-04&quot;,&quot;first&quot;:175,&quot;second&quot;:165,&quot;third&quot;:108},{&quot;month&quot;:&quot;2024-05&quot;,&quot;first&quot;:272,&quot;second&quot;:218,&quot;third&quot;:216},{&quot;month&quot;:&quot;2024-06&quot;,&quot;first&quot;:206,&quot;second&quot;:179,&quot;third&quot;:118},{&quot;month&quot;:&quot;2024-07&quot;,&quot;first&quot;:114,&quot;second&quot;:89,&quot;third&quot;:144},{&quot;month&quot;:&quot;2024-08&quot;,&quot;first&quot;:142,&quot;second&quot;:159,&quot;third&quot;:78},{&quot;month&quot;:&quot;2024-09&quot;,&quot;first&quot;:254,&quot;second&quot;:223,&quot;third&quot;:255},{&quot;month&quot;:&quot;2024-10&quot;,&quot;first&quot;:12,&quot;second&quot;:36,&quot;third&quot;:43},{&quot;month&quot;:&quot;2024-11&quot;,&quot;first&quot;:227,&quot;second&quot;:212,&quot;third&quot;:261},{&quot;month&quot;:&quot;2024-12&quot;,&quot;first&quot;:256,&quot;second&quot;:307,&quot;third&quot;:323},{&quot;month&quot;:&quot;2025-01&quot;,&quot;first&quot;:143,&quot;second&quot;:125,&quot;third&quot;:111},{&quot;month&quot;:&quot;2025-02&quot;,&quot;first&quot;:151,&quot;second&quot;:117,&quot;third&quot;:102},{&quot;month&quot;:&quot;2025-03&quot;,&quot;first&quot;:228,&quot;second&quot;:185,&quot;third&quot;:120},{&quot;month&quot;:&quot;2025-04&quot;,&quot;first&quot;:177,&quot;second&quot;:147,&quot;third&quot;:158},{&quot;month&quot;:&quot;2025-05&quot;,&quot;first&quot;:139,&quot;second&quot;:144,&quot;third&quot;:19},{&quot;month&quot;:&quot;2025-06&quot;,&quot;first&quot;:147,&quot;second&quot;:14,&quot;third&quot;:-13},{&quot;month&quot;:&quot;2025-07&quot;,&quot;first&quot;:73,&quot;second&quot;:79,&quot;third&quot;:72},{&quot;month&quot;:&quot;2025-08&quot;,&quot;first&quot;:22,&quot;second&quot;:-4,&quot;third&quot;:-26},{&quot;month&quot;:&quot;2025-09&quot;,&quot;first&quot;:119,&quot;second&quot;:null,&quot;third&quot;:108},{&quot;month&quot;:&quot;2025-11&quot;,&quot;first&quot;:64,&quot;second&quot;:56,&quot;third&quot;:41},{&quot;month&quot;:&quot;2025-12&quot;,&quot;first&quot;:50,&quot;second&quot;:48,&quot;third&quot;:-17},{&quot;month&quot;:&quot;2026-01&quot;,&quot;first&quot;:130,&quot;second&quot;:126,&quot;third&quot;:160},{&quot;month&quot;:&quot;2026-02&quot;,&quot;first&quot;:-92,&quot;second&quot;:-133,&quot;third&quot;:-156},{&quot;month&quot;:&quot;2026-03&quot;,&quot;first&quot;:178,&quot;second&quot;:185,&quot;third&quot;:214},{&quot;month&quot;:&quot;2026-04&quot;,&quot;first&quot;:115,&quot;second&quot;:179,&quot;third&quot;:148},{&quot;month&quot;:&quot;2026-05&quot;,&quot;first&quot;:172,&quot;second&quot;:129,&quot;third&quot;:63},{&quot;month&quot;:&quot;2026-06&quot;,&quot;first&quot;:57,&quot;second&quot;:20,&quot;third&quot;:31},{&quot;month&quot;:&quot;2026-07&quot;,&quot;first&quot;:-23,&quot;second&quot;:21,&quot;third&quot;:-10},{&quot;month&quot;:&quot;2026-08&quot;,&quot;first&quot;:162,&quot;second&quot;:133,&quot;third&quot;:186},{&quot;month&quot;:&quot;2026-09&quot;,&quot;first&quot;:29,&quot;second&quot;:60,&quot;third&quot;:3}],&quot;meta&quot;:{&quot;url&quot;:&quot;https://www.bls.gov/web/empsit/cesnaicsrev.htm&quot;,&quot;modified&quot;:&quot;December 4, 2026&quot;,&quot;html_sha256&quot;:&quot;b82c1817817b1dfa9a05c142d5a1b4a3de417eab75ad2b3cb06a9f32f543ff24&quot;,&quot;csv_sha256&quot;:&quot;566cfe1404cc82def9e781eddccebf2f3130565369f3e1db61500b54813d927b&quot;,&quot;rows&quot;:570,&quot;units&quot;:&quot;thousands&quot;}}&lt;/script&gt;&lt;script&gt;&quot;use strict&quot;;
+
+const stepMonth = (m,n) =&gt; {
+  const x = Number(m.slice(0,4))*12 + Number(m.slice(-2))-1+n;
+  return Math.floor(x/12)+&quot;-&quot;+String(x%12+1).padStart(2,&quot;0&quot;);
+};
+
+function baselineCSV(rows, threshold) {
+  // Use records known well before the target month, with no imputation.
+  const history = [];
+  let cursor=0;
+  const example=[&quot;month,threshold_k,p&quot;];
+  for(const r of rows){
+    const cutoff=stepMonth(r.month,-3);
+    while (cursor&lt;rows.length &amp;&amp; rows[cursor].month&lt;=cutoff) {
+      history.push(+(rows[cursor++].first&gt;threshold));
+      if(history.length&gt;36) history.shift();
+    }
+    if(history.length===36) example.push([r.month,threshold,(history.reduce((a,b)=&gt;a+b)/36).toFixed(6)].join(&quot;,&quot;));
+  }
+  return example.join(&quot;\n&quot;);
+}
+
+function scoreForecasts(records, threshold, text) {
+  // Month, threshold and probability cannot contain commas or line breaks.
+  const fieldsOf = line =&gt; line.split(&quot;,&quot;).map(s =&gt; {
+    const value=s.trim();
+    return /^&quot;[^&quot;]*&quot;$/.test(value) ? value.slice(1,-1).trim() : value;
+  });
+  const lines=text.trim().split(/\r\n?|\n/);
+  if (fieldsOf(lines.shift()).join(&quot;,&quot;)!==&quot;month,threshold_k,p&quot; || !lines.length) throw Error(&quot;Start with month,threshold_k,p and include at least one forecast.&quot;);
+  const seen=new Set();
+  const table=lines.map((line,i)=&gt;{
+    const fields=fieldsOf(line);
+    const [date,t,value]=fields;
+    const r=records.get(date), p=Number(value);
+    if (!r||seen.has(date)) throw Error(`Row ${i+2} has an unknown or duplicate month.`);
+    if (t!==String(threshold)) throw Error(`Row ${i+2} uses a different threshold. Select the matching event first.`);
+    if (fields.length!==3 || !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(value) || !(p&gt;=0 &amp;&amp; p&lt;=1))
+      throw Error(`Row ${i+2} needs a probability from 0 to 1.`);
+    seen.add(date);
+    const a=(p-(r.first&gt;threshold))**2, b=(p-(r.third&gt;threshold))**2;
+    return {date,p,a,b,delta:b-a,changed:(r.first&gt;threshold)!==(r.third&gt;threshold)};
+  });
+  const n=table.length;
+  const average=field=&gt;table.reduce((sum,row)=&gt;sum+row[field],0)/n;
+  const a=average(&quot;a&quot;), b=average(&quot;b&quot;);
+  return {table,n,a,b};
+}
+
+if (typeof module !== &quot;undefined&quot;) module.exports={baselineCSV,scoreForecasts};
+&lt;/script&gt;&lt;script&gt;&quot;use strict&quot;;
+const $ = id =&gt; document.getElementById(id);
+const {rows, meta} = JSON.parse($(&quot;data&quot;).textContent);
+const names = &quot;January February March April May June July August September October November December&quot;.split(&quot; &quot;);
+const records = new Map(rows.map(r =&gt; [r.month, r]));
+const last = rows[rows.length-1].month;
+const label = m =&gt; names[+m.slice(-2)-1] + &quot; &quot; + m.slice(0,4);
+const short = m =&gt; names[+m.slice(-2)-1].slice(0,3) + &quot; &quot; + m.slice(0,4);
+const pretty = n =&gt; n == null ? &quot;N/A&quot; : (n&gt;0 ? &quot;+&quot; : n&lt;0 ? &quot;−&quot; : &quot;&quot;) + Math.abs(n).toLocaleString(&quot;en-US&quot;) + &quot;k&quot;;
+const asPct = n =&gt; (100*n).toFixed(1)+&quot;%&quot;;
+let threshold = 0, selected = &quot;2025-06&quot;, flips=[], table=[], useBaseline=true;
+const direction = r =&gt; r.first &lt;= threshold &amp;&amp; r.third &gt; threshold ? &quot;up&quot; :
+                        r.first &gt; threshold &amp;&amp; r.third &lt;= threshold ? &quot;down&quot; : &quot;&quot;;
+const desc = r =&gt; `${label(r.month)} · ${pretty(r.first)} → ${pretty(r.third)}`;
+$(&quot;period&quot;).textContent = rows[0].month.slice(0,4) + &quot; – &quot; + last.slice(0,4);
+$(&quot;updated&quot;).textContent = &quot;BLS • Source updated &quot; + meta.modified + &quot; · Through &quot; + short(last);
+
+function download(name, grid) {
+  const a = document.createElement(&quot;a&quot;);
+  const csv = grid.map(row=&gt;row.join(&quot;,&quot;)).join(&quot;\r\n&quot;) + &quot;\r\n&quot;;
+  a.href = URL.createObjectURL(new Blob([csv], {type:&quot;text/csv;charset=utf-8&quot;}));
+  a.download = name + &quot;.csv&quot;;
+  a.click();
+  setTimeout(()=&gt; URL.revokeObjectURL(a.href),1500);
+}
+$(&quot;pairs&quot;).onclick = () =&gt; download(&quot;payrolls-&quot;+threshold, [
+  [&quot;month&quot;,&quot;first_k&quot;,&quot;second_k&quot;,&quot;third_k&quot;,&quot;threshold_k&quot;,&quot;outcome_1&quot;,&quot;outcome_3&quot;,&quot;changed&quot;],
+  ...rows.map(r=&gt;[r.month,r.first,r.second,r.third,threshold,+ (r.first&gt;threshold),+ (r.third&gt;threshold),+!!direction(r)])]);
+
+// The two selected case studies link to the original publication for each dot.
+const archives = {
+  &quot;2025-06&quot;:[&quot;07032025&quot;,&quot;08012025&quot;,&quot;09052025&quot;],
+  &quot;2023-09&quot;:[&quot;10062023&quot;,&quot;11032023&quot;,&quot;12082023&quot;]
+};
+function plot(r) {
+  const values = [r.first, r.second, r.third];
+  const scale = values.filter(n=&gt;n!=null).concat([threshold]);
+  const low = Math.min(...scale), high = Math.max(...scale);
+  const y = n =&gt; high===low ? 86 : 123 - (n-low)/(high-low)*85;
+  const x = i =&gt; 68 + i*192;
+  const coords = values.map((v,i)=&gt; v==null ? &quot;&quot; : x(i)+&quot;,&quot;+y(v)).join(&quot; &quot;);
+  const text = (x,y,txt,size,fill) =&gt; `&lt;text x=&quot;${x}&quot; y=&quot;${y}&quot; font-size=&quot;${size}&quot; text-anchor=&quot;middle&quot; fill=&quot;${fill}&quot;&gt;${txt}&lt;/text&gt;`;
+  let svg = `&lt;svg viewBox=&quot;0 0 520 185&quot; role=&quot;img&quot; aria-label=&quot;${desc(r)}. Second estimate ${pretty(r.second)}.&quot;&gt;
+    &lt;path d=&quot;M0 ${y(threshold)}H520&quot; stroke=&quot;#aaaec0&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;4 4&quot;/&gt;
+    &lt;polyline points=&quot;${coords}&quot; fill=&quot;none&quot; stroke=&quot;#1b2439&quot; stroke-width=&quot;2.7&quot; ${r.second==null ? &#x27;stroke-dasharray=&quot;4 6&quot;&#x27; : &quot;&quot;}/&gt;`;
+  values.forEach((v,i)=&gt;{
+    if (v!=null) {
+      const color = v&gt;threshold ? &quot;#2d50c3&quot; : &quot;#bd4c1b&quot;;
+      const labelY = y(v) + (v&lt;=threshold &amp;&amp; y(v)&lt;107 ? 29 : -15);
+      svg += `&lt;circle cx=&quot;${x(i)}&quot; cy=&quot;${y(v)}&quot; r=&quot;7&quot; fill=&quot;${color}&quot; stroke=&quot;white&quot; stroke-width=&quot;2.5&quot;/&gt;`;
+      svg += text(x(i),labelY,pretty(v),20,color);
+    } else svg += text(x(i),60,&quot;N/A&quot;,18,&quot;#566077&quot;);
+    svg += text(x(i),171,[&quot;First&quot;,&quot;Second&quot;,&quot;Third&quot;][i],16,&quot;#505972&quot;);
+  });
+  $(&quot;plot&quot;).innerHTML=svg+&quot;&lt;/svg&gt;&quot;;
+  const archived = archives[r.month];
+  if (archived) {
+    $(&quot;sources&quot;).innerHTML=archived.map(d =&gt; {
+      const date = names[+d.slice(0,2)-1].slice(0,3) + &quot; &quot; + Number(d.slice(2,4)) + &quot;, &quot; + d.slice(4);
+      return `&lt;a href=&quot;https://www.bls.gov/news.release/archives/empsit_${d}.htm&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;${date} →&lt;/a&gt;`;
+    }).join(&quot;&quot;);
+  } else {
+    $(&quot;sources&quot;).innerHTML=`&lt;span&gt;${r.third&gt;threshold ? &quot;Yes&quot; : &quot;No&quot;} on third release · ${pretty(r.third-r.first)} net revision&lt;/span&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noreferrer&quot; href=&quot;${meta.url}#${r.month.slice(0,4)}&quot;&gt;BLS table →&lt;/a&gt;`;
+  }
+}
+function select(m, moveFocus=false) {
+  const prior = $(&quot;m&quot;+selected);
+  if (prior) {prior.setAttribute(&quot;aria-pressed&quot;,&quot;false&quot;); prior.tabIndex=-1;}
+  selected=m;
+  const current=$(&quot;m&quot;+m);
+  current.tabIndex=0;
+  current.setAttribute(&quot;aria-pressed&quot;,&quot;true&quot;);
+  if (moveFocus) current.focus({preventScroll:true});
+  const r=records.get(m);
+  $(&quot;month&quot;).textContent=label(m)+&quot;  ·  &quot;+(r.first&gt;threshold?&quot;Yes&quot;:&quot;No&quot;)+&quot; → &quot;+(r.third&gt;threshold?&quot;Yes&quot;:&quot;No&quot;);
+  $(&quot;focus&quot;).textContent=desc(r);
+  plot(r);
+}
+function step(dir) {
+  const choices = dir===1 ? flips : flips.slice().reverse();
+  const found = choices.find(r=&gt;dir===1 ? r.month&gt;selected : r.month&lt;selected);
+  if(choices.length) select((found || choices[0]).month);
+}
+$(&quot;previous&quot;).onclick=()=&gt;step(-1);
+$(&quot;following&quot;).onclick=()=&gt;step(1);
+
+function matrix() {
+  const firstYear=+rows[0].month.slice(0,4);
+  const lastYear=+last.slice(0,4);
+  const capacity=innerWidth&lt;530?16:innerWidth&lt;840?24:48;
+  const years=lastYear-firstYear+1;
+  const chunk=Math.ceil(years/Math.ceil(years/capacity));
+  const container=$(&quot;matrix&quot;);
+  container.replaceChildren();
+  for (let start=firstYear; start&lt;=lastYear; start+=chunk) {
+    const span=Math.min(chunk,lastYear-start+1);
+    const panel=document.createElement(&quot;div&quot;);
+    panel.className=&quot;grid&quot;;
+    panel.style.setProperty(&quot;--columns&quot;,span);
+    names.forEach((name,i)=&gt;{
+      const title=document.createElement(&quot;label&quot;);
+      title.textContent=name.slice(0,3);
+      panel.append(title);
+      for (let y=start;y&lt;start+span;y++) {
+        const m=y+&quot;-&quot;+String(i+1).padStart(2,&quot;0&quot;);
+        const r=records.get(m);
+        const b=document.createElement(r?&quot;button&quot;:&quot;i&quot;);
+        b.className=&quot;cell &quot;+(r?direction(r):&quot;void&quot;);
+        if (r) {
+          b.id=&quot;m&quot;+m;
+          b.title=desc(r);
+          b.tabIndex=-1;
+          b.setAttribute(&quot;aria-label&quot;,b.title);
+          b.setAttribute(&quot;aria-pressed&quot;,&quot;false&quot;);
+          b.onclick=()=&gt;select(m);
+          b.onmouseenter=()=&gt;{$(&quot;focus&quot;).textContent=b.title;};
+          b.onmouseleave=()=&gt;{$(&quot;focus&quot;).textContent=desc(records.get(selected));};
+          b.onkeydown=e=&gt;{
+            const jump={ArrowRight:12,ArrowLeft:-12,ArrowDown:1,ArrowUp:-1}[e.key];
+            if (!jump) return;
+            e.preventDefault();
+            let next=stepMonth(m,jump);
+            while(next&gt;=rows[0].month &amp;&amp; next&lt;=last &amp;&amp; !records.has(next)) next=stepMonth(next,jump);
+            if(records.has(next)) select(next,true);
+          };
+        }
+        panel.append(b);
+      }
+    });
+    panel.append(document.createElement(&quot;span&quot;));
+    for(let j=0;j&lt;span;j++){
+      const year=document.createElement(&quot;span&quot;);
+      year.className=&quot;year&quot;;
+      if((j%(capacity===48?6:4)===0 &amp;&amp; j&lt;span-3) || j===span-1)
+        year.textContent=start+j;
+      if(j===span-1) year.style.justifySelf=&quot;end&quot;;
+      panel.append(year);
+    }
+    container.append(panel);
+  }
+  select(selected);
+}
+
+function baseline() {
+  $(&quot;input&quot;).value=baselineCSV(rows,threshold);
+  useBaseline=true;
+  evaluate();
+}
+function clearScores() {
+  table=[];
+  $(&quot;result&quot;).textContent=&quot;Run the audit to score the current data.&quot;;
+  $(&quot;impact&quot;).replaceChildren();
+  $(&quot;description&quot;).textContent=&quot;Supply month,threshold_k,p in a plain CSV. Each month must match a published pair. Nothing is uploaded.&quot;;
+  $(&quot;results&quot;).hidden=true;
+}
+function evaluate() {
+  clearScores();
+  try {
+    const result=scoreForecasts(records,threshold,$(&quot;input&quot;).value);
+    table=result.table;
+    const {n,a,b}=result;
+    const changed=table.filter(t=&gt;t.changed).sort((a,b)=&gt;Math.abs(b.delta)-Math.abs(a.delta));
+    $(&quot;result&quot;).innerHTML=`&lt;div class=&quot;row&quot;&gt;&lt;div&gt;First estimate&lt;b&gt;${a.toFixed(4)}&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Third estimate&lt;b&gt;${b.toFixed(4)}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;${changed.length} of ${n} outcomes changed. ${Math.abs(a-b)&lt;0.00005 ? &quot;The absolute score difference is below 0.00005.&quot; : &quot;The same forecasts scored &quot;+Math.abs(a-b).toFixed(4)+&quot; points &quot;+(b&gt;a?&quot;higher&quot;:&quot;lower&quot;)+&quot; on the third release.&quot;}&lt;/p&gt;`;
+    if(changed.length) $(&quot;impact&quot;).innerHTML=`&lt;h2&gt;Largest changes in squared error&lt;/h2&gt;
+      &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Month&lt;/th&gt;&lt;th&gt;Probability&lt;/th&gt;&lt;th&gt;First&lt;/th&gt;&lt;th&gt;Third&lt;/th&gt;&lt;th&gt;Change&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${changed.slice(0,8).map(t=&gt;`&lt;tr&gt;&lt;td&gt;${t.date}&lt;/td&gt;&lt;td&gt;${asPct(t.p)}&lt;/td&gt;&lt;td&gt;${t.a.toFixed(4)}&lt;/td&gt;&lt;td&gt;${t.b.toFixed(4)}&lt;/td&gt;&lt;td class=&quot;${t.delta&gt;0?&quot;orange&quot;:&quot;blue&quot;}&quot;&gt;${t.delta&gt;0?&quot;+&quot;:&quot;&quot;}${t.delta.toFixed(4)}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;)}&lt;/tbody&gt;&lt;/table&gt;`;
+    $(&quot;results&quot;).hidden=false;
+    if(useBaseline) $(&quot;description&quot;).textContent=&quot;The baseline uses the share of Yes outcomes in the previous 36 comparable first estimates. A three-month lag keeps the target and its two immediate predecessors out of the sample.&quot;;
+  } catch (e) { $(&quot;result&quot;).textContent=e.message; }
+}
+$(&quot;results&quot;).onclick=()=&gt;download(&quot;scores-&quot;+threshold,[
+  [&quot;month&quot;,&quot;threshold_k&quot;,&quot;p&quot;,&quot;first_loss&quot;,&quot;third_loss&quot;,&quot;delta&quot;],
+  ...table.map(t=&gt;[t.date,threshold,t.p,t.a,t.b,t.delta])]);
+$(&quot;run&quot;).onclick=evaluate;
+$(&quot;input&quot;).oninput=()=&gt;{useBaseline=false; clearScores();};
+$(&quot;pick&quot;).onchange=async e=&gt;{
+  const file=e.target.files[0];
+  if(!file)return;
+  useBaseline=false; clearScores(); $(&quot;input&quot;).value=&quot;&quot;;
+  if (file.size&gt;200000) { $(&quot;result&quot;).textContent=&quot;Use a CSV under 200 KB.&quot;;return; }
+  try {
+    $(&quot;input&quot;).value=await file.text();
+    evaluate();
+  } catch {
+    $(&quot;result&quot;).textContent=&quot;Could not read the file. Choose a plain CSV file.&quot;;
+  } finally {
+    e.target.value=&quot;&quot;;
+  }
+};
+$(&quot;reset&quot;).onclick=baseline;
+
+function update(level) {
+  threshold=level;
+  document.querySelectorAll(&quot;[data-level]&quot;).forEach(b=&gt;b.setAttribute(&quot;aria-pressed&quot;,+b.dataset.level===threshold));
+  $(&quot;title&quot;).textContent=level?`Did payrolls rise by over ${level}k?`:&quot;Did payrolls grow?&quot;;
+  flips=rows.filter(r=&gt;direction(r));
+  const up=flips.filter(r=&gt;direction(r)===&quot;up&quot;).length;
+  $(&quot;lead&quot;).textContent=`${flips.length} answers changed.`;
+  $(&quot;message&quot;).textContent=`For ${asPct(flips.length/rows.length)} of ${rows.length} months, the answer depends on which release you use to score a forecast.`;
+  $(&quot;up&quot;).textContent=up;
+  $(&quot;down&quot;).textContent=flips.length-up;
+  $(&quot;still&quot;).textContent=rows.length-flips.length;
+  selected=threshold===0&amp;&amp;records.has(&quot;2025-06&quot;)?&quot;2025-06&quot;:(flips[flips.length-1] || rows[0]).month;
+  matrix();
+  if(useBaseline)baseline();else clearScores();
+}
+function route() {
+  const scoring=location.hash===&quot;#score&quot;;
+  $(&quot;overview&quot;).setAttribute(&quot;aria-pressed&quot;,!scoring);
+  $(&quot;scoring&quot;).setAttribute(&quot;aria-pressed&quot;,scoring);
+  $(&quot;map&quot;).hidden=scoring;
+  $(&quot;audit&quot;).hidden=!scoring;
+  if(!scoring) matrix();
+}
+$(&quot;overview&quot;).onclick=()=&gt;{location.hash=&quot;map&quot;;};
+$(&quot;scoring&quot;).onclick=()=&gt;{location.hash=&quot;score&quot;;};
+document.querySelectorAll(&quot;[data-level]&quot;).forEach(b=&gt;b.onclick=()=&gt;update(+b.dataset.level));
+window.addEventListener(&quot;hashchange&quot;,route);
+let frame;
+window.addEventListener(&quot;resize&quot;,()=&gt;{cancelAnimationFrame(frame);frame=requestAnimationFrame(matrix);});
+update(0);
+route();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+"></iframe>
+<iframe hidden title="Intent Atlas" id="tool-intent-atlas" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Intent Atlas · Forecasting research directory&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#142f2a;font:15px/1.45 Arial,Helvetica,sans-serif}
+:root{--muted:#556b64;--border:#d7dfd7;--green:#0d6555;--lime:#d6fa93;--mono:&quot;SFMono-Regular&quot;,Consolas,&quot;Liberation Mono&quot;,monospace}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:#112a22}
+svg{flex:none;vertical-align:middle}h1,h2,p{margin:0}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd8731;outline-offset:2px}
+.wrap{width:min(1370px,92vw);margin:auto}
+header{background:#112f2a;color:#f8fcf5;position:relative;isolation:isolate;overflow:hidden}
+#terrain{position:absolute;right:0;bottom:0;height:100%;width:52%;z-index:-1}
+.mast,.facts,.actions,.row,.top,.controls,.tools,.control,.linkrow,.flag{display:flex;align-items:center}
+.mast,.top,.flag{justify-content:space-between;gap:10px}
+.mast{padding-top:23px;gap:12px}
+.label,.mast,.head{font:600 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.mast{color:var(--lime)}.stamp{color:#e2f0e4;letter-spacing:.4px;background:#112f2a;padding:4px 8px;border-radius:4px}
+h1{font:normal clamp(46px,4.5vw,74px)/1 Georgia,serif;letter-spacing:-2.7px;margin:13px 0 8px}
+header p{color:#e6f1e9;font-size:16px;max-width:70%}
+.facts{gap:28px;margin:21px 0 24px;color:#d5e3dd;font-size:14px}.facts strong{font:600 16px var(--mono);color:var(--lime);margin-right:5px}
+.controls{gap:9px;margin:24px 0 18px;flex-wrap:wrap}
+.control,select,.primary{background:#fff;border:1px solid #cfd9d2;border-radius:7px;height:42px;padding:0 12px;gap:8px;font-size:14px}
+.control:hover,select:hover{border-color:#689588}.control[aria-pressed=true]{background:#d5f2e1;color:var(--green);border-color:#8cbda3}
+.search{flex:1 1 200px;color:var(--muted)}input{border:0;width:100%;min-width:0;background:none;padding:8px 0}
+.primary{display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:600;border-color:transparent}.primary:hover{background:#09463c}
+.primary:disabled{opacity:.4;cursor:default}.top{margin:0 0 13px;position:relative;font-size:14px}
+summary{color:var(--green);font-weight:600}.help{background:#fff;border:1px solid var(--border);padding:16px;position:absolute;right:0;top:29px;width:min(445px,92vw);z-index:3;border-radius:8px;box-shadow:0 12px 32px #0f342118}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);align-items:start;gap:20px}
+.list,.profile{border:1px solid var(--border);border-radius:12px;background:white}
+.head,.open{display:grid;grid-template-columns:minmax(0,1fr) 22% 17% 13%;gap:6px;align-items:center;text-align:left;width:100%;padding:14px 0 14px 19px}
+.head{padding-right:44px;background:#ecf0ea;color:#556a64;border-radius:11px 11px 0 0;letter-spacing:.7px}
+.row{border-top:1px solid var(--border);position:relative}.row:last-child{border-radius:0 0 11px 11px}
+.row:hover{background:#f0f6ef}.row.active{background:#e1f3e7;box-shadow:inset 4px 0 0 var(--green)}
+.name{font-size:16px;letter-spacing:-.25px;font-weight:600;overflow-wrap:anywhere}
+small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.pill{padding:4px 8px;background:#ebf0ff;color:#344d92;border-radius:5px;font:500 12px/1.3 Arial,sans-serif;justify-self:start}
+.Retrieval{background:#f8ecd7;color:#81510c}.Evaluation{background:#eee9f6;color:#69448a}
+.open .date{font:13px var(--mono);color:#4b615a}.bars{display:inline-flex;gap:3px}.bars i{display:block;border-radius:2px;width:11px;height:15px;background:#dbe2de}.bars .on{background:#197b61}
+.save{width:44px;min-height:60px;flex:none;color:#6f847e}.save:hover,.save[aria-pressed=true]{color:var(--green)}
+[aria-pressed=true] svg{fill:currentColor}
+#right{position:sticky;top:16px}.profile{padding:24px;overflow-wrap:anywhere}
+.profile h2{font:normal 32px/1.1 Georgia,serif;letter-spacing:-1px;margin:12px 0 7px}
+.profile .label{color:var(--muted)}.profile .top{margin-bottom:0}.profile p{line-height:1.55;margin:6px 0}
+.id{font:12px/1.5 var(--mono);color:var(--muted)}
+.block{margin-top:21px}.question{background:#f2f7e9;padding:15px 17px;border-left:3px solid #a6c474;border-radius:0 6px 6px 0}
+.question p{margin-bottom:0}.flag{font-size:14px;padding:8px 0;border-bottom:1px solid #e8eee9}
+.flag b{color:var(--green);font-size:13px}.flag .unknown{color:var(--muted);font-weight:400}
+.linkrow{gap:13px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:19px}
+.revision{margin-top:18px;line-height:1.6}.empty{padding:38px;line-height:2}
+footer{font-size:13px;color:var(--muted);padding:22px 0 36px}#status{font-size:13px;color:var(--muted)}
+@media(max-width:1120px){.layout{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(315px,1fr)}.profile{padding:18px}.head,.open{grid-template-columns:minmax(0,1fr) 24% 16% 13%;padding-left:13px}.open .date{font-size:12px}.name{font-size:15px}.head{font-size:10px}.pill{font-size:11px}.control,select,.primary{font-size:13px;padding:0 9px}.bars i{width:9px}.search{flex-basis:175px}}
+@media(max-width:920px){.search{flex-basis:100%}.controls&gt;*:not(.search){flex:auto;justify-content:center}.layout{display:block}.profile{position:static;background:#fbfdf7;border-radius:0;border:0;border-top:1px solid var(--border)}.open,.head{grid-template-columns:minmax(0,1fr) 24% 17% 11%}.wrap{width:94vw}#terrain{opacity:.5}header p{max-width:85%}}
+@media(max-width:580px){#terrain{width:80%;opacity:.35}.wrap{width:92vw}.mast{font-size:10px;letter-spacing:.4px}.stamp{padding:0}.facts{gap:13px;font-size:12px;justify-content:space-between}.facts strong{display:block;font-size:17px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0}.search,.primary{grid-column:1/-1}.controls&gt;*{min-width:0;width:100%}header p{font-size:15px;max-width:100%}.head,.open{grid-template-columns:minmax(0,1fr) 29% 15%;padding-left:11px}.date{display:none}.pill{font-size:10px;padding:4px 5px}.name{font-size:14px}.bars i{width:8px}.profile h2{font-size:27px}.profile p{font-size:14px}.top{font-size:13px}.head{padding-right:39px}.save{width:39px}.help{right:0}.linkrow{font-size:13px}}
+&lt;/style&gt;
+&lt;header&gt;
+&lt;svg id=&quot;terrain&quot; viewBox=&quot;0 0 790 240&quot; preserveAspectRatio=&quot;xMaxYMid slice&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;defs&gt;&lt;linearGradient id=&quot;fade&quot;&gt;&lt;stop stop-color=&quot;#d6fc9b&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#b6e4a5&quot; stop-opacity=&quot;.38&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#caff8a&quot; stop-opacity=&quot;.75&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;
+&lt;g id=&quot;contours&quot; fill=&quot;none&quot; stroke=&quot;url(#fade)&quot; stroke-width=&quot;.9&quot;&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;div class=&quot;mast&quot;&gt;&lt;span&gt;Research directory&lt;/span&gt;&lt;span class=&quot;stamp&quot; id=&quot;stamp&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h1&gt;Intent Atlas&lt;/h1&gt;
+&lt;p&gt;Explore public projects in forecasting, historical search and AI evaluation.&lt;/p&gt;
+&lt;div class=&quot;facts&quot; id=&quot;facts&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/header&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+&lt;section class=&quot;controls&quot; aria-label=&quot;Filters and actions&quot;&gt;
+&lt;label class=&quot;search control&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot; fill=&quot;none&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m15 15 6 6&quot;/&gt;&lt;/svg&gt;&lt;input id=&quot;search&quot; type=&quot;search&quot; aria-label=&quot;Search projects&quot; placeholder=&quot;Search names, topics or evidence&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;track&quot; aria-label=&quot;Focus area&quot;&gt;&lt;option value=&quot;&quot;&gt;All focus areas&lt;/option&gt;&lt;option&gt;Forecasting&lt;/option&gt;&lt;option&gt;Retrieval&lt;/option&gt;&lt;option&gt;Evaluation&lt;/option&gt;&lt;/select&gt;
+&lt;select id=&quot;provider&quot; aria-label=&quot;Source&quot;&gt;&lt;option value=&quot;&quot;&gt;All sources&lt;/option&gt;&lt;option&gt;GitHub&lt;/option&gt;&lt;option&gt;Hugging Face&lt;/option&gt;&lt;/select&gt;
+&lt;select id=&quot;check&quot; aria-label=&quot;Evidence filter&quot;&gt;&lt;option value=&quot;&quot;&gt;All evidence&lt;/option&gt;&lt;option value=&quot;cutoff&quot;&gt;Time references&lt;/option&gt;&lt;option value=&quot;repeat&quot;&gt;Recurring work&lt;/option&gt;&lt;option value=&quot;recent&quot;&gt;Recent updates&lt;/option&gt;&lt;option value=&quot;all&quot;&gt;All three checks&lt;/option&gt;&lt;/select&gt;
+&lt;button id=&quot;saved&quot; class=&quot;control&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+&lt;button id=&quot;export&quot; class=&quot;primary&quot;&gt;&lt;svg width=&quot;17&quot; height=&quot;17&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 2v11m-5-5 5 5 5-5M3 12v5h14v-5&quot;/&gt;&lt;/svg&gt;Export CSV&lt;/button&gt;
+&lt;/section&gt;
+&lt;div class=&quot;top&quot;&gt;
+&lt;div&gt;&lt;strong id=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/strong&gt; &lt;span id=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;details&gt;&lt;summary&gt;How ranking works&lt;/summary&gt;
+&lt;div class=&quot;help&quot;&gt;Each project earns one check for a documented time reference, one for a recurring workflow and one for an update within 30 days of the snapshot. Ties use latest UTC day, then name. GitHub dates come from the latest default branch commit. Hugging Face dates reflect dataset edits. The first two checks use the cited example. Missing evidence stays unconfirmed. Purchasing plans remain unknown.&lt;/div&gt;
+&lt;/details&gt;&lt;/div&gt;
+&lt;div class=&quot;layout&quot;&gt;
+&lt;section class=&quot;list&quot; aria-label=&quot;Ranked projects&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;span&gt;Project&lt;/span&gt;&lt;span&gt;Focus&lt;/span&gt;&lt;span class=&quot;date&quot;&gt;Updated&lt;/span&gt;&lt;span&gt;Checks&lt;/span&gt;&lt;/div&gt;
+&lt;div id=&quot;rows&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;div id=&quot;right&quot;&gt;&lt;aside class=&quot;profile&quot; id=&quot;profile&quot; aria-label=&quot;Project details&quot;&gt;&lt;/aside&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;footer&gt;Public evidence alone cannot establish purchasing intent. Export includes the filtered view. Shortlists stay in this browser when storage is available.&lt;/footer&gt;
+&lt;noscript&gt;Enable JavaScript to explore this local snapshot.&lt;/noscript&gt;
+&lt;/main&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;data&quot;&gt;{&quot;as_of&quot;:&quot;2026-12-15&quot;,&quot;projects&quot;:[{&quot;id&quot;:&quot;openthomas/weather-forecasts&quot;,&quot;name&quot;:&quot;OpenThomas&quot;,&quot;track&quot;:&quot;Forecasting&quot;,&quot;signal&quot;:&quot;The OpenThomas dataset card describes daily timestamped commits of weather forecasts for historical replay.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/openthomas/weather-forecasts/blob/1020081317963284c510c649c011073491126c1f/README.md&quot;,&quot;question&quot;:&quot;Can a saved forecast be reproduced from its commit alone, or would it also require the original weather bulletins?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:true,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/openthomas/weather-forecasts&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/openthomas/weather-forecasts&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/openthomas/weather-forecasts&quot;,&quot;updated&quot;:&quot;2026-12-15T02:59:15.000Z&quot;,&quot;revision&quot;:&quot;1020081317963284c510c649c011073491126c1f&quot;,&quot;gated&quot;:false,&quot;age&quot;:0,&quot;recent&quot;:true,&quot;score&quot;:3},{&quot;id&quot;:&quot;futurex-ai/Futurex-Past&quot;,&quot;name&quot;:&quot;FutureX&quot;,&quot;track&quot;:&quot;Forecasting&quot;,&quot;signal&quot;:&quot;FutureX updates its historical question archive weekly. It records closing times and excludes events with unverifiable outcomes.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/futurex-ai/Futurex-Past/blob/16f09b651a4135922a739f8abc0188f62d337a39/README.md&quot;,&quot;question&quot;:&quot;How often can an archived question be reproduced using only the pages visible before its forecast window closed?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:true,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/futurex-ai/Futurex-Past&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/futurex-ai/Futurex-Past&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/futurex-ai/Futurex-Past&quot;,&quot;updated&quot;:&quot;2026-12-14T10:47:34.000Z&quot;,&quot;revision&quot;:&quot;16f09b651a4135922a739f8abc0188f62d337a39&quot;,&quot;gated&quot;:false,&quot;age&quot;:1,&quot;recent&quot;:true,&quot;score&quot;:3},{&quot;id&quot;:&quot;exa-labs/exa-py&quot;,&quot;name&quot;:&quot;Exa Python SDK&quot;,&quot;track&quot;:&quot;Retrieval&quot;,&quot;signal&quot;:&quot;The beta monitoring example refreshes company data every seven days and separately backtests funding news over a fixed historical week.&quot;,&quot;source&quot;:&quot;https://github.com/exa-labs/exa-py/blob/7c082f1ef5c0d875d66dea7955ce7f94712ac730/README.md&quot;,&quot;question&quot;:&quot;Does a historical backtest return the same funding announcements as a saved monitor run over that week?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:true,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/exa-labs/exa-py&quot;,&quot;url&quot;:&quot;https://github.com/exa-labs/exa-py&quot;,&quot;api&quot;:&quot;https://github.com/exa-labs/exa-py/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-02T11:08:07Z&quot;,&quot;revision&quot;:&quot;7c082f1ef5c0d875d66dea7955ce7f94712ac730&quot;,&quot;gated&quot;:false,&quot;age&quot;:13,&quot;recent&quot;:true,&quot;score&quot;:3},{&quot;id&quot;:&quot;amazon-science/chronos-forecasting&quot;,&quot;name&quot;:&quot;Amazon Chronos&quot;,&quot;track&quot;:&quot;Forecasting&quot;,&quot;signal&quot;:&quot;The Chronos example uses timestamped electricity prices to forecast quantiles over the next 24 steps.&quot;,&quot;source&quot;:&quot;https://github.com/amazon-science/chronos-forecasting/blob/d61af7c445eda57cc6839f26d987fb2c9919d63a/README.md&quot;,&quot;question&quot;:&quot;Which inputs for the next 24 steps were observable when the price forecast was issued?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/amazon-science/chronos-forecasting&quot;,&quot;url&quot;:&quot;https://github.com/amazon-science/chronos-forecasting&quot;,&quot;api&quot;:&quot;https://github.com/amazon-science/chronos-forecasting/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-15T16:10:43Z&quot;,&quot;revision&quot;:&quot;d61af7c445eda57cc6839f26d987fb2c9919d63a&quot;,&quot;gated&quot;:false,&quot;age&quot;:0,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;forecastingresearch/forecastbench&quot;,&quot;name&quot;:&quot;ForecastBench&quot;,&quot;track&quot;:&quot;Evaluation&quot;,&quot;signal&quot;:&quot;ForecastBench updates its forecasting datasets and leaderboards nightly and compares model accuracy with human forecasts.&quot;,&quot;source&quot;:&quot;https://github.com/forecastingresearch/forecastbench/blob/54693a03a1195b77e03053aab40e2e393d04801c/README.md&quot;,&quot;question&quot;:&quot;Can one nightly release be reconstructed from its question set, source versions and model submission times?&quot;,&quot;cutoff&quot;:false,&quot;repeat&quot;:true,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/forecastingresearch/forecastbench&quot;,&quot;url&quot;:&quot;https://github.com/forecastingresearch/forecastbench&quot;,&quot;api&quot;:&quot;https://github.com/forecastingresearch/forecastbench/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-15T13:03:06Z&quot;,&quot;revision&quot;:&quot;54693a03a1195b77e03053aab40e2e393d04801c&quot;,&quot;gated&quot;:false,&quot;age&quot;:0,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;webrecorder/pywb&quot;,&quot;name&quot;:&quot;Webrecorder pywb&quot;,&quot;track&quot;:&quot;Retrieval&quot;,&quot;signal&quot;:&quot;The CDX API filters archived URL captures by an inclusive range of timestamps without loading the archive files.&quot;,&quot;source&quot;:&quot;https://github.com/webrecorder/pywb/blob/652d9ba03e71f17b3f516561f86b524fb48b6084/docs/manual/cdxserver_api.rst&quot;,&quot;question&quot;:&quot;How often can a pilot URL set return a capture within 24 hours before each forecast deadline?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/webrecorder/pywb&quot;,&quot;url&quot;:&quot;https://github.com/webrecorder/pywb&quot;,&quot;api&quot;:&quot;https://github.com/webrecorder/pywb/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-15T11:37:05Z&quot;,&quot;revision&quot;:&quot;652d9ba03e71f17b3f516561f86b524fb48b6084&quot;,&quot;gated&quot;:false,&quot;age&quot;:0,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;FinzData/forecast-bench&quot;,&quot;name&quot;:&quot;FinzData&quot;,&quot;track&quot;:&quot;Forecasting&quot;,&quot;signal&quot;:&quot;FinzData freezes each financial question with information public at its date, then releases answers after the events resolve.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/FinzData/forecast-bench/blob/f86c0b7b010f903d196c1fd149d1f5118c855a91/README.md&quot;,&quot;question&quot;:&quot;Which sources are hardest to verify when an issuer replaces an earlier filing or corrects a release?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/FinzData/forecast-bench&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/FinzData/forecast-bench&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/FinzData/forecast-bench&quot;,&quot;updated&quot;:&quot;2026-12-13T16:34:27.000Z&quot;,&quot;revision&quot;:&quot;f86c0b7b010f903d196c1fd149d1f5118c855a91&quot;,&quot;gated&quot;:false,&quot;age&quot;:2,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;Metaculus/forecasting-tools&quot;,&quot;name&quot;:&quot;Metaculus Forecasting Tools&quot;,&quot;track&quot;:&quot;Forecasting&quot;,&quot;signal&quot;:&quot;The client example selects resolved questions by historical closing dates, scheduled resolution time and forecaster count.&quot;,&quot;source&quot;:&quot;https://github.com/Metaculus/forecasting-tools/blob/4545d367259f7807e8dc57bc84541a43f70dbdb8/README.md&quot;,&quot;question&quot;:&quot;Can a replay recover the question wording and available evidence as of each original forecast time?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/Metaculus/forecasting-tools&quot;,&quot;url&quot;:&quot;https://github.com/Metaculus/forecasting-tools&quot;,&quot;api&quot;:&quot;https://github.com/Metaculus/forecasting-tools/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-11T19:56:48Z&quot;,&quot;revision&quot;:&quot;4545d367259f7807e8dc57bc84541a43f70dbdb8&quot;,&quot;gated&quot;:false,&quot;age&quot;:4,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;commoncrawl/cc-index-table&quot;,&quot;name&quot;:&quot;Common Crawl Index Table&quot;,&quot;track&quot;:&quot;Retrieval&quot;,&quot;signal&quot;:&quot;The index examples count captures across monthly crawl archives and use SQL to select records for export.&quot;,&quot;source&quot;:&quot;https://github.com/commoncrawl/cc-index-table/blob/8ae61347e2df1c8150519c24fd7c6d26a7d337c3/README.md&quot;,&quot;question&quot;:&quot;What share of a sample of news URLs has a usable capture in each monthly partition?&quot;,&quot;cutoff&quot;:false,&quot;repeat&quot;:true,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/commoncrawl/cc-index-table&quot;,&quot;url&quot;:&quot;https://github.com/commoncrawl/cc-index-table&quot;,&quot;api&quot;:&quot;https://github.com/commoncrawl/cc-index-table/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2026-12-07T22:06:39Z&quot;,&quot;revision&quot;:&quot;8ae61347e2df1c8150519c24fd7c6d26a7d337c3&quot;,&quot;gated&quot;:false,&quot;age&quot;:8,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;futuresearch-ai/BTF-3-open&quot;,&quot;name&quot;:&quot;FutureSearch&quot;,&quot;track&quot;:&quot;Retrieval&quot;,&quot;signal&quot;:&quot;BTF-3 open pairs 216 binary questions with a frozen collection of 252,327 web pages captured when the questions were posed.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/futuresearch-ai/BTF-3-open&quot;,&quot;question&quot;:&quot;Which domains, if any, are missing from the frozen corpus? Check licensing before proposing additional coverage.&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/futuresearch-ai/BTF-3-open&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/futuresearch-ai/BTF-3-open&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/futuresearch-ai/BTF-3-open&quot;,&quot;updated&quot;:&quot;2026-12-04T10:32:38.000Z&quot;,&quot;revision&quot;:&quot;74aa70821044b15d3fc54dddcea0b3dd53c05a00&quot;,&quot;gated&quot;:true,&quot;age&quot;:11,&quot;recent&quot;:true,&quot;score&quot;:2},{&quot;id&quot;:&quot;liqinye/Forecast-Dojo&quot;,&quot;name&quot;:&quot;Forecast-Dojo&quot;,&quot;track&quot;:&quot;Evaluation&quot;,&quot;signal&quot;:&quot;Forecast-Dojo pairs each resolved market event with at least three historical forecast dates and contemporaneous probabilities.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/liqinye/Forecast-Dojo/blob/e8b17d100f1874b9a9dd54f50b4d17301f36545d/README.md&quot;,&quot;question&quot;:&quot;Would a fixed document set at each forecast date help isolate retrieval quality from changes in market odds?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/liqinye/Forecast-Dojo&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/liqinye/Forecast-Dojo&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/liqinye/Forecast-Dojo&quot;,&quot;updated&quot;:&quot;2026-10-11T02:37:01.000Z&quot;,&quot;revision&quot;:&quot;e8b17d100f1874b9a9dd54f50b4d17301f36545d&quot;,&quot;gated&quot;:false,&quot;age&quot;:65,&quot;recent&quot;:false,&quot;score&quot;:1},{&quot;id&quot;:&quot;SuperAGI/llm-vs-prediction-markets&quot;,&quot;name&quot;:&quot;SuperAGI&quot;,&quot;track&quot;:&quot;Evaluation&quot;,&quot;signal&quot;:&quot;A price-blind forecasting study records news capture times and checksums of the article text shown to models.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets/blob/da455cd2b82cc0f43b03e72a181076d072dc58a1/README.md&quot;,&quot;question&quot;:&quot;How many articles change eligibility if crawl time replaces the publisher’s displayed date?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/SuperAGI/llm-vs-prediction-markets&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/SuperAGI/llm-vs-prediction-markets&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/SuperAGI/llm-vs-prediction-markets&quot;,&quot;updated&quot;:&quot;2026-10-01T08:45:38.000Z&quot;,&quot;revision&quot;:&quot;da455cd2b82cc0f43b03e72a181076d072dc58a1&quot;,&quot;gated&quot;:false,&quot;age&quot;:75,&quot;recent&quot;:false,&quot;score&quot;:1},{&quot;id&quot;:&quot;facebookresearch/CRAG&quot;,&quot;name&quot;:&quot;Meta CRAG&quot;,&quot;track&quot;:&quot;Evaluation&quot;,&quot;signal&quot;:&quot;CRAG records when each query and web search ran and includes last-modified timestamps for retrieved pages.&quot;,&quot;source&quot;:&quot;https://github.com/facebookresearch/CRAG/blob/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md&quot;,&quot;question&quot;:&quot;How often does a page modification postdate its query, and which answer categories are most affected?&quot;,&quot;cutoff&quot;:true,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;GitHub&quot;,&quot;key&quot;:&quot;GitHub/facebookresearch/CRAG&quot;,&quot;url&quot;:&quot;https://github.com/facebookresearch/CRAG&quot;,&quot;api&quot;:&quot;https://github.com/facebookresearch/CRAG/commits/HEAD.atom&quot;,&quot;updated&quot;:&quot;2025-06-14T20:40:14Z&quot;,&quot;revision&quot;:&quot;ad1518887dd4d9ebcd7de95388c7a62751e7705c&quot;,&quot;gated&quot;:false,&quot;age&quot;:549,&quot;recent&quot;:false,&quot;score&quot;:1},{&quot;id&quot;:&quot;dmis-lab/TemporalHead&quot;,&quot;name&quot;:&quot;TemporalHead&quot;,&quot;track&quot;:&quot;Evaluation&quot;,&quot;signal&quot;:&quot;The lab separates temporal and invariant facts to investigate when language models recall time-specific knowledge.&quot;,&quot;source&quot;:&quot;https://huggingface.co/datasets/dmis-lab/TemporalHead/blob/722a0d59bc7040ee3d53813cb4df81920345f23c/README.md&quot;,&quot;question&quot;:&quot;Would dated external context change the experiment, or does the research require testing unaided recall?&quot;,&quot;cutoff&quot;:false,&quot;repeat&quot;:false,&quot;provider&quot;:&quot;Hugging Face&quot;,&quot;key&quot;:&quot;Hugging Face/dmis-lab/TemporalHead&quot;,&quot;url&quot;:&quot;https://huggingface.co/datasets/dmis-lab/TemporalHead&quot;,&quot;api&quot;:&quot;https://huggingface.co/api/datasets/dmis-lab/TemporalHead&quot;,&quot;updated&quot;:&quot;2025-06-02T08:59:10.000Z&quot;,&quot;revision&quot;:&quot;722a0d59bc7040ee3d53813cb4df81920345f23c&quot;,&quot;gated&quot;:false,&quot;age&quot;:561,&quot;recent&quot;:false,&quot;score&quot;:0}],&quot;days&quot;:30}&lt;/script&gt;
+&lt;script&gt;
+const $ = id =&gt; document.getElementById(id);
+const data = JSON.parse($(&#x27;data&#x27;).textContent);
+const projects = data.projects;
+const mobile = matchMedia(&#x27;(max-width:920px)&#x27;);
+const storeKey=&#x27;intent-atlas-shortlist-v1&#x27;;
+const icon = &#x27;&lt;svg width=&quot;17&quot; height=&quot;19&quot; viewBox=&quot;0 0 18 21&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.5&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 2h12v17l-6-4-6 4z&quot;/&gt;&lt;/svg&gt;&#x27;;
+const esc = v =&gt; String(v).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+const dateText = d =&gt; new Date(d).toLocaleDateString(&#x27;en-GB&#x27;,{day:&#x27;numeric&#x27;,month:&#x27;short&#x27;,year:&#x27;numeric&#x27;,timeZone:&#x27;UTC&#x27;});
+const link = (url,label) =&gt; &#x27;&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;&#x27;+esc(url)+&#x27;&quot;&gt;&#x27;+esc(label)+&#x27; &lt;svg viewBox=&quot;0 0 12 12&quot; width=&quot;12&quot; height=&quot;12&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 10 10 2M3 2h7v7&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&#x27;;
+let saved=new Set(), onlySaved=false, current=0, visible=[];
+try{saved = new Set(JSON.parse(localStorage.getItem(storeKey) || &#x27;[]&#x27;))}catch{}
+saved = new Set(projects.map(p=&gt;p.key).filter(key=&gt;saved.has(key)));
+$(&#x27;stamp&#x27;).textContent=&#x27;Snapshot · &#x27;+dateText(data.as_of);
+$(&#x27;facts&#x27;).innerHTML=&#x27;&lt;span&gt;&lt;strong&gt;&#x27;+projects.length+&#x27;&lt;/strong&gt;Projects&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&#x27;+projects.filter(p=&gt;p.recent).length+&#x27;&lt;/strong&gt;Recent updates&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&#x27;+projects.filter(p=&gt;p.score===3).length+&#x27;&lt;/strong&gt;Meet all checks&lt;/span&gt;&#x27;;
+for(let i=-20;i&lt;46;i++){
+  const a=i*7.2;
+  const path=document.createElementNS(&#x27;http://www.w3.org/2000/svg&#x27;,&#x27;path&#x27;);
+  path.setAttribute(&#x27;d&#x27;,&#x27;M-20 &#x27;+(215+a)+&#x27; C200 &#x27;+(165+a)+&#x27; 230 &#x27;+(40+a*1.3)+&#x27; 375 &#x27;+(107+a*.85)+&#x27; S520 &#x27;+(220+a*.4)+&#x27; 610 &#x27;+(108+a*.8)+&#x27; S740 &#x27;+(-40+a*1.4)+&#x27; 880 &#x27;+(108+a*1.5));
+  $(&#x27;contours&#x27;).append(path);
+}
+function profile(p){
+  const flags=[[&#x27;Time references&#x27;,p.cutoff],[&#x27;Recurring workflow&#x27;,p.repeat],[&#x27;Updated within &#x27;+data.days+&#x27; days&#x27;,p.recent]];
+  $(&#x27;profile&#x27;).innerHTML=&#x27;&lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;label&quot;&gt;Project brief&lt;/span&gt;&lt;span class=&quot;pill &#x27;+p.track+&#x27;&quot;&gt;&#x27;+p.track+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+
+    &#x27;&lt;h2&gt;&#x27;+esc(p.name)+&#x27;&lt;/h2&gt;&lt;div class=&quot;id&quot;&gt;&#x27;+esc(p.id)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;label&quot;&gt;Public evidence&lt;/div&gt;&lt;p&gt;&#x27;+esc(p.signal)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;block question&quot;&gt;&lt;div class=&quot;label&quot;&gt;Question to investigate&lt;/div&gt;&lt;p&gt;&#x27;+esc(p.question)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;block&quot;&gt;&#x27;+flags.map(([label,yes],i)=&gt;&#x27;&lt;div class=&quot;flag&quot;&gt;&#x27;+label+&#x27;&lt;b class=&quot;&#x27;+(yes?&#x27;&#x27;:&#x27;unknown&#x27;)+&#x27;&quot;&gt;&#x27;+(yes?&#x27;✓ Yes&#x27;:i===2?&#x27;No&#x27;:&#x27;Unconfirmed&#x27;)+&#x27;&lt;/b&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;linkrow&quot;&gt;&#x27;+link(p.source,&#x27;View evidence&#x27;)+link(p.url,&#x27;Open project&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;small class=&quot;revision&quot;&gt;Updated &#x27;+dateText(p.updated)+&#x27; · &#x27;+link(p.gated?p.api:p.url+&#x27;/commit/&#x27;+p.revision,p.gated?&#x27;Public metadata&#x27;:p.revision.slice(0,7))+
+    (p.gated?&#x27;&lt;br&gt;Dataset access requires approval or acceptance of terms.&#x27;:&#x27;&#x27;)+&#x27;&lt;/small&gt;&#x27;;
+}
+function show(){
+  const q=$(&#x27;search&#x27;).value.trim().toLowerCase(), track=$(&#x27;track&#x27;).value, provider=$(&#x27;provider&#x27;).value, check=$(&#x27;check&#x27;).value;
+  visible=projects.filter(p=&gt;(!onlySaved||saved.has(p.key))&amp;&amp;(!track||p.track===track)&amp;&amp;(!provider||p.provider===provider)&amp;&amp;(!check||(check===&#x27;all&#x27;?p.score===3:p[check]))&amp;&amp;[p.name,p.id,p.track,p.signal,p.question,p.provider].join(&#x27; &#x27;).toLowerCase().includes(q));
+  if(!visible.includes(projects[current]))current=projects.indexOf(visible[0]);
+  $(&#x27;count&#x27;).textContent=visible.length+&#x27; of &#x27;+projects.length+&#x27; projects&#x27;;
+  $(&#x27;saved&#x27;).setAttribute(&#x27;aria-pressed&#x27;,String(onlySaved));
+  $(&#x27;saved&#x27;).innerHTML=icon+&#x27;Shortlist (&#x27;+saved.size+&#x27;)&#x27;;
+  $(&#x27;export&#x27;).disabled=!visible.length;
+  $(&#x27;right&#x27;).append($(&#x27;profile&#x27;));
+  $(&#x27;profile&#x27;).hidden=!visible.length;
+  $(&#x27;rows&#x27;).innerHTML=visible.map(p=&gt;{
+    const n=projects.indexOf(p), selected=n===current, marked=saved.has(p.key);
+    return &#x27;&lt;div class=&quot;row &#x27;+(selected?&#x27;active&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;button class=&quot;open&quot; data-open=&quot;&#x27;+n+&#x27;&quot; aria-pressed=&quot;&#x27;+selected+&#x27;&quot;&gt;&lt;span class=&quot;name&quot;&gt;&#x27;+esc(p.name)+&#x27;&lt;small&gt;&#x27;+p.provider+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;pill &#x27;+p.track+&#x27;&quot;&gt;&#x27;+p.track+&#x27;&lt;/span&gt;&lt;span class=&quot;date&quot;&gt;&#x27;+dateText(p.updated).replace(/ (\d{4})$/,&#x27;&lt;small&gt;$1&lt;/small&gt;&#x27;)+&#x27;&lt;/span&gt;&lt;span class=&quot;bars&quot; role=&quot;img&quot; aria-label=&quot;&#x27;+p.score+&#x27; out of 3 checks&quot; title=&quot;&#x27;+p.score+&#x27; of 3 checks&quot;&gt;&#x27;+[1,2,3].map(k=&gt;&#x27;&lt;i class=&quot;&#x27;+(k&lt;=p.score?&#x27;on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;/i&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;save&quot; data-save=&quot;&#x27;+n+&#x27;&quot; aria-pressed=&quot;&#x27;+marked+&#x27;&quot; aria-label=&quot;Shortlist &#x27;+esc(p.name)+&#x27;&quot; title=&quot;Toggle shortlist&quot;&gt;&#x27;+icon+&#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
+  }).join(&#x27;&#x27;)||&#x27;&lt;div class=&quot;empty&quot;&gt;No matching projects.&lt;br&gt;&lt;button class=&quot;control&quot; id=&quot;reset&quot;&gt;Show every project&lt;/button&gt;&lt;/div&gt;&#x27;;
+  if(visible.length){
+    profile(projects[current]);
+    if(mobile.matches)document.querySelector(&#x27;.active&#x27;).after($(&#x27;profile&#x27;));
+  }
+}
+$(&#x27;rows&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  const b=e.target.closest(&#x27;button&#x27;); if(!b)return;
+  if(b.id===&#x27;reset&#x27;){for(const id of [&#x27;track&#x27;,&#x27;provider&#x27;,&#x27;check&#x27;,&#x27;search&#x27;])$(id).value=&#x27;&#x27;;onlySaved=false;show();return}
+  if(b.hasAttribute(&#x27;data-open&#x27;))current=Number(b.dataset.open);
+  else if(b.hasAttribute(&#x27;data-save&#x27;)){
+    const key=projects[Number(b.dataset.save)].key;
+    if(saved.has(key))saved.delete(key);else saved.add(key);
+    try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{$(&#x27;status&#x27;).textContent=&#x27; · Saved for this tab&#x27;}
+  }else return;
+  show();
+  const target=document.querySelector(b.hasAttribute(&#x27;data-open&#x27;)?&#x27;[data-open=&quot;&#x27;+current+&#x27;&quot;]&#x27;:&#x27;[data-save=&quot;&#x27;+b.dataset.save+&#x27;&quot;]&#x27;);
+  target?.focus({preventScroll:true});
+  if(mobile.matches&amp;&amp;b.hasAttribute(&#x27;data-open&#x27;))target?.scrollIntoView({block:&#x27;start&#x27;});
+});
+$(&#x27;saved&#x27;).onclick=()=&gt;{onlySaved=!onlySaved;show()};
+$(&#x27;search&#x27;).oninput=show;
+for(const id of [&#x27;track&#x27;,&#x27;provider&#x27;,&#x27;check&#x27;])$(id).onchange=show;
+mobile.addEventListener(&#x27;change&#x27;,show);
+$(&#x27;export&#x27;).onclick=()=&gt;{
+  const fields=[&#x27;name&#x27;,&#x27;track&#x27;,&#x27;provider&#x27;,&#x27;id&#x27;,&#x27;score&#x27;,&#x27;cutoff&#x27;,&#x27;repeat&#x27;,&#x27;recent&#x27;,&#x27;updated&#x27;,&#x27;signal&#x27;,&#x27;question&#x27;,&#x27;source&#x27;,&#x27;url&#x27;,&#x27;revision&#x27;];
+  const quote=value=&gt;{let s=String(value);if(/^[=+@\-\t\r]/.test(s))s=&quot;&#x27;&quot;+s;return &#x27;&quot;&#x27;+s.replaceAll(&#x27;&quot;&#x27;,&#x27;&quot;&quot;&#x27;)+&#x27;&quot;&#x27;};
+  const rows=[[&#x27;snapshot&#x27;,&#x27;shortlisted&#x27;,...fields],...visible.map(p=&gt;[data.as_of,saved.has(p.key),...fields.map(k=&gt;p[k])])];
+  const blob=new Blob([&#x27;\uFEFF&#x27;+rows.map(r=&gt;r.map(quote).join(&#x27;,&#x27;)).join(&#x27;\r\n&#x27;)],{type:&#x27;text/csv;charset=utf-8&#x27;});
+  const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);a.download=&#x27;intent-atlas-&#x27;+data.as_of+&#x27;.csv&#x27;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),5000);
+};
+show();
+&lt;/script&gt;
+&lt;/html&gt;
+"></iframe>
+<script>
+function show(){
+  const links=[...document.querySelectorAll("a")];
+  const selected=links.find(link=>link.hash===location.hash) || links[0];
+  for(const link of links){
+    const frame=document.getElementById("tool-"+link.hash.slice(1));
+    frame.hidden=link!==selected;
+    if(link===selected)link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title=selected.textContent+" | Forecasting tools";
+}
+window.addEventListener("hashchange",show);
+show();
+</script></body></html>
